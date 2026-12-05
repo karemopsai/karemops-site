@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your business on one live dashboard | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide install disclaimer (Karem 2026-12-05): quiet, small, no warning colours */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · TRACKER</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 81</span><span class="l-ar">دليل عملي · رقم 81</span></div>
+  <h1><span class="l-en">Your business on one <span class="em">live</span> dashboard.</span><span class="l-ar">عملك كله على لوحة <span class="em">حيّة</span> واحدة.</span></h1>
+  <p class="lead"><span class="l-en">Tell Claude the dashboard you want, it builds it around your KPIs, you connect your apps (Gmail, Notion and more), and every time you open it the numbers are fresh. No spreadsheet.</span><span class="l-ar">أخبر Claude باللوحة التي تريدها، فيبنيها حول مؤشراتك، ثم تربط تطبيقاتك (Gmail وNotion وغيرها)، وكلما فتحتها تجد الأرقام محدّثة. بلا جداول.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Build me a live KPI board for my business.
+My business: [what you sell, to whom]
+My KPIs: [leads this week, calls booked, revenue this month]
+Pull them from my connected apps: [Gmail for new leads, Notion for my clients page, Google Calendar for booked calls]
+Show one card per KPI with this week vs last week, a weekly chart, and a short list of what needs me today.
+Keep it easy to read on my phone.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 03 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 03 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">What the feature is called now, which plans have it, how to connect Gmail and Notion, the prompt for a KPI board, how the refresh works, where to find it on your phone, a real example by Eliot Prince, and 7 prompts: content calendar, client tracker and more.</span><span class="l-ar">اسم الميزة الآن، والخطط التي تشملها، وكيف تربط Gmail وNotion، وأمر بناء لوحة المؤشرات، وكيف يعمل التحديث، وأين تجدها على هاتفك، ومثال حقيقي من Eliot Prince، و7 أوامر: تقويم المحتوى ومتابعة العملاء وغيرها.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">One board, always <span class="em">fresh.</span></span><span class="l-ar">لوحة واحدة، محدّثة <span class="em">دائمًا.</span></span></h2>
+  <p><span class="l-en">You may know it as Live Artifacts. Since 19 Aug 2026 they're simply artifacts, and live dashboards are made with Claude Data (it was called Claude Dashboards). You describe the board in plain words and Claude builds it.</span><span class="l-ar">ربما تعرفها باسم Live Artifacts. منذ 19 أغسطس 2026 صارت artifacts عادية، واللوحات الحيّة تُبنى بـ Claude Data (كان اسمها Claude Dashboards). تصف اللوحة بكلمات بسيطة ويبنيها Claude.</span></p>
+  <p><span class="l-en">The live part comes from your apps. Connect Gmail, Notion, Google Calendar or others to Claude once, and the dashboard reads from them. When you open it and the data is due, Claude refreshes it.</span><span class="l-ar">الجزء الحيّ يأتي من تطبيقاتك. اربط Gmail أو Notion أو Google Calendar أو غيرها بـ Claude مرة واحدة، فتقرأ اللوحة منها. وحين تفتحها وتكون البيانات بحاجة إلى تحديث، يحدّثها Claude.</span></p>
+  <p><span class="l-en">The chats in this guide are samples with made-up numbers. Eliot Prince's dashboards are real stills from his video.</span><span class="l-ar">المحادثات في هذا الدليل أمثلة بأرقام افتراضية. لوحات Eliot Prince لقطات حقيقية من فيديو له.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A paid Claude plan: Pro, Max, Ultra, Team or Enterprise (connecting apps and Claude Data need one)</li><li class="l-en">The Claude app on your computer or claude.ai for the setup. The phone app can open and edit it</li><li class="l-en">The apps your numbers live in: Gmail, Notion, Google Calendar, a CRM...</li><li class="l-ar">خطة Claude مدفوعة: Pro أو Max أو Ultra أو Team أو Enterprise (ربط التطبيقات وClaude Data يحتاجانها)</li><li class="l-ar">تطبيق Claude على الكمبيوتر أو claude.ai للإعداد. وتطبيق الهاتف يفتحها ويعدّلها</li><li class="l-ar">التطبيقات التي فيها أرقامك: Gmail وNotion وGoogle Calendar ونظام إدارة العملاء...</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Only connect apps you trust, and only what the board needs. Connecting an app lets Claude read and, where your account allows, change data in it.</span><span class="l-ar">لا تربط إلا تطبيقات تثق بها، وما تحتاجه اللوحة فقط. ربط تطبيق يسمح لـ Claude بقراءة بياناته، وتعديلها حيث يسمح حسابك.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  <div class="eyebrow"><span class="l-en">The setup</span><span class="l-ar">الإعداد</span></div><h2><span class="l-en">Check your plan, connect, ask, open</span><span class="l-ar">تحقّق من خطتك، اربط، اطلب، افتح</span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Check your plan and the new name</span><span class="l-ar">تحقّق من خطتك ومن الاسم الجديد</span></h2><p><span class="l-en">Dashboards that stay live come from Claude Data, on Pro, Max, Ultra, Team and Enterprise. On Free you can still make artifacts in a chat, but you can't connect your apps to them. Artifacts also need <code class="ic">Create and edit files</code> on, in <code class="ic">Settings</code>, then <code class="ic">Capabilities</code>.</span><span class="l-ar">اللوحات التي تبقى حيّة تأتي من Claude Data، في خطط Pro وMax وUltra وTeam وEnterprise. في الخطة المجانية تستطيع صنع artifacts في المحادثة، لكن لا تستطيع ربط تطبيقاتك بها. وتحتاج الـ artifacts أن يكون <code class="ic">Create and edit files</code> مفعّلًا في <code class="ic">Settings</code> ثم <code class="ic">Capabilities</code>.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Claude Data help page</span><span class="l-ar">صفحة مساعدة Claude Data</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/17454700-get-started-with-claude-data" target="_blank" rel="noopener">https://support.claude.com/en/articles/17454700-get-started-with-claude-data</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-live-dashboards/shot-claude-data.webp 1x, assets/claude-live-dashboards/shot-claude-data@2x.webp 2x" width="1280" height="720"><img src="assets/claude-live-dashboards/shot-claude-data.png" alt="The real Claude Data help page, with the plans box circled: Pro, Max, Ultra, Team and Enterprise" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-live-dashboards/shot-claude-data@2x.webp"></picture><figcaption>The real help page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Connect your apps: Gmail, Notion and more</span><span class="l-ar">اربط تطبيقاتك: Gmail وNotion وغيرها</span></h2><p><span class="l-en">In the Claude app go to <code class="ic">Customize</code>, then <code class="ic">Connectors</code>, and tap <code class="ic">+</code>. Pick Gmail, Notion, Google Calendar or another app, tap <code class="ic">Connect</code> and sign in. Do it on your computer or at claude.ai: adding connectors on the phone app is still in beta.</span><span class="l-ar">في تطبيق Claude اذهب إلى <code class="ic">Customize</code> ثم <code class="ic">Connectors</code> واضغط <code class="ic">+</code>. اختر Gmail أو Notion أو Google Calendar أو غيرها، واضغط <code class="ic">Connect</code> وسجّل الدخول. افعل ذلك على الكمبيوتر أو في claude.ai: إضافة الموصلات من تطبيق الهاتف ما زالت تجريبية.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">How to add connectors</span><span class="l-ar">كيف تضيف الموصلات</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener">https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-live-dashboards/shot-connectors.webp 1x, assets/claude-live-dashboards/shot-connectors@2x.webp 2x" width="1280" height="720"><img src="assets/claude-live-dashboards/shot-connectors.png" alt="The real connectors help page with Customize, Connectors and the 5 connect steps circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-live-dashboards/shot-connectors@2x.webp"></picture><figcaption>The real help page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Tell Claude the dashboard you want</span><span class="l-ar">أخبر Claude باللوحة التي تريدها</span></h2><p><span class="l-en">Open a new chat, or the <code class="ic">Artifacts</code> tab, then <code class="ic">Data</code>. Say what you want to know, not only what to chart, and name the apps. Paste this and fill in the [brackets].</span><span class="l-ar">افتح محادثة جديدة، أو تبويب <code class="ic">Artifacts</code> ثم <code class="ic">Data</code>. قل ما تريد أن تعرفه، لا ما تريد رسمه فقط، وسمِّ التطبيقات. الصق هذا واملأ ما بين [الأقواس].</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in a new chat</span><span class="l-ar">الصقه في محادثة جديدة</span></span><button class="cpy" type="button">Copy</button></div><pre>Build me a live KPI board for my business.
+My business: [what you sell, to whom]
+My KPIs: [leads this week, calls booked, revenue this month]
+Pull them from my connected apps: [Gmail for new leads, Notion for my clients page, Google Calendar for booked calls]
+Show one card per KPI with this week vs last week, a weekly chart, and a short list of what needs me today.
+Keep it easy to read on my phone.</pre></div><figure class="shot loop"><video poster="assets/claude-live-dashboards/loop-ask.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude chat for Karemops.ai building a KPI board from Gmail and Notion with made-up numbers"><source src="assets/claude-live-dashboards/loop-ask.mp4" type="video/mp4"></video><figcaption>A KPI board in one ask. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Approve the apps it asks for</span><span class="l-ar">وافق على التطبيقات التي يطلبها</span></h2><p><span class="l-en">The first time the board needs Gmail or Notion, Claude shows which apps and tools it will use and asks you to approve them. You can switch single tools off, and your choice sticks for that dashboard.</span><span class="l-ar">أول مرة تحتاج فيها اللوحة إلى Gmail أو Notion، يعرض Claude التطبيقات والأدوات التي سيستخدمها ويطلب موافقتك. تستطيع إيقاف أدوات بعينها، ويبقى اختيارك لتلك اللوحة.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-live-dashboards/shot-approve.webp 1x, assets/claude-live-dashboards/shot-approve@2x.webp 2x" width="1280" height="720"><img src="assets/claude-live-dashboards/shot-approve.png" alt="The real artifacts help page: connecting apps is on paid plans on web and desktop, and you approve the apps the first time" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-live-dashboards/shot-approve@2x.webp"></picture><figcaption>The real help page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Open it and the numbers are fresh</span><span class="l-ar">افتحها، والأرقام محدّثة</span></h2><p><span class="l-en">Claude refreshes it when you open it and the data is due, not on a timer. Each chart shows its source and when it last refreshed.</span><span class="l-ar">يحدّثها Claude حين تفتحها إن حان وقت التحديث. وكل رسم يُظهر مصدره ووقت آخر تحديث.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-live-dashboards/shot-refresh.webp 1x, assets/claude-live-dashboards/shot-refresh@2x.webp 2x" width="1280" height="720"><img src="assets/claude-live-dashboards/shot-refresh.png" alt="The real Claude Data help page with the How data refreshes section circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-live-dashboards/shot-refresh@2x.webp"></picture><figcaption>The real help page, 5 Dec 2026.</figcaption></figure><figure class="shot loop"><video poster="assets/claude-live-dashboards/loop-open.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample: opening the Karemops.ai KPI board the next morning and seeing it refresh from Gmail and Notion"><source src="assets/claude-live-dashboards/loop-open.mp4" type="video/mp4"></video><figcaption>Next morning, fresh numbers. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Find it again, on any device</span><span class="l-ar">تجدها من جديد على أي جهاز</span></h2><p><span class="l-en">Everything you make is saved in the <code class="ic">Artifacts</code> tab. On the Claude phone app, open <code class="ic">Artifacts</code> to see your board and edit it. Want a change? Just ask in plain words, like "add a filter for each client".</span><span class="l-ar">كل ما تصنعه يُحفظ في تبويب <code class="ic">Artifacts</code>. في تطبيق Claude على الهاتف افتح <code class="ic">Artifacts</code> لترى لوحتك وتعدّلها. تريد تغييرًا؟ اطلبه بكلمات بسيطة، مثل "أضف فلترًا لكل عميل".</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Your Artifacts tab</span><span class="l-ar">تبويب Artifacts</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/artifacts" target="_blank" rel="noopener">https://claude.ai/artifacts</a></div><figure class="shot loop"><video poster="assets/claude-live-dashboards/loop-flow.png" autoplay muted loop playsinline preload="metadata" aria-label="The setup in four steps: tell Claude the dashboard, it builds it around your KPIs, connect your apps, open it fresh"><source src="assets/claude-live-dashboards/loop-flow.mp4" type="video/mp4"></video><figcaption>The whole setup. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">A real one: Eliot Prince's morning briefing</span><span class="l-ar">مثال حقيقي: موجز الصباح عند Eliot Prince</span></h2><p><span class="l-en">Eliot Prince shows his builds in his video. One is a daily briefing that greets him by name with his projects, today's calendar and the emails waiting on him. The emails come from apps he connected to Claude, like Gmail.</span><span class="l-ar">يعرض Eliot Prince ما بناه في فيديو له. منها موجز يومي يحيّيه باسمه ويعرض مشاريعه وتقويم اليوم والرسائل التي تنتظر ردّه. والرسائل تأتي من تطبيقات ربطها بـ Claude، مثل Gmail.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Eliot Prince's video (CC BY)</span><span class="l-ar">فيديو Eliot Prince (CC BY)</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://www.youtube.com/watch?v=xQ3lvqP57uA" target="_blank" rel="noopener">https://www.youtube.com/watch?v=xQ3lvqP57uA</a></div><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/claude-live-dashboards/shot-eliot-brief.m.webp 1x, assets/claude-live-dashboards/shot-eliot-brief.m@2x.webp 2x" width="648" height="720"><source type="image/webp" srcset="assets/claude-live-dashboards/shot-eliot-brief.webp 1x, assets/claude-live-dashboards/shot-eliot-brief@2x.webp 2x" width="1280" height="720"><img src="assets/claude-live-dashboards/shot-eliot-brief.png" alt="Eliot Prince's real daily briefing dashboard with his projects list" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-live-dashboards/shot-eliot-brief@2x.webp"></picture><figcaption>Eliot Prince (CC BY), still from his video.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="step"><div class="num">08</div><div>
+    <h2><span class="l-en">His YouTube dashboard, fresh each morning</span><span class="l-ar">لوحة YouTube الخاصة به، محدّثة كل صباح</span></h2><p><span class="l-en">He asked for a clickable dashboard that pulls his YouTube analytics to review every morning. Claude built it with views, watch time and subscribers, and pinned it so it pulls fresh numbers each time he opens it.</span><span class="l-ar">طلب لوحة تفاعلية تجلب تحليلات قناته على YouTube ليراجعها كل صباح. بناها Claude بالمشاهدات ووقت المشاهدة والمشتركين، وثبّتها لتجلب أرقامًا جديدة كلما فتحها.</span></p><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/claude-live-dashboards/shot-eliot-yt.m.webp 1x, assets/claude-live-dashboards/shot-eliot-yt.m@2x.webp 2x" width="648" height="720"><source type="image/webp" srcset="assets/claude-live-dashboards/shot-eliot-yt.webp 1x, assets/claude-live-dashboards/shot-eliot-yt@2x.webp 2x" width="1280" height="720"><img src="assets/claude-live-dashboards/shot-eliot-yt.png" alt="Eliot Prince's real YouTube Morning Dashboard with Claude's note that it pulls fresh numbers each time he opens it" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-live-dashboards/shot-eliot-yt@2x.webp"></picture><figcaption>Eliot Prince (CC BY), still from his video.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  <div class="eyebrow"><span class="l-en">7 prompts for your next board</span><span class="l-ar">7 أوامر للوحتك القادمة</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Content calendar (Notion + Google Calendar)</span><span class="l-ar">1. تقويم المحتوى (Notion + Google Calendar)</span><button class="cpy" type="button">Copy</button></h4><pre>Build me a live content calendar.
+My channels: [Instagram, TikTok, LinkedIn]
+Pull my posts and their status from [my Notion content database] and my filming days from [Google Calendar].
+Show this week and next week as a calendar. Each post gets its status: idea, scripted, filmed, posted.
+Put anything overdue at the top, and count the posts per channel this month.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Client tracker (Notion + Gmail)</span><span class="l-ar">2. متابعة العملاء (Notion + Gmail)</span><button class="cpy" type="button">Copy</button></h4><pre>Build me a live client tracker.
+Pull my clients from [my Notion clients page] and my last email with each one from Gmail.
+For each client show: name, what we're working on, next step, due date, and days since we last spoke.
+Flag anyone I haven't replied to in [3] days at the top.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. A morning briefing</span><span class="l-ar">3. موجز الصباح</span><button class="cpy" type="button">Copy</button></h4><pre>Build me a morning briefing dashboard: today's meetings from [Google Calendar], unread emails that need a reply from Gmail, and my open projects from [Notion]. Greet me by name and put the most urgent thing first.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. A sales pipeline</span><span class="l-ar">4. خط المبيعات</span><button class="cpy" type="button">Copy</button></h4><pre>Build me a live sales pipeline from [your CRM or Notion deals page] and Gmail: deals by stage, value per stage, and deals with no reply in [5] days.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. Change the board</span><span class="l-ar">5. عدّل اللوحة</span><button class="cpy" type="button">Copy</button></h4><pre>Add a filter for [client or channel] and switch the chart to a weekly view. Keep everything else as it is.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">6. Check a number</span><span class="l-ar">6. تحقّق من رقم</span><button class="cpy" type="button">Copy</button></h4><pre>Show me how you got the number on the [revenue] card: which app, which records, and what you counted. If it's off, fix it to count [what you meant].</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">7. Set the refresh rhythm</span><span class="l-ar">7. حدّد إيقاع التحديث</span><button class="cpy" type="button">Copy</button></h4><pre>Refresh this dashboard when I open it if the data is older than [1 hour].</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">12 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Your business on one live dashboard</span><span class="l-ar">عملك كله على لوحة حيّة واحدة</span></span><span>TRACKER</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">Build your first <span class="em">board</span> today.</span><span class="l-ar">ابنِ أول <span class="em">لوحة</span> اليوم.</span></h2>
+  <p class="lead"><span class="l-en">Pick the one number you check every day. Ask Claude for a board around it tonight.</span><span class="l-ar">اختر الرقم الذي تراجعه كل يوم، واطلب من Claude لوحة حوله الليلة.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Example dashboards: Eliot Prince (CC BY), youtube.com/watch?v=xQ3lvqP57uA. Stills only, his words paraphrased</li><li>Plans, connectors and refresh from Anthropic's help center (support.claude.com) and claude.com, read 5 Dec 2026</li><li>The Karemops.ai chats are samples with made-up numbers. The help pages are real screenshots</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">13 / 13</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
