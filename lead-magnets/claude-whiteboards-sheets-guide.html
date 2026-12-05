@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan, track and report inside Claude | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide install disclaimer (Karem 2026-12-05): quiet, small, no warning colours */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · WORKSPACE</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 77</span><span class="l-ar">دليل عملي · رقم 77</span></div>
+  <h1><span class="l-en">Plan, track and report inside <span class="em">Claude.</span></span><span class="l-ar">خطّط وتابع واعرض النتائج داخل <span class="em">Claude.</span></span></h1>
+  <p class="lead"><span class="l-en">Claude now has three new tools: Whiteboards for planning, Sheets for trackers and budgets, and Data for dashboards from your company's numbers. Here's which plans get them, how to turn them on, and how a business owner uses each one.</span><span class="l-ar">أصبح لدى Claude ثلاث أدوات جديدة: Whiteboards للتخطيط، وSheets للمتابعة والميزانيات، وData للوحات المؤشرات من أرقام شركتك. إليك الخطط التي تشملها، وطريقة تفعيلها، وكيف يستخدم صاحب العمل كل واحدة منها.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Start a whiteboard to plan [your project, e.g. our new winter menu launch].
+Here's my brain dump: [say or paste everything: tasks, people, deadlines, worries].
+Group the ideas, put the steps in order, then turn it into a timeline
+with an owner and a date on every task. Show me what's missing.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 04 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 04 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">Which plans get them and what's still in beta, where to find them, the switch for Team and Enterprise owners, one ready prompt for each tool (a project timeline, a campaign tracker, a sales dashboard), one project run through all three, and 6 more prompts.</span><span class="l-ar">الخطط التي تشملها وما زال منها تجريبيًا، وأين تجدها، والإعداد الذي يتحكم به مالكو خطط Team وEnterprise، وأمر جاهز لكل أداة (جدول زمني لمشروع، ومتابعة حملات، ولوحة مبيعات)، ومشروع واحد يمر بالأدوات الثلاث، و6 أوامر إضافية.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">One workspace, three <span class="em">tools.</span></span><span class="l-ar">مساحة عمل واحدة، وثلاث <span class="em">أدوات.</span></span></h2>
+  <p><span class="l-en">Before, when you planned something with Claude, you got a long answer in a chat and then copied it into another app to work on it with your team. Now the board, the sheet and the dashboard stay in Claude, and your team can edit them with you.</span><span class="l-ar">في السابق، حين كنت تخطط لشيء مع Claude، كنت تحصل على إجابة طويلة في المحادثة ثم تنسخها إلى تطبيق آخر لتعمل عليها مع فريقك. الآن تبقى اللوحة والجدول ولوحة المؤشرات داخل Claude، ويستطيع فريقك تعديلها معك.</span></p>
+  <p><span class="l-en">Whiteboards is a shared board where you talk a plan through and Claude turns it into groups, steps and a timeline. Sheets is a spreadsheet Claude builds and edits with you, with tabs and formulas. Data answers questions about your company's numbers with dashboards and data stories.</span><span class="l-ar">Whiteboards لوحة مشتركة تشرح عليها خطتك، فيحوّلها Claude إلى مجموعات وخطوات وجدول زمني. وSheets جدول بيانات يبنيه Claude ويعدّله معك، بتبويبات ومعادلات. وData تجيب عن أسئلتك حول أرقام شركتك بلوحات مؤشرات وقصص من البيانات.</span></p>
+  <p><span class="l-en">Whiteboards and Sheets are in beta. Data is out of beta. The boards, sheets and chats in this guide are samples with a made-up café. Swap in your own business.</span><span class="l-ar">Whiteboards وSheets في مرحلة تجريبية (beta)، أما Data فقد خرجت منها. اللوحات والجداول والمحادثات في هذا الدليل أمثلة بمقهى افتراضي. ضع عملك مكانه.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A paid Claude plan: Pro, Max, Ultra, Team or Enterprise</li><li class="l-en">Claude on the web, the desktop app or the phone app</li><li class="l-en">For Data only: a connected data source, such as a data warehouse or a CRM</li><li class="l-ar">خطة مدفوعة في Claude: Pro أو Max أو Ultra أو Team أو Enterprise</li><li class="l-ar">Claude على الويب أو تطبيق الكمبيوتر أو تطبيق الهاتف</li><li class="l-ar">لأداة Data فقط: مصدر بيانات مربوط، مثل مستودع بيانات أو نظام CRM</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Whiteboards and Sheets are in beta, so some features are still missing (for example, sheets can't pull live data from your connected apps yet). Everything you make counts toward your plan's usage limits. Check a dashboard before you share it.</span><span class="l-ar">Whiteboards وSheets في مرحلة تجريبية، لذلك ما زالت بعض الميزات ناقصة (مثلًا، لا تستطيع الجداول بعدُ سحب بيانات مباشرة من تطبيقاتك المربوطة). كل ما تصنعه يُحتسب من حدود استخدام خطتك. راجع لوحة المؤشرات قبل مشاركتها.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  <div class="eyebrow"><span class="l-en">Turn them on, then use them</span><span class="l-ar">فعّلها ثم استخدمها</span></div><h2><span class="l-en">Check your plan, find them, put them to work</span><span class="l-ar">تحقق من خطتك، وجدها، وشغّلها</span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Check your plan</span><span class="l-ar">تحقق من خطتك</span></h2><p><span class="l-en">Anthropic launched Claude Whiteboards and Claude Sheets in beta on 10 November 2026, and Claude Dashboards became Claude Data, out of beta. The Help Center lists all three on the Pro, Max, Ultra, Team and Enterprise plans. They work on the web, the desktop app and the phone app. They aren't on the free plan.</span><span class="l-ar">أطلقت Anthropic أداتي Claude Whiteboards وClaude Sheets بنسخة تجريبية في 10 نوفمبر 2026، وتحولت Claude Dashboards إلى Claude Data وخرجت من المرحلة التجريبية. يذكر مركز المساعدة أن الأدوات الثلاث متاحة في خطط Pro وMax وUltra وTeam وEnterprise. تعمل على الويب وتطبيق الكمبيوتر وتطبيق الهاتف. وهي غير متاحة في الخطة المجانية.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Anthropic's announcement</span><span class="l-ar">إعلان Anthropic</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.com/blog/sheets-whiteboards-data" target="_blank" rel="noopener">https://claude.com/blog/sheets-whiteboards-data</a></div><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/claude-whiteboards-sheets/shot-launch.m.webp 1x, assets/claude-whiteboards-sheets/shot-launch.m@2x.webp 2x" width="831" height="623"><source type="image/webp" srcset="assets/claude-whiteboards-sheets/shot-launch.webp 1x, assets/claude-whiteboards-sheets/shot-launch@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whiteboards-sheets/shot-launch.png" alt="The real Anthropic announcement, with the line saying Whiteboards and Sheets launch in beta and Data is generally available on all paid plans circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whiteboards-sheets/shot-launch@2x.webp"></picture><figcaption>The real post, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Find them in Claude</span><span class="l-ar">جدها داخل Claude</span></h2><p><span class="l-en">There are two ways in. In any chat, just ask, like "Start a whiteboard to plan our launch" or "Build a campaign tracker". Or open the <code class="ic">Artifacts</code> tab and pick the <code class="ic">Whiteboard</code>, <code class="ic">Sheets</code> or <code class="ic">Data</code> tile, then describe what you want. Everything you make is saved in the <code class="ic">Artifacts</code> tab.</span><span class="l-ar">هناك طريقتان. في أي محادثة، اطلب ببساطة، مثل "Start a whiteboard to plan our launch" أو "Build a campaign tracker". أو افتح تبويب <code class="ic">Artifacts</code> واختر بطاقة <code class="ic">Whiteboard</code> أو <code class="ic">Sheets</code> أو <code class="ic">Data</code>، ثم صف ما تريد. كل ما تصنعه يُحفظ في تبويب <code class="ic">Artifacts</code>.</span></p><figure class="shot loop"><video poster="assets/claude-whiteboards-sheets/loop-find.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: open Claude, ask in a chat or open the Artifacts tab, pick a tile, describe it"><source src="assets/claude-whiteboards-sheets/loop-find.mp4" type="video/mp4"></video><figcaption>Two ways to start. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">On Team or Enterprise? Check the switch</span><span class="l-ar">على خطة Team أو Enterprise؟ تحقق من الإعداد</span></h2><p><span class="l-en">In the words of the Help Center, Sheets and Whiteboards are "on by default on Team plans, and off on Enterprise plans until an owner turns them on." Data is on by default on Team plans, and on Enterprise plans it turns on by default on 20 November 2026. An owner changes these in <code class="ic">Organization settings</code> > <code class="ic">Artifacts</code>, under <code class="ic">Templates</code>. On Pro, Max or Ultra, just ask in a chat.</span><span class="l-ar">بحسب نص مركز المساعدة، Sheets وWhiteboards "مفعّلتان افتراضيًا في خطط Team، ومعطّلتان في خطط Enterprise إلى أن يفعّلهما المالك". وData مفعّلة افتراضيًا في خطط Team، وفي خطط Enterprise تتفعّل افتراضيًا في 20 نوفمبر 2026. يغيّر المالك ذلك من <code class="ic">Organization settings</code> > <code class="ic">Artifacts</code>، تحت <code class="ic">Templates</code>. على Pro أو Max أو Ultra، اطلب ذلك في المحادثة فقط.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Artifacts admin guide (Help Center)</span><span class="l-ar">دليل المشرف للـ Artifacts (مركز المساعدة)</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans" target="_blank" rel="noopener">https://support.claude.com/en/articles/16994751-artifacts-admin-guide-for-team-and-enterprise-plans</a></div><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/claude-whiteboards-sheets/shot-defaults.m.webp 1x, assets/claude-whiteboards-sheets/shot-defaults.m@2x.webp 2x" width="859" height="644"><source type="image/webp" srcset="assets/claude-whiteboards-sheets/shot-defaults.webp 1x, assets/claude-whiteboards-sheets/shot-defaults@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whiteboards-sheets/shot-defaults.png" alt="The real Help Center admin guide, with the line about Sheets and Whiteboards defaults on Team and Enterprise plans circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whiteboards-sheets/shot-defaults@2x.webp"></picture><figcaption>The real Help Center page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Whiteboards: talk the plan, get a timeline</span><span class="l-ar">Whiteboards: اشرح الخطة، واحصل على جدول زمني</span></h2><p><span class="l-en">Say your messy plan out loud (tap the microphone next to send) or paste it. Claude groups the ideas, puts the steps in order and links the ones that depend on each other. Ask it to make a timeline with owners and dates. Your team edits the board live with you, and when it's settled Claude turns it into a doc or deck.</span><span class="l-ar">قل خطتك المبعثرة بصوتك (اضغط الميكروفون بجانب زر الإرسال) أو الصقها. يجمع Claude الأفكار، ويرتّب الخطوات، ويربط ما يعتمد بعضه على بعض. اطلب منه جدولًا زمنيًا بمسؤول وتاريخ لكل مهمة. يعدّل فريقك اللوحة معك مباشرة، وحين تكتمل يحوّلها Claude إلى مستند أو عرض.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Get started with Claude Whiteboards</span><span class="l-ar">ابدأ مع Claude Whiteboards</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards" target="_blank" rel="noopener">https://support.claude.com/en/articles/18324319-get-started-with-claude-whiteboards</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in any Claude chat</span><span class="l-ar">الصقه في أي محادثة مع Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Start a whiteboard to plan [your project, e.g. our new winter menu launch].
+Here's my brain dump: [say or paste everything: tasks, people, deadlines, worries].
+Group the ideas, put the steps in order, then turn it into a timeline
+with an owner and a date on every task. Show me what's missing.</pre></div><figure class="shot loop"><video poster="assets/claude-whiteboards-sheets/loop-board.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample whiteboard for a made-up café: four tasks move from brain dump to owners to a timeline with dates"><source src="assets/claude-whiteboards-sheets/loop-board.mp4" type="video/mp4"></video><figcaption>Brain dump to timeline. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Sheets: ask for the tracker</span><span class="l-ar">Sheets: اطلب جدول المتابعة</span></h2><p><span class="l-en">Ask for a tracker, a budget or a plan, and Claude builds a working sheet with tabs, formulas, dropdowns and formatting. Each edit Claude makes is outlined so you see what changed. Type = in a cell and describe a formula in plain words, or share the sheet so your team works in the same cells. Export it as .xlsx or CSV any time.</span><span class="l-ar">اطلب جدول متابعة أو ميزانية أو خطة، فيبني Claude جدولًا يعمل فعلًا بتبويبات ومعادلات وقوائم منسدلة وتنسيق. كل تعديل يجريه Claude يظهر محددًا لترى ما تغيّر. اكتب = في خلية وصف المعادلة بكلمات عادية، أو شارك الجدول ليعمل فريقك في الخلايا نفسها. صدّره بصيغة .xlsx أو CSV متى شئت.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Get started with Claude Sheets</span><span class="l-ar">ابدأ مع Claude Sheets</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets" target="_blank" rel="noopener">https://support.claude.com/en/articles/18324300-get-started-with-claude-sheets</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in any Claude chat</span><span class="l-ar">الصقه في أي محادثة مع Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Build a campaign tracker in Claude Sheets for [your business].
+Columns: campaign, owner, start date, budget, spent, left, status.
+Add a dropdown for status, a formula for "left", a totals row,
+and highlight anything over budget in red. Here are my campaigns: [paste them].</pre></div><figure class="shot loop"><video poster="assets/claude-whiteboards-sheets/loop-sheet.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample campaign tracker sheet for a made-up café fills in row by row, and one campaign that went over budget turns red"><source src="assets/claude-whiteboards-sheets/loop-sheet.mp4" type="video/mp4"></video><figcaption>A tracker from one prompt. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Data: ask your numbers in plain words</span><span class="l-ar">Data: اسأل أرقامك بكلام عادي</span></h2><p><span class="l-en">First connect your data: a data warehouse (Amazon Redshift, BigQuery, ClickHouse, Databricks or Snowflake) or an app you've connected to Claude, such as your CRM. Then ask a real question, not just "a chart". Claude writes the queries and builds a dashboard, and each chart shows its query so you can check the number.</span><span class="l-ar">اربط بياناتك أولًا: مستودع بيانات (Amazon Redshift أو BigQuery أو ClickHouse أو Databricks أو Snowflake) أو تطبيقًا ربطته بـ Claude، مثل نظام CRM. ثم اطرح سؤالًا حقيقيًا، لا مجرد "رسم بياني". يكتب Claude الاستعلامات ويبني لوحة المؤشرات، وكل رسم يعرض استعلامه لتتحقق من الرقم.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Get started with Claude Data</span><span class="l-ar">ابدأ مع Claude Data</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/17454700-get-started-with-claude-data" target="_blank" rel="noopener">https://support.claude.com/en/articles/17454700-get-started-with-claude-data</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste once your data is connected</span><span class="l-ar">الصقه بعد ربط بياناتك</span></span><button class="cpy" type="button">Copy</button></div><pre>Using my connected [warehouse or app, e.g. BigQuery, Salesforce],
+build a dashboard: how did this month's sales compare with last month's, by [branch / product / channel]?
+Show the top 3 changes and tell me in one line what to look at first.</pre></div><figure class="shot loop"><video poster="assets/claude-whiteboards-sheets/loop-data.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude chat asks how this month's sales compare with last month by branch and gets a dashboard"><source src="assets/claude-whiteboards-sheets/loop-data.mp4" type="video/mp4"></video><figcaption>A dashboard from a question. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Run one project through all three</span><span class="l-ar">مرّر مشروعًا واحدًا عبر الثلاث</span></h2><p><span class="l-en">Next time you plan something, use the three in a row. Plan it on a whiteboard, turn the tasks into a tracker in Sheets, then watch the results on a Data dashboard. Share each one with the people who work on it, so everyone works from the same plan and the same numbers.</span><span class="l-ar">في المرة القادمة التي تخطط فيها لشيء، استخدم الثلاث بالتتابع. خطّط له على لوحة، وحوّل المهام إلى جدول متابعة في Sheets، ثم تابع النتائج على لوحة مؤشرات في Data. شارك كل واحدة مع من يعمل عليها، ليعمل الجميع من الخطة نفسها والأرقام نفسها.</span></p><figure class="shot loop"><video poster="assets/claude-whiteboards-sheets/loop-flow.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: plan on a whiteboard, track in Sheets, report in Data, share with the team"><source src="assets/claude-whiteboards-sheets/loop-flow.mp4" type="video/mp4"></video><figcaption>Plan, tracker, dashboard. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  <div class="eyebrow"><span class="l-en">6 more prompts</span><span class="l-ar">6 أوامر إضافية</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Run your weekly team meeting on a board</span><span class="l-ar">1. أدر اجتماع فريقك الأسبوعي على لوحة</span><button class="cpy" type="button">Copy</button></h4><pre>Start a whiteboard for our weekly team check-in. Everyone will add notes on what went well, what didn't and what's blocked. Then group the notes by theme and draft the action items for each person, with a date.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Lay out a decision</span><span class="l-ar">2. اعرض قرارًا أمامك</span><button class="cpy" type="button">Copy</button></h4><pre>Put the options for this decision on a whiteboard, with the cost, the risk and the upside of each: [describe the decision, e.g. open a second branch or start delivery]. Then tell me which one you'd pick and why.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. A hiring budget</span><span class="l-ar">3. ميزانية التوظيف</span><button class="cpy" type="button">Copy</button></h4><pre>Make a hiring budget in Claude Sheets by role and quarter for next year: [list the roles and salaries]. Add tabs for each quarter, a totals tab with formulas across tabs, and a chart of the total cost by quarter.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. A monthly cash sheet</span><span class="l-ar">4. جدول النقد الشهري</span><button class="cpy" type="button">Copy</button></h4><pre>Build a monthly cash sheet for my business: money in, money out by category, and what's left. Here are last month's numbers: [paste them]. Flag any category that grew more than 20% versus the month before.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. A sales story for the team</span><span class="l-ar">5. قصة مبيعات للفريق</span><button class="cpy" type="button">Copy</button></h4><pre>From my connected sales data, turn this quarter's numbers into a short data story for my team: what went up, what went down, and the 3 things we should do next quarter.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">6. Board to plan</span><span class="l-ar">6. من اللوحة إلى خطة</span><button class="cpy" type="button">Copy</button></h4><pre>Turn this board into a project plan doc: goal, owners, dates, budget and the first 3 tasks for this week. Then make a tracker in Claude Sheets from the same tasks so the team can tick them off.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Plan, track and report inside Claude</span><span class="l-ar">خطّط وتابع واعرض النتائج داخل Claude</span></span><span>WORKSPACE</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">Plan your next project on a <span class="em">board.</span></span><span class="l-ar">خطّط لمشروعك القادم على <span class="em">لوحة.</span></span></h2>
+  <p class="lead"><span class="l-en">Pick the project you keep putting off. Open a whiteboard and talk it through for 5 minutes.</span><span class="l-ar">اختر المشروع الذي تؤجله دائمًا. افتح لوحة واشرحه لمدة 5 دقائق.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Claude Whiteboards, Claude Sheets and Claude Data are made by Anthropic. Facts from Anthropic's announcement (10 Nov 2026) and the Claude Help Center, read on 5 Dec 2026. Karemops.ai isn't paid by Anthropic</li><li>The board, sheet and chats are samples with a made-up café and made-up names. The two web pages are real screenshots</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
