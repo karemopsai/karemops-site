@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a floor plan into a 3D tour | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide install disclaimer (Karem 2026-12-05): quiet, small, no warning colours */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · TOUR</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 80</span><span class="l-ar">دليل عملي · رقم 80</span></div>
+  <h1><span class="l-en">Turn a floor plan into a 3D <span class="em">tour.</span></span><span class="l-ar">حوّل مخطط البيت إلى جولة <span class="em">ثلاثية الأبعاد.</span></span></h1>
+  <p class="lead"><span class="l-en">Drop a floor plan in a folder, paste one message in the Code tab of the Claude app, and get a page you can walk through: walls from the plan, rooms labelled, simple furniture, arrows on a computer and a joystick on a phone.</span><span class="l-ar">ضع مخطط البيت في مجلد، والصق رسالة واحدة في تبويب Code في تطبيق Claude، واحصل على صفحة تمشي داخلها: جدران من المخطط، وأسماء الغرف، وأثاث بسيط، والأسهم على الكمبيوتر وعصا تحكم على الهاتف.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Build me a walkable 3D tour from the floor plan image in this folder.
+
+1. Read the plan: walls, doors, windows, room names. Use its sizes. If it has none, guess real ones (a door is about 0.9 m) and tell me.
+2. Make one file, tour.html, that opens with a double-click. Load three.js from a CDN inside the page. Install nothing.
+3. Walls 2.7 m high, gaps for doors, glass in windows. A floor colour and a floating name label per room.
+4. Simple box furniture: beds, a sofa and a table in the living room, kitchen counters.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">What plan to use, the one message we tested on a sample plan, how to walk through the result, how to open it on a phone with a free link, the pitch to builders and agents, and 6 prompts to change it.</span><span class="l-ar">أي مخطط تستخدم، والرسالة الواحدة التي جرّبناها على مخطط تجريبي، وكيف تمشي داخل النتيجة، وكيف تفتحها على هاتفك برابط مجاني، والعرض الذي ترسله لشركات البناء والوسطاء العقاريين، و6 أوامر لتعديلها.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">Walk through it before it's <span class="em">built.</span></span><span class="l-ar">امشِ فيه قبل أن <span class="em">يُبنى.</span></span></h2>
+  <p><span class="l-en">Home builders and estate agents post floor plans for every model, and most buyers can't picture a home from lines on paper. A tour they can walk through on their phone fixes that.</span><span class="l-ar">شركات البناء والوسطاء العقاريون ينشرون مخططًا لكل نموذج، ومعظم المشترين لا يتخيلون البيت من خطوط على ورق. جولة يمشون فيها على هواتفهم تحل ذلك.</span></p>
+  <p><span class="l-en">Claude Code can build it from the plan in one go. It's a single HTML page that uses three.js, a free 3D library, loaded inside the page. No Blender, no plugins, nothing to install.</span><span class="l-ar">يستطيع Claude Code بناءها من المخطط دفعة واحدة. هي صفحة HTML واحدة تستخدم three.js، وهي مكتبة ثلاثية الأبعاد مجانية تُحمَّل داخل الصفحة. لا Blender، ولا إضافات، ولا شيء تثبّته.</span></p>
+  <p><span class="l-en">Be honest about what you get: simple shapes and soft light, good for feeling the layout. It's not a photoreal render and not a measured drawing. Everything shown here was built from a made-up sample plan.</span><span class="l-ar">كن صادقًا بشأن ما تحصل عليه: أشكال بسيطة وإضاءة هادئة، تكفي ليشعر المشتري بتوزيع البيت. ليست صورة واقعية ولا رسمًا هندسيًا بالمقاسات. كل ما تراه هنا بُني من مخطط تجريبي مختلَق.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">The Claude desktop app with the Code tab, on a paid plan</li><li class="l-en">A clear floor plan image (PNG or JPG, or a screenshot of a PDF page) with room names, and sizes if it has them</li><li class="l-en">For the phone link: a free Netlify account</li><li class="l-ar">تطبيق Claude على الكمبيوتر مع تبويب Code، بخطة مدفوعة</li><li class="l-ar">صورة واضحة لمخطط البيت (PNG أو JPG، أو لقطة شاشة لصفحة PDF) فيها أسماء الغرف، ومقاساتها إن وُجدت</li><li class="l-ar">لرابط الهاتف: حساب مجاني على Netlify</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Netlify links are public: anyone with the link can open the tour. Only upload plans you're allowed to share, and keep a builder's sample between you and that builder.</span><span class="l-ar">روابط Netlify عامة: أي شخص معه الرابط يستطيع فتح الجولة. لا ترفع إلا مخططات يحق لك مشاركتها، واجعل عيّنة شركة البناء بينك وبينها فقط.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  <div class="eyebrow"><span class="l-en">One message, one page</span><span class="l-ar">رسالة واحدة، صفحة واحدة</span></div><h2><span class="l-en">Plan in, tour out, link to your phone</span><span class="l-ar">المخطط يدخل، والجولة تخرج، والرابط على هاتفك</span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Put the floor plan in a folder</span><span class="l-ar">ضع المخطط في مجلد</span></h2><p><span class="l-en">Make a new folder, for example <code class="ic">tour</code> on your Desktop, and put the floor plan image in it. Clean, top-down plans with room names work best. Photos of a printed plan work too if they're straight and sharp. If the plan has sizes, Claude uses them.</span><span class="l-ar">أنشئ مجلدًا جديدًا، مثلًا <code class="ic">tour</code> على سطح المكتب، وضع فيه صورة المخطط. المخططات النظيفة المرسومة من الأعلى مع أسماء الغرف تعطي أفضل نتيجة. صورة لمخطط مطبوع تنفع أيضًا إذا كانت مستقيمة وواضحة. وإذا كان في المخطط مقاسات، يستخدمها Claude.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Download the Claude app</span><span class="l-ar">نزّل تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/floorplan-3d-tour/shot-plan-to-3d.webp 1x, assets/floorplan-3d-tour/shot-plan-to-3d@2x.webp 2x" width="1280" height="720"><img src="assets/floorplan-3d-tour/shot-plan-to-3d.png" alt="A made-up sample floor plan next to the 3D view from above that Claude built from it" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/floorplan-3d-tour/shot-plan-to-3d@2x.webp"></picture><figcaption>Left: the sample plan. Right: what our test built. Built from a sample plan.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Paste one message in the Code tab</span><span class="l-ar">الصق رسالة واحدة في تبويب Code</span></h2><p><span class="l-en">In the Claude app, click <code class="ic">Code</code>, pick your <code class="ic">tour</code> folder, paste this and click <code class="ic">Allow</code> when it asks. We tested it on the sample plan above.</span><span class="l-ar">في <code class="ic">Code</code> اختر مجلد <code class="ic">tour</code> والصق هذه الرسالة ثم <code class="ic">Allow</code>. جرّبناها على المخطط التجريبي.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in the Code tab</span><span class="l-ar">الصقه في تبويب Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Build me a walkable 3D tour from the floor plan image in this folder.
+
+1. Read the plan: walls, doors, windows, room names. Use its sizes. If it has none, guess real ones (a door is about 0.9 m) and tell me.
+2. Make one file, tour.html, that opens with a double-click. Load three.js from a CDN inside the page. Install nothing.
+3. Walls 2.7 m high, gaps for doors, glass in windows. A floor colour and a floating name label per room.
+4. Simple box furniture: beds, a sofa and a table in the living room, kitchen counters.
+5. Soft light, plus a ceiling light in each room.
+6. Computer: arrow keys or WASD to walk, drag to look. Phone: a joystick bottom left to walk, finger drag to look. No walking through walls. A view-from-above button and a line explaining the controls.
+7. Start at the front door. Simple shapes, not photoreal. Then open it for me and list anything on the plan you weren't sure about.</pre></div><figure class="shot loop"><video poster="assets/floorplan-3d-tour/loop-build.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude Code chat reading a floor plan and building a walkable tour page"><source src="assets/floorplan-3d-tour/loop-build.mp4" type="video/mp4"></video><figcaption>One message, one page. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Walk through it on your computer</span><span class="l-ar">امشِ داخلها على الكمبيوتر</span></h2><p><span class="l-en">Double-click <code class="ic">tour.html</code>. You start at the front door. Arrow keys or <code class="ic">WASD</code> walk, dragging looks around, walls stop you, and <code class="ic">View from above</code> shows the whole home. If a wall or door is off, use prompt 6 below.</span><span class="l-ar">انقر مرتين على <code class="ic">tour.html</code>. تبدأ عند الباب الأمامي. الأسهم أو <code class="ic">WASD</code> للمشي، والسحب للنظر حولك، والجدران توقفك، و<code class="ic">View from above</code> يعرض البيت كله من الأعلى. إذا كان جدار أو باب في غير مكانه، استخدم الأمر 6 أدناه.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/floorplan-3d-tour/shot-build-walk.webp 1x, assets/floorplan-3d-tour/shot-build-walk@2x.webp 2x" width="1280" height="720"><img src="assets/floorplan-3d-tour/shot-build-walk.png" alt="The real page from our test: the living room of the sample plan with a sofa, a table and the room label, plus the phone view with a joystick" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/floorplan-3d-tour/shot-build-walk@2x.webp"></picture><figcaption>The real page from our test. Built from a sample plan.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Open it on your phone</span><span class="l-ar">افتحها على هاتفك</span></h2><p><span class="l-en">Go to Netlify Drop on your computer and drag <code class="ic">tour.html</code> onto the page. You get a link. Open it on your phone, or send it to someone: the joystick bottom left walks, a finger drag looks around. Netlify's free plan keeps it up. Sign up free so the link stays in your account.</span><span class="l-ar">افتح Netlify Drop على الكمبيوتر واسحب <code class="ic">tour.html</code> إلى الصفحة. تحصل على رابط. افتحه على هاتفك أو أرسله لأي شخص: عصا التحكم أسفل اليسار للمشي، وسحب الإصبع للنظر. الخطة المجانية في Netlify تبقيها متاحة. سجّل مجانًا ليبقى الرابط في حسابك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Netlify Drop</span><span class="l-ar">Netlify Drop</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://app.netlify.com/drop" target="_blank" rel="noopener">https://app.netlify.com/drop</a></div><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/floorplan-3d-tour/shot-netlify.m.webp 1x, assets/floorplan-3d-tour/shot-netlify.m@2x.webp 2x" width="648" height="720"><source type="image/webp" srcset="assets/floorplan-3d-tour/shot-netlify.webp 1x, assets/floorplan-3d-tour/shot-netlify@2x.webp 2x" width="1280" height="720"><img src="assets/floorplan-3d-tour/shot-netlify.png" alt="The real Netlify Drop page with its drop area circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/floorplan-3d-tour/shot-netlify@2x.webp"></picture><figcaption>The real page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Send a builder a sample from their own plan</span><span class="l-ar">أرسل لشركة بناء عيّنة من مخططها</span></h2><p><span class="l-en">Pick a home builder or estate agent who posts floor plans on their site. Build a tour from one of their public plans, put it on Netlify, and send them the link with the message below. A sample of their own home does the selling for you.</span><span class="l-ar">اختر شركة بناء أو وسيطًا عقاريًا ينشر مخططات على موقعه. ابنِ جولة من أحد مخططاته العامة، وارفعها على Netlify، وأرسل له الرابط مع الرسالة أدناه. عيّنة من بيته هو تقوم بالإقناع عنك. الرسالة بالإنجليزية، واطلب من Claude ترجمتها إن احتجت.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Send by email or DM</span><span class="l-ar">أرسله بالبريد أو برسالة</span></span><button class="cpy" type="button">Copy</button></div><pre>Hi [Name], I saw the floor plan for [Model name] on your site. I turned it into a 3D tour you can walk through on a phone: [your Netlify link]
+
+It's a quick sample made from your public plan, simple shapes, not a full render. I can make one for every model so buyers can walk the home before it's built.
+
+Want me to do your next model so you can see how buyers use it?</pre></div><figure class="shot loop"><video poster="assets/floorplan-3d-tour/loop-pitch.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: find a builder, build a tour from their public plan, put it on Netlify, send the link"><source src="assets/floorplan-3d-tour/loop-pitch.mp4" type="video/mp4"></video><figcaption>The pitch. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  <div class="eyebrow"><span class="l-en">6 prompts to change it</span><span class="l-ar">6 أوامر لتعديلها</span></div><h2><span class="l-en">Paste one in the Code tab, change the [brackets]</span><span class="l-ar">الصق واحدًا في تبويب Code وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Change the materials</span><span class="l-ar">1. غيّر الخامات</span><button class="cpy" type="button">Copy</button></h4><pre>In tour.html, make the floors light oak in the living room and bedrooms and grey tiles in the kitchen and bath. Walls warm white, kitchen counters dark green. Keep everything else the same and open it for me.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Add a room</span><span class="l-ar">2. أضف غرفة</span><button class="cpy" type="button">Copy</button></h4><pre>Add a room to tour.html: a [3 x 4 m office] off the [right end of the hall]. Give it a door, a window on the outside wall, a desk, a chair and a label. Then check I can walk into it without going through a wall.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. Better phone controls</span><span class="l-ar">3. تحكم أفضل على الهاتف</span><button class="cpy" type="button">Copy</button></h4><pre>Make tour.html easier on a phone: a bigger joystick, look by dragging anywhere else, a button that jumps to each room, and keep it smooth on an older phone. Test it at a 390 px wide screen and tell me what you changed.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. A client-ready version</span><span class="l-ar">4. نسخة جاهزة للعميل</span><button class="cpy" type="button">Copy</button></h4><pre>Make a client version of tour.html and save it as tour-client.html: a start screen with [Builder name], the model name and a Start button, a room list that jumps to each room, each room's size on its label, and one small line at the bottom: "Layout from the floor plan. Simple shapes, not for building."</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. The outreach message</span><span class="l-ar">5. رسالة التواصل</span><button class="cpy" type="button">Copy</button></h4><pre>Write 3 short messages to [a home builder / an estate agent] offering walkable 3D tours of their floor plans. Say I already made one from their [Model name] plan, with this link: [link]. Under 80 words each, friendly, no hype, one question at the end.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">6. Fix what it got wrong</span><span class="l-ar">6. أصلح ما أخطأ فيه</span><button class="cpy" type="button">Copy</button></h4><pre>Compare tour.html with the floor plan image. List every wall, door, window or room size that doesn't match, fix them, and tell me what you changed.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 09</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Turn a floor plan into a 3D tour</span><span class="l-ar">حوّل مخطط البيت إلى جولة ثلاثية الأبعاد</span></span><span>TOUR</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">Build your first <span class="em">tour.</span></span><span class="l-ar">ابنِ جولتك <span class="em">الأولى.</span></span></h2>
+  <p class="lead"><span class="l-en">Pick one builder near you tonight. Build their best-selling model and send the link tomorrow.</span><span class="l-ar">اختر الليلة شركة بناء قريبة منك. ابنِ أكثر نموذج يُباع عندها، وأرسل الرابط غدًا.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>three.js (threejs.org) is a free, open source 3D library under the MIT license, loaded from the jsDelivr CDN inside the page</li><li>Netlify Drop (app.netlify.com/drop): free plan and public links, read on its page 5 Dec 2026. Karemops.ai isn't paid by Netlify</li><li>The floor plan, Sample Homes and every room are made up. The 3D shots are the real page from our test, built from that sample plan</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 09</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
