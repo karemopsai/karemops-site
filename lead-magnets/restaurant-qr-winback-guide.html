@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bring your guests back with a QR and Claude | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide install disclaimer (Karem 2026-12-05): quiet, small, no warning colours */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · TABLE</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 75</span><span class="l-ar">دليل عملي · رقم 75</span></div>
+  <h1><span class="l-en">Bring your guests <span class="em">back</span> with a QR and Claude.</span><span class="l-ar">أعِد ضيوفك <span class="em">مرة أخرى</span> برمز QR وClaude.</span></h1>
+  <p class="lead"><span class="l-en">A QR code on every table opens a short form. The answers land in a Google Sheet. On a slow day, Claude writes the offer and picks the guests to send it to. All with free tools.</span><span class="l-ar">رمز QR على كل طاولة يفتح استمارة قصيرة. تصل الإجابات إلى جدول Google Sheets. وفي اليوم الهادئ يكتب Claude العرض ويختار الضيوف الذين يُرسل إليهم. كل ذلك بأدوات مجانية.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>I run [restaurant name]. Here are my sales notes for the last 4 weeks: [paste covers or sales per day].
+Attached is my guest sheet (CSV from Google Sheets).
+1. Which day is slowest? Show me why in one line.
+2. Write one offer for that day that won't hurt my margin. Our menu: [paste or attach].
+3. Pick the guests who fit the offer (favourite dish), only rows where the consent column says yes.
+4. Write the message 3 ways: WhatsApp, SMS under 160 characters, and a short email. Each one ends with how to opt out.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 05 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 05 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">How to build the guest form in Google Forms or Tally, send the answers to a Google Sheet, turn the form link into a free QR code, ask for consent the right way, the slow-day prompt, the weekly birthday and win-back prompt, an optional paid tool that sends for you, and 6 more prompts.</span><span class="l-ar">كيف تبني استمارة الضيوف في Google Forms أو Tally، وترسل الإجابات إلى جدول Google Sheets، وتحوّل رابط الاستمارة إلى رمز QR مجاني، وتطلب الموافقة بالطريقة الصحيحة، وأمر اليوم الهادئ، والأمر الأسبوعي لأعياد الميلاد والضيوف الغائبين، وأداة مدفوعة اختيارية ترسل عنك، و6 أوامر إضافية.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">One scan, a guest who <span class="em">returns.</span></span><span class="l-ar">مسحة واحدة، وضيف <span class="em">يعود.</span></span></h2>
+  <p><span class="l-en">Most guests eat once and you never hear from them again, because you have no way to reach them. A QR on the table fixes that: they scan, leave their name, phone, email, favourite dish and birthday, and tick yes to offers. In return they get a small reward on their next visit.</span><span class="l-ar">معظم الضيوف يأكلون مرة واحدة ثم لا تسمع عنهم أبدًا، لأنه لا وسيلة لديك للوصول إليهم. رمز QR على الطاولة يحل ذلك: يمسحونه، ويتركون الاسم والهاتف والبريد والطبق المفضل وتاريخ الميلاد، ويوافقون على تلقي العروض. وفي المقابل يحصلون على مكافأة صغيرة في زيارتهم القادمة.</span></p>
+  <p><span class="l-en">Then Claude does the thinking. Give it your sales notes and the sheet, and it finds the slow day, writes an offer that fits, picks the guests who will like it and writes the WhatsApp, text or email for each.</span><span class="l-ar">ثم يتولى Claude التفكير. أعطه ملاحظات المبيعات والجدول، فيجد اليوم الهادئ، ويكتب عرضًا مناسبًا، ويختار الضيوف الذين سيعجبهم، ويكتب رسالة واتساب أو نصية أو بريدًا لكل منهم.</span></p>
+  <p><span class="l-en">Every name and number here is a sample, from a made-up restaurant called Sample Bistro. Swap in your own.</span><span class="l-ar">كل الأسماء والأرقام هنا أمثلة من مطعم افتراضي اسمه Sample Bistro. ضع بياناتك مكانها.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A free Google account (for Google Forms and Google Sheets), or a free Tally account</li><li class="l-en">Any Claude plan, in the app or at claude.ai</li><li class="l-en">A printer for the table cards, and the restaurant's phone for sending</li><li class="l-ar">حساب Google مجاني (لـ Google Forms وGoogle Sheets)، أو حساب Tally مجاني</li><li class="l-ar">أي خطة في Claude، في التطبيق أو على claude.ai</li><li class="l-ar">طابعة لبطاقات الطاولات، وهاتف المطعم للإرسال</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Only message guests who ticked yes, and make stopping easy: every message ends with how to opt out, and you remove those guests the same day. Rules on marketing texts differ by country, so check yours before you send.</span><span class="l-ar">راسل فقط الضيوف الذين وافقوا، واجعل التوقف سهلًا: كل رسالة تنتهي بطريقة إلغاء الاشتراك، وتحذف هؤلاء الضيوف في اليوم نفسه. قوانين الرسائل التسويقية تختلف من بلد لآخر، فتحقق من قوانين بلدك قبل الإرسال.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  <div class="eyebrow"><span class="l-en">The free way</span><span class="l-ar">الطريقة المجانية</span></div><h2><span class="l-en">Form, sheet, QR, then Claude</span><span class="l-ar">استمارة، جدول، QR، ثم Claude</span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Build the guest form</span><span class="l-ar">ابنِ استمارة الضيوف</span></h2><p><span class="l-en">Open Google Forms and start a <code class="ic">Blank form</code>, or use Tally (both free). Ask Claude for the questions, then add them, with one required tick box for offers.</span><span class="l-ar">افتح Google Forms وابدأ <code class="ic">Blank form</code>، أو استخدم Tally (كلاهما مجاني). اطلب من Claude الأسئلة، ثم أضفها مع خانة موافقة إلزامية على العروض.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Google Forms</span><span class="l-ar">Google Forms</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://forms.google.com" target="_blank" rel="noopener">https://forms.google.com</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in a Claude chat</span><span class="l-ar">الصقه في محادثة Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Write a 30-second guest form for my restaurant, [name], in [language]: first name, phone, email, favourite dish (from: [3 to 6 dishes]), birthday (day and month).
+Add a required tick box: "Yes, send me offers. I can opt out any time." Give me a title and a one-line welcome.</pre></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/restaurant-qr-winback/shot-google-forms.webp 1x, assets/restaurant-qr-winback/shot-google-forms@2x.webp 2x" width="1280" height="720"><img src="assets/restaurant-qr-winback/shot-google-forms.png" alt="The real Google Forms page, with the Forms logo and the Sign in button circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/restaurant-qr-winback/shot-google-forms@2x.webp"></picture><figcaption>The real page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Send the answers to a Google Sheet</span><span class="l-ar">أرسل الإجابات إلى جدول Google Sheets</span></h2><p><span class="l-en">In Google Forms: open <code class="ic">Responses</code>, click <code class="ic">More</code>, then <code class="ic">Select destination for responses</code> and <code class="ic">Create a new spreadsheet</code>. In Tally: open your published form's <code class="ic">Integrations</code> tab and click <code class="ic">Connect to Google Sheets</code>. Each new guest now lands as a row.</span><span class="l-ar">في Google Forms: افتح <code class="ic">Responses</code>، واضغط <code class="ic">More</code>، ثم <code class="ic">Select destination for responses</code> و<code class="ic">Create a new spreadsheet</code>. في Tally: افتح تبويب <code class="ic">Integrations</code> في استمارتك المنشورة واضغط <code class="ic">Connect to Google Sheets</code>. كل ضيف جديد يصل الآن كصف.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Tally (tally.so)</span><span class="l-ar">Tally (tally.so)</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://tally.so" target="_blank" rel="noopener">https://tally.so</a></div><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/restaurant-qr-winback/shot-tally.m.webp 1x, assets/restaurant-qr-winback/shot-tally.m@2x.webp 2x" width="648" height="720"><source type="image/webp" srcset="assets/restaurant-qr-winback/shot-tally.webp 1x, assets/restaurant-qr-winback/shot-tally@2x.webp 2x" width="1280" height="720"><img src="assets/restaurant-qr-winback/shot-tally.png" alt="The real Tally homepage, with the Create a free form button circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/restaurant-qr-winback/shot-tally@2x.webp"></picture><figcaption>The real homepage, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Turn the form link into a QR code</span><span class="l-ar">حوّل رابط الاستمارة إلى رمز QR</span></h2><p><span class="l-en">Copy your form's link (<code class="ic">Send</code> in Google Forms, <code class="ic">Share</code> in Tally), open it in Chrome, then <code class="ic">More</code>, <code class="ic">Cast, save, and share</code>, <code class="ic">Create QR code</code>, and <code class="ic">Download</code>. Print it on a small card for each table, with the reward: for example, a free dessert on your next visit, valid 20 days.</span><span class="l-ar">انسخ رابط استمارتك (<code class="ic">Send</code> في Google Forms، و<code class="ic">Share</code> في Tally)، وافتحه في Chrome، ثم <code class="ic">More</code> و<code class="ic">Cast, save, and share</code> و<code class="ic">Create QR code</code> و<code class="ic">Download</code>. اطبعه على بطاقة صغيرة لكل طاولة مع المكافأة: مثلًا، حلوى مجانية في زيارتك القادمة، صالحة 20 يومًا.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in a Claude chat</span><span class="l-ar">الصقه في محادثة Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Write the text for a small table card at [restaurant name].
+It says: scan the QR, leave your details, and get [reward] on your next visit, valid [number] days.
+Max 15 words, warm, no pressure. Give me 3 versions in [language].</pre></div><figure class="shot loop"><video poster="assets/restaurant-qr-winback/loop-form.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: the guest scans the table QR, fills name, phone, email, favourite dish and birthday, ticks yes to offers, and a row lands in the sheet"><source src="assets/restaurant-qr-winback/loop-form.mp4" type="video/mp4"></video><figcaption>From the table to your sheet. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Ask first, make leaving easy</span><span class="l-ar">اطلب الإذن أولًا، واجعل المغادرة سهلة</span></h2><p><span class="l-en">The tick box is required and never ticked for them. Every message you send ends with how to stop, like <code class="ic">Reply STOP to stop these messages</code>. Anyone who says stop gets marked in an <code class="ic">Opted out</code> column the same day, and Claude skips them.</span><span class="l-ar">خانة الموافقة إلزامية ولا تُعلَّم نيابة عن الضيف أبدًا. كل رسالة ترسلها تنتهي بطريقة التوقف، مثل <code class="ic">Reply STOP to stop these messages</code>. ومن يطلب التوقف يُعلَّم في عمود <code class="ic">Opted out</code> في اليوم نفسه، ويتجاوزه Claude.</span></p></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Slow day? Claude writes the offer and picks the guests</span><span class="l-ar">يوم هادئ؟ Claude يكتب العرض ويختار الضيوف</span></h2><p><span class="l-en">In Google Sheets, click <code class="ic">File</code>, <code class="ic">Download</code>, <code class="ic">Comma separated values (.csv)</code>. Attach it to a Claude chat with your sales notes and paste this. You get the slow day, an offer, the guests who fit and the message in 3 versions. Send it from the restaurant's phone, only to the guests on the list.</span><span class="l-ar">في Google Sheets اضغط <code class="ic">File</code> ثم <code class="ic">Download</code> ثم <code class="ic">Comma separated values (.csv)</code>. أرفقه في محادثة Claude مع ملاحظات المبيعات والصق هذا. تحصل على اليوم الهادئ، وعرض، والضيوف المناسبين، والرسالة بثلاث صيغ. أرسلها من هاتف المطعم، فقط للضيوف في القائمة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste with your sheet attached</span><span class="l-ar">الصقه مع إرفاق الجدول</span></span><button class="cpy" type="button">Copy</button></div><pre>I run [restaurant name]. Here are my sales notes for the last 4 weeks: [paste covers or sales per day].
+Attached is my guest sheet (CSV from Google Sheets).
+1. Which day is slowest? Show me why in one line.
+2. Write one offer for that day that won't hurt my margin. Our menu: [paste or attach].
+3. Pick the guests who fit the offer (favourite dish), only rows where the consent column says yes.
+4. Write the message 3 ways: WhatsApp, SMS under 160 characters, and a short email. Each one ends with how to opt out.</pre></div><figure class="shot loop"><video poster="assets/restaurant-qr-winback/loop-slowday.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude chat: Tuesday is slow at Sample Bistro, Claude writes a free dessert offer, picks 38 opted-in guests and adds an opt-out line"><source src="assets/restaurant-qr-winback/loop-slowday.mp4" type="video/mp4"></video><figcaption>Slow Tuesday, one chat. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Every Monday: birthdays and guests who left</span><span class="l-ar">كل يوم اثنين: أعياد الميلاد والضيوف الغائبون</span></h2><p><span class="l-en">Add a <code class="ic">Last visit</code> column you update when a guest comes back (or a date you note at the table). Once a week, attach the sheet and paste this. Claude lists this week's birthdays and anyone gone over 30 days, and writes a short message for each.</span><span class="l-ar">أضف عمود <code class="ic">Last visit</code> تحدّثه حين يعود الضيف (أو تاريخًا تسجله على الطاولة). مرة في الأسبوع أرفق الجدول والصق هذا. يذكر لك Claude أعياد ميلاد هذا الأسبوع ومن غاب أكثر من 30 يومًا، ويكتب رسالة قصيرة لكل منهم.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste with your sheet attached</span><span class="l-ar">الصقه مع إرفاق الجدول</span></span><button class="cpy" type="button">Copy</button></div><pre>Here is my guest sheet (CSV). Today is [date].
+1. Birthdays in the next 7 days: list them, with their favourite dish.
+2. Guests whose last visit was more than 30 days ago.
+Use only rows where the consent column says yes, and skip anyone marked opted out.
+Write one short message per guest, using their first name and favourite dish. Each ends with "Reply STOP to stop these messages".</pre></div><figure class="shot loop"><video poster="assets/restaurant-qr-winback/loop-birthday.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude chat listing two guest birthdays this week with their favourite dishes and writing a dessert text for each"><source src="assets/restaurant-qr-winback/loop-birthday.mp4" type="video/mp4"></video><figcaption>Birthdays, written for you. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Optional: let GoHighLevel send it for you</span><span class="l-ar">اختياري: دع GoHighLevel يرسل عنك</span></h2><p><span class="l-en">Sending by hand works for a few dozen guests. When it's hundreds, GoHighLevel is a paid CRM that can send the texts and emails on its own with its workflow builder. Starter is $97 a month with a 14 day free trial, texts and emails are charged by use, and WhatsApp is a $10 a month add-on. Start free, move to it only when sending by hand takes too long.</span><span class="l-ar">الإرسال اليدوي يكفي لعشرات الضيوف. حين يصبحون بالمئات، GoHighLevel نظام CRM مدفوع يستطيع إرسال الرسائل النصية والبريد وحده عبر أداة سير العمل. خطة Starter بـ 97$ شهريًا مع تجربة مجانية 14 يومًا، والرسائل والبريد تُحسب حسب الاستخدام، وواتساب إضافة بـ 10$ شهريًا. ابدأ مجانًا، وانتقل إليه فقط حين يطول الإرسال اليدوي.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">GoHighLevel pricing</span><span class="l-ar">أسعار GoHighLevel</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://www.gohighlevel.com/pricing" target="_blank" rel="noopener">https://www.gohighlevel.com/pricing</a></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  <div class="eyebrow"><span class="l-en">6 more prompts for your restaurant</span><span class="l-ar">6 أوامر إضافية لمطعمك</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Your menu, ranked for offers</span><span class="l-ar">1. قائمتك مرتبة حسب العروض</span><button class="cpy" type="button">Copy</button></h4><pre>Here's my menu with prices and rough food cost: [paste]. Which 5 items make the best free or discounted offers without hurting my margin? One line on why for each.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. The review ask</span><span class="l-ar">2. طلب التقييم</span><button class="cpy" type="button">Copy</button></h4><pre>Write a short WhatsApp message I can send a guest the day after their visit, thanking them and asking for a Google review with this link: [link]. Friendly, no pressure, 2 versions.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. A new dish, to the right guests</span><span class="l-ar">3. طبق جديد للضيوف المناسبين</span><button class="cpy" type="button">Copy</button></h4><pre>We just added [new dish]. From my guest sheet (attached), pick the guests whose favourite dish is closest to it, only those who said yes to offers, and write the message for them.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Your monthly guest report</span><span class="l-ar">4. تقرير الضيوف الشهري</span><button class="cpy" type="button">Copy</button></h4><pre>Here's my guest sheet (CSV). How many new guests signed up this month, which dishes are the favourites, how many birthdays are coming next month, and how many haven't been back in 30 days? Give me 3 actions for next month.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. An event night</span><span class="l-ar">5. ليلة خاصة</span><button class="cpy" type="button">Copy</button></h4><pre>I want to fill [day] with a [theme] night. Write the offer, a WhatsApp message and a short email for guests who opted in. Add a line asking them to reply to book a table.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">6. Clean the sheet</span><span class="l-ar">6. تنظيف الجدول</span><button class="cpy" type="button">Copy</button></h4><pre>Here's my guest sheet (CSV). Find duplicate guests, phone numbers in the wrong format and missing birthdays. Give me a clean version as a table I can paste back, and list who opted out so I remove them.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Bring your guests back with a QR and Claude</span><span class="l-ar">أعِد ضيوفك مرة أخرى برمز QR وClaude</span></span><span>TABLE</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">Put the first QR on a <span class="em">table.</span></span><span class="l-ar">ضع أول رمز QR على <span class="em">طاولة.</span></span></h2>
+  <p class="lead"><span class="l-en">Print one QR card tonight. By next week you'll have your first guests to bring back.</span><span class="l-ar">اطبع بطاقة QR واحدة الليلة. وفي الأسبوع القادم سيكون لديك أول ضيوف تعيدهم.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Google Forms, Google Sheets and Chrome are free Google products. Steps from Google's help pages, 5 Dec 2026</li><li>Tally (tally.so) is a free form builder; the Google Sheets link is free for all Tally users, per its help page, 5 Dec 2026</li><li>GoHighLevel is a paid product. Prices from gohighlevel.com/pricing, 5 Dec 2026. Karemops.ai isn't paid by GoHighLevel</li><li>Sample Bistro, the guests, the offers and the numbers are samples. The Google Forms and Tally pages are real screenshots</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
