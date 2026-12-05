@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every call, in their own language | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide install disclaimer (Karem 2026-12-05): quiet, small, no warning colours */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · TRANSLATE</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 78</span><span class="l-ar">دليل عملي · رقم 78</span></div>
+  <h1><span class="l-en">Every call, in their own <span class="em">language.</span></span><span class="l-ar">كل مكالمة، بلغة <span class="em">الطرف الآخر.</span></span></h1>
+  <p class="lead"><span class="l-en">What Cicada does, how it translates a live call, what it needs from your computer and where it falls short, explained in plain words.</span><span class="l-ar">ماذا يفعل Cicada، وكيف يترجم مكالمة مباشرة، وماذا يحتاج من جهازك، وأين يقصر، بكلمات بسيطة.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Read github.com/wquguru/cicada and its README, and explain in plain words:
+what it could hear, see and change on my computer if I installed it, which permissions it asks for, and what could go wrong.
+Only read. Don't install, download or run anything.<span class="caret"></span></pre><div class="note"><span class="l-en">The first prompt in this guide. Copy it as is.</span><span class="l-ar">أول أمر في هذا الدليل. انسخه كما هو.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">The real project on GitHub, how the pieces connect on a call, the permissions it asks for, what you could use it for, and its limits. Plus 3 prompts to understand any tool like this before you install it.</span><span class="l-ar">المشروع الحقيقي على GitHub، وكيف تتصل الأجزاء أثناء المكالمة، والأذونات التي يطلبها، وماذا يمكنك أن تستخدمه له، وحدوده. ومعها 3 أوامر لتفهم أي أداة كهذه قبل تثبيتها.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What this <span class="em">tool does.</span></span><span class="l-ar">ماذا تفعل هذه <span class="em">الأداة.</span></span></h2>
+  <p><span class="l-en">Cicada is a free, open source project (Apache-2.0) that gives you live subtitles on any call or stream, lets you answer in your language while the other side hears a translated voice, and writes meeting notes. It listens to your computer's sound, so no bot joins the call.</span><span class="l-ar">Cicada مشروع مجاني مفتوح المصدر (رخصة Apache-2.0) يعطيك ترجمة نصية مباشرة على أي مكالمة أو بث، ويتيح لك أن تردّ بلغتك بينما يسمع الطرف الآخر صوتًا مترجمًا، ويكتب ملاحظات الاجتماع. يستمع إلى صوت جهازك، فلا ينضم أي bot إلى المكالمة.</span></p>
+  <p><span class="l-en">This guide explains the tool. It doesn't walk you through installing it.</span><span class="l-ar">هذا الدليل يشرح الأداة، ولا يشرح طريقة تثبيتها.</span></p>
+  <p><span class="l-en">The call and chats in this guide are samples we drew to show the idea, with made-up names. The GitHub pages are real.</span><span class="l-ar">المكالمة والمحادثات في هذا الدليل أمثلة رسمناها لتوضيح الفكرة، بأسماء افتراضية. أما صفحات GitHub فحقيقية.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">Per its README: a Mac on macOS 14.4 or later (Apple silicon or Intel), Windows 10, Ubuntu desktop or Android 10. iPhone and iPad are in public beta</li><li class="l-en">A call app that plays sound on your computer: Zoom, Teams, Google Meet and others</li><li class="l-en">Live notes need your own AI service key. You don't need to set any of it up for this guide</li><li class="l-ar">بحسب صفحته: جهاز Mac بنظام macOS 14.4 أو أحدث (Apple silicon أو Intel)، أو Windows 10، أو Ubuntu، أو Android 10. نسخة iPhone وiPad تجريبية عامة</li><li class="l-ar">تطبيق مكالمات يشغّل الصوت على جهازك: Zoom وTeams وGoogle Meet وغيرها</li><li class="l-ar">الملاحظات المباشرة تحتاج مفتاح خدمة ذكاء اصطناعي خاصًا بك. لا تحتاج إعداد أي شيء منها لهذا الدليل</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Tell people when you're transcribing or recording a call with them. Recording rules differ from country to country.</span><span class="l-ar">أخبر من معك في المكالمة حين تفرّغ كلامها نصيًا أو تسجّلها. قوانين التسجيل تختلف من بلد إلى آخر.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  <div class="eyebrow"><span class="l-en">Explained, not installed</span><span class="l-ar">شرح بلا تثبيت</span></div><h2><span class="l-en">How it works, in 5 parts</span><span class="l-ar">كيف يعمل، في 5 أجزاء</span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">What Cicada is</span><span class="l-ar">ما هو Cicada</span></h2><p><span class="l-en">An app by wquguru, open source under Apache-2.0, with about 4.2k stars on GitHub. It does three jobs on a call: live subtitles in your language, interpreting (you speak, they hear a translated voice) and meeting notes. It works with anything that plays sound on your computer, from Zoom and Teams to YouTube and podcasts.</span><span class="l-ar">تطبيق من wquguru، مفتوح المصدر برخصة Apache-2.0، وله نحو 4.2 ألف نجمة على GitHub. يقوم بثلاث مهام أثناء المكالمة: ترجمة نصية مباشرة بلغتك، وترجمة فورية (تتكلم أنت فيسمعون صوتًا مترجمًا)، وملاحظات الاجتماع. يعمل مع أي شيء يشغّل الصوت على جهازك، من Zoom وTeams إلى YouTube والبودكاست.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Cicada on GitHub (wquguru)</span><span class="l-ar">Cicada على GitHub (من wquguru)</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://github.com/wquguru/cicada" target="_blank" rel="noopener">https://github.com/wquguru/cicada</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/cicada-translate/shot-repo.webp 1x, assets/cicada-translate/shot-repo@2x.webp 2x" width="1280" height="720"><img src="assets/cicada-translate/shot-repo.png" alt="The real Cicada page on GitHub with its name and description circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/cicada-translate/shot-repo@2x.webp"></picture><figcaption>The real project page, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">How it translates a call</span><span class="l-ar">كيف يترجم المكالمة</span></h2><p><span class="l-en">Cicada listens to your computer's sound, not through a bot in the meeting. On Apple silicon Macs the speech becomes text on the Mac. That text goes out to be translated (Google Translate by default, or your AI service) and shows as a subtitle bar. To answer, hold the right <code class="ic">Option</code> key and speak: your translated voice goes into the call through a virtual microphone called BlackHole.</span><span class="l-ar">يستمع Cicada إلى صوت جهازك، لا عبر bot داخل الاجتماع. على أجهزة Mac بمعالج Apple silicon يتحوّل الكلام إلى نص على الجهاز نفسه. ثم يُرسل النص ليُترجَم (Google Translate افتراضيًا، أو خدمة الذكاء الاصطناعي التي تختارها) ويظهر في شريط ترجمة. لتردّ، اضغط مطوّلًا على مفتاح <code class="ic">Option</code> الأيمن وتكلّم: يصل صوتك المترجم إلى المكالمة عبر ميكروفون افتراضي اسمه BlackHole.</span></p><figure class="shot loop"><video poster="assets/cicada-translate/loop-flow.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: Cicada hears the computer's sound, turns speech into text on the Mac, sends the text out to be translated, and sends your reply back through a virtual mic"><source src="assets/cicada-translate/loop-flow.mp4" type="video/mp4"></video><figcaption>How the pieces connect. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">What it needs from your Mac</span><span class="l-ar">ماذا يحتاج من جهاز Mac</span></h2><p><span class="l-en">The README lists 4 permissions, each asked only when you use that feature: system audio recording (to hear the call), the microphone (to speak), Input Monitoring (to notice the right <code class="ic">Option</code> key) and an admin password once, to add the BlackHole virtual mic. Subtitles, translation and interpreting work without a key on Apple silicon. Live notes and voice cloning need your own AI service key.</span><span class="l-ar">تذكر صفحته 4 أذونات، يُطلب كل منها فقط حين تستخدم الميزة: تسجيل صوت النظام (ليسمع المكالمة)، والميكروفون (لتتكلم)، وInput Monitoring (ليلتقط مفتاح <code class="ic">Option</code> الأيمن)، وكلمة مرور المدير مرة واحدة لإضافة ميكروفون BlackHole الافتراضي. الترجمة النصية والترجمة الفورية تعملان بلا مفتاح على Apple silicon. أما الملاحظات المباشرة واستنساخ الصوت فتحتاج مفتاح خدمة ذكاء اصطناعي خاصًا بك.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/cicada-translate/shot-perms.webp 1x, assets/cicada-translate/shot-perms@2x.webp 2x" width="1280" height="720"><img src="assets/cicada-translate/shot-perms.png" alt="The real permissions table from the Cicada README, circled: system audio, microphone, Input Monitoring, administrator password" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/cicada-translate/shot-perms@2x.webp"></picture><figcaption>The real README table, 5 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">What you could use it for</span><span class="l-ar">ماذا يمكنك أن تستخدمه له</span></h2><p><span class="l-en">A supplier call in German, a client who prefers Japanese, a webinar or livestream in a language you half follow, or an in-person meeting through your mic. After the call, the README says you keep a bilingual transcript you can search and export. The call below is a sample with made-up names.</span><span class="l-ar">مكالمة مع مورّد يتكلم الألمانية، أو عميل يفضّل اليابانية، أو ندوة أو بث مباشر بلغة تفهمها جزئيًا، أو اجتماع حضوري عبر الميكروفون. وبعد المكالمة، تقول صفحته إنك تحتفظ بنص مفرّغ بلغتين يمكنك البحث فيه وتصديره. المكالمة أدناه مثال بأسماء افتراضية.</span></p><figure class="shot loop"><video poster="assets/cicada-translate/loop-call.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample call: Lukas speaks German, your subtitle shows English, you answer in English with the right Option key, he hears German"><source src="assets/cicada-translate/loop-call.mp4" type="video/mp4"></video><figcaption>A sample call, made-up names.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Its limits, in plain words</span><span class="l-ar">حدوده، بكلمات بسيطة</span></h2><p><span class="l-en">Text leaves your computer to be translated, and to your AI service for notes. On Intel Macs, Windows, Linux and Android, speech recognition runs in the cloud, so audio goes out in pieces and you need a key. It adds a virtual mic to your system. Phones can't hear call apps directly. Read the README yourself, or ask Claude to read it for you with prompt 1.</span><span class="l-ar">يخرج النص من جهازك ليُترجَم، ويذهب إلى خدمة الذكاء الاصطناعي من أجل الملاحظات. على أجهزة Mac بمعالج Intel وWindows وLinux وAndroid يجري تحويل الكلام إلى نص في السحابة، فيخرج الصوت على أجزاء وتحتاج إلى مفتاح. ويضيف ميكروفونًا افتراضيًا إلى نظامك. والهواتف لا تستطيع سماع تطبيقات المكالمات مباشرة. اقرأ صفحته بنفسك، أو اطلب من Claude أن يقرأها لك بالأمر 1.</span></p><figure class="shot loop"><video poster="assets/cicada-translate/loop-explain.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude chat reading the Cicada README and listing what it could access: computer sound, the mic, an admin password for a virtual mic, and text sent for translation"><source src="assets/cicada-translate/loop-explain.mp4" type="video/mp4"></video><figcaption>Prompt 1 in action. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  <div class="eyebrow"><span class="l-en">3 prompts to use before you install anything</span><span class="l-ar">3 أوامر قبل أن تثبّت أي شيء</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Explain a tool before you install it</span><span class="l-ar">1. اشرح الأداة قبل تثبيتها</span><button class="cpy" type="button">Copy</button></h4><pre>Read github.com/wquguru/cicada and its README, and explain in plain words:
+what it could hear, see and change on my computer if I installed it, which permissions it asks for, and what could go wrong.
+Only read. Don't install, download or run anything.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. What leaves my computer?</span><span class="l-ar">2. ماذا يخرج من جهازي؟</span><button class="cpy" type="button">Copy</button></h4><pre>Read the privacy part of this tool's README: [link]
+Tell me exactly what leaves my computer while I'm on a call (audio, text, notes), where it goes, and what stays on my computer.
+Only read. Don't install anything.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. Do I need it at all?</span><span class="l-ar">3. هل أحتاجها أصلًا؟</span><button class="cpy" type="button">Copy</button></h4><pre>I have calls with [who: clients, suppliers] who speak [language]. I use [Zoom, Teams, Google Meet].
+Before I add any new tool: what can my call app already do for live captions or translation, and what would a tool like Cicada (github.com/wquguru/cicada) add on top?
+Only read and compare. Don't install anything.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Every call, in their own language</span><span class="l-ar">كل مكالمة، بلغة الطرف الآخر</span></span><span>TRANSLATE</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole picture.</span></span><span class="l-ar">هذه هي <span class="em">الصورة كاملة.</span></span></h2>
+  <p class="lead"><span class="l-en">Before you install any tool like this, paste prompt 1 with its link and read what it could reach on your computer.</span><span class="l-ar">قبل أن تثبّت أي أداة كهذه، الصق الأمر 1 مع رابطها واقرأ ما يمكن أن تصل إليه على جهازك.</span></p>
+  <p class="disc"><span class="l-en">Before you install any skill, install <a href="https://github.com/NVIDIA/skillspector" target="_blank" rel="noopener">NVIDIA SkillSpector</a> and scan it. SAFE or LOW: install it. CAUTION or CRITICAL: don't. If you really want it, ask Claude to rebuild your own version without the critical parts.</span><span class="l-ar">قبل أن تثبّت أي skill، ثبّت <a href="https://github.com/NVIDIA/skillspector" target="_blank" rel="noopener">NVIDIA SkillSpector</a> وافحصها. SAFE أو LOW: ثبّتها. CAUTION أو CRITICAL: لا تثبّتها. وإن كنت تريدها فعلًا، اطلب من Claude أن يبني لك نسختك الخاصة بدون الأجزاء الخطرة.</span></p>
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Cicada by wquguru (Apache-2.0). Facts from its public README, read 5 Dec 2026</li><li>BlackHole is a separate virtual audio driver (GPL), as the README notes</li><li>The GitHub pages are real screenshots, taken 5 Dec 2026. The call and the chat are samples with made-up names</li><li>Karemops.ai doesn't make or maintain Cicada. Read its page and decide for yourself</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 08</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
