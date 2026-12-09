@@ -5,31 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Give Claude its own WhatsApp number | Karemops.ai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --canvas:#E9EDF3; --paper:#FAFAF8; --white:#FFFFFF; --ink:#0B1220; --muted:#5A6478; --line:#E2E6EE;
-  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F3F6FB;
-  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Instrument Serif','Times New Roman',serif;
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
   --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body{padding:40px 0}
 .page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
-  overflow:hidden;box-shadow:0 1px 2px rgba(11,18,32,.06),0 12px 40px rgba(11,18,32,.08);display:flex;flex-direction:column}
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
 .run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:34px}
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
 .run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
-.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
-h1{font-weight:800;font-size:54px;line-height:1.02;letter-spacing:-.03em;text-wrap:balance}
-h2{font-weight:800;font-size:34px;line-height:1.08;letter-spacing:-.02em;margin-bottom:14px;text-wrap:balance}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
 h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
 h4{font-weight:700;font-size:15px;margin:22px 0 8px}
-.em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--blue);letter-spacing:0}
-h1 .em{font-size:1.1em} h2 .em{font-size:1.08em}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
 p{font-size:14px;line-height:1.65;margin-bottom:12px}
 .lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
 ul{list-style:none;margin:6px 0}
@@ -37,20 +37,20 @@ ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
 ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
 pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
   border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
-.callout{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:10px;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
-.callout strong{color:var(--blue);margin-inline-end:4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
 .muted{color:var(--muted)}
 /* cover */
 .cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
-.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--ink)} .wordmark i{font-style:normal;color:var(--blue)}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
 .chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
 .cover h1{margin-bottom:18px}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
-.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:16px;padding:34px 40px;background-color:var(--blue-soft);
-  background-image:radial-gradient(rgba(8,102,255,.22) 1.2px,transparent 1.3px);background-size:16px 16px;border:1px solid var(--blue-line)}
-.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(8,102,255,.12),0 2px 6px rgba(11,18,32,.05);overflow:hidden;direction:ltr}
-.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
-.win .bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
 .win .bar span{margin-left:8px;font-weight:600}
 .win{width:100%}
 .win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
@@ -58,29 +58,48 @@ pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code
 html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
 .win pre .p{color:var(--blue);font-weight:700}
 .caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
-.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--line)}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
 .cover .inside p{font-size:13.5px;margin:0}
 .by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
-.mono-k{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:17px}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
 .by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
 /* steps */
 .step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
 .step:has(+ .foot){border-bottom:0}
-.step .num{font-size:40px;font-weight:800;color:var(--blue);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.step h2{font-size:24px;margin-bottom:6px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
 .step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
 .prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
 .prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide install disclaimer (Karem 2026-12-05): quiet, small, no warning colours */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
 /* payoff */
-.cta{margin-top:26px;background:var(--blue);color:#fff;border-radius:16px;padding:28px 30px}
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
 .cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
-.cta h3{color:#fff;font-size:26px;letter-spacing:-.02em;text-transform:none;margin:0 0 8px;font-weight:800}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
 .cta p{color:#fff;opacity:.92;margin:0}
-.cta .h{margin-top:16px;font-weight:700;font-size:15px}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
 /* language */
 html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
 html[data-lang="ar"] body{font-family:var(--arab)}
-html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
 html[data-lang="ar"] h1{font-size:46px}
 html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
 html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
@@ -129,6 +148,7 @@ html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
   html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
   .lang-toggle{display:none !important}
+  .cpy{display:none !important}
 }</style>
 </head>
 <body>
@@ -136,84 +156,133 @@ html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
 <section class="page cover">
   <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · WHATSAPP</span></div>
   <div class="eyebrow"><span class="l-en">Field guide · No. 22</span><span class="l-ar">دليل عملي · رقم 22</span></div>
-  <h1><span class="l-en">Give Claude its own <span class="em">WhatsApp number</span>.</span><span class="l-ar">امنح Claude <span class="em">رقم واتساب</span> خاصًا به.</span></h1>
-  <p class="lead"><span class="l-en">Kapso connects Claude Code to the WhatsApp API. Install their skills, describe the agent you want, and Claude builds a WhatsApp bot that answers and books for you.</span><span class="l-ar">تربط Kapso برنامج Claude Code بواجهة WhatsApp البرمجية. ثبّت المهارات، وصِف الوكيل الذي تريده، وسيبني Claude روبوت واتساب يرد ويحجز نيابةً عنك.</span></p>
-  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><pre><span class="p">&gt;</span> npx skills add gokapso/agent-skills<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <h1><span class="l-en">Give Claude its own <span class="em">WhatsApp</span> number.</span><span class="l-ar">امنح Claude رقم <span class="em">واتساب</span> خاصًا به.</span></h1>
+  <p class="lead"><span class="l-en">Claude Code builds you a WhatsApp agent on Meta's official Cloud API. Paste one message, connect Meta's free test number, and it answers and books for you.</span><span class="l-ar">يبني لك Claude Code وكيل واتساب على واجهة Meta الرسمية Cloud API. الصق رسالة واحدة، واربط رقم الاختبار المجاني من Meta، فيرد ويحجز نيابةً عنك.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Build me a WhatsApp agent on Meta's WhatsApp Cloud API for my business, [business name].
+Use Meta's official API directly. No third-party WhatsApp services.
+It answers in [Arabic and English], greets the customer and helps them book.
+Open hours: [days and hours]. Each slot is [30] minutes.
+When someone asks for a time, offer the 3 nearest open slots, confirm the one they pick and send a confirmation.
+If you can't answer something, say a person will reply in the morning and flag the chat for me.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 04 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 04 من هذا الدليل. انسخها كما هي.</span></div></div></div>
   <div class="bottom">
-    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">Set up a free Kapso account, test on their sandbox number, install the WhatsApp skills in Claude Code and build a booking agent that offers open slots and confirms them.</span><span class="l-ar">أنشئ حسابًا مجانيًا في Kapso، وجرّب على رقم الاختبار، وثبّت مهارات واتساب في Claude Code، وابنِ وكيل حجز يعرض المواعيد المتاحة ويؤكدها.</span></p></div>
-    <div class="by"><div class="mono-k">K</div><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كريم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">A free Meta app, a test number on your phone, and a WhatsApp agent Claude Code built from one message, ready to go live on your number.</span><span class="l-ar">تطبيق Meta مجاني، ورقم اختبار على هاتفك، ووكيل واتساب بناه Claude Code من رسالة واحدة، جاهز للإطلاق برقمك.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
   </div>
 </section>
 
 <section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
   <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
-  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
-  <p><span class="l-en">Kapso is a WhatsApp platform for developers. It handles the WhatsApp Business connection, the webhooks and the message sending, and it publishes agent skills so Claude Code knows how to use all of it. You tell Claude what the agent should do in plain English and it writes and deploys the workflow.</span><span class="l-ar">Kapso منصة واتساب للمطورين. تتولى ربط حساب WhatsApp Business والـ webhooks وإرسال الرسائل، وتنشر مهارات جاهزة ليعرف Claude Code كيف يستخدم كل ذلك. تخبر Claude بما يجب أن يفعله الوكيل بلغة عادية، فيكتب سير العمل وينشره.</span></p>
-  <p><span class="l-en">It's for clinics, salons, agencies and any business where customers already message on WhatsApp and someone has to reply at night. The free plan includes 2,000 WhatsApp messages a month, which is enough to build and test before you pay anything.</span><span class="l-ar">هذا الدليل للعيادات والصالونات والوكالات وكل عمل يراسله الزبائن على واتساب ويحتاج إلى من يرد ليلًا. تتضمن الخطة المجانية 2,000 رسالة واتساب شهريًا، وهذا يكفي للبناء والتجربة قبل أن تدفع شيئًا.</span></p>
-  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">Claude Code installed</li><li class="l-en">Node.js 20 or newer (for the skills installer and Kapso's scripts)</li><li class="l-en">A free Kapso account at app.kapso.ai, and an API key from it</li><li class="l-en">Your own phone with WhatsApp, to test on the sandbox</li><li class="l-en">For a real business number later: a Facebook Business account and a number that isn't already on WhatsApp and can receive SMS</li><li class="l-ar">Claude Code مثبّت</li><li class="l-ar">Node.js الإصدار 20 أو أحدث (لأداة تثبيت المهارات وسكربتات Kapso)</li><li class="l-ar">حساب مجاني في Kapso عبر app.kapso.ai، ومفتاح API منه</li><li class="l-ar">هاتفك الشخصي مع واتساب، للتجربة على رقم الاختبار</li><li class="l-ar">لاحقًا لرقم العمل الحقيقي: حساب Facebook Business ورقم غير مسجّل على واتساب ويستقبل الرسائل النصية</li></ul>
-  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">WhatsApp has strict rules and Meta enforces them. Only message people who opted in (they messaged you first or agreed to hear from you). After 24 hours with no reply from the customer, you can only send Meta-approved templates, not free text. Break this and the number gets flagged or banned. The skills are marked alpha by Kapso, so test on the sandbox before any customer sees it.</span><span class="l-ar">لواتساب قواعد صارمة تطبّقها Meta. راسل فقط من وافق على ذلك (راسلك أولًا أو وافق على تلقي رسائلك). بعد 24 ساعة دون رد من الزبون، لا يمكنك إرسال إلا قوالب وافقت عليها Meta، لا نصوصًا حرة. مخالفة ذلك تعرّض الرقم للتقييد أو الحظر. المهارات ما زالت في مرحلة تجريبية بحسب Kapso، فجرّبها على رقم الاختبار قبل أن يراها أي زبون.</span></div>
-  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 06</span></div>
+  <h2><span class="l-en">Your business, on <span class="em">WhatsApp.</span></span><span class="l-ar">عملك، على <span class="em">واتساب.</span></span></h2>
+  <p><span class="l-en">WhatsApp Cloud API is Meta's own way for a business to send and receive WhatsApp messages from code. Meta hosts it, so there is no service in the middle and nothing to install from GitHub. You describe the agent in plain English and Claude Code writes it: the webhook that receives each message, Claude's reply, and the booking.</span><span class="l-ar">واجهة WhatsApp Cloud API هي طريقة Meta الرسمية ليرسل العمل رسائل واتساب ويستقبلها من الكود. تستضيفها Meta بنفسها، فلا خدمة وسيطة ولا شيء تثبّته من GitHub. تصف الوكيل بلغة عادية ويكتبه Claude Code: الـ webhook الذي يستقبل كل رسالة، ورد Claude، والحجز.</span></p>
+  <p><span class="l-en">It's for clinics, salons, restaurants and any business where customers already message on WhatsApp and someone has to reply at night. Building and testing is free. Live, Meta charges per message, and each number gets 1,000 free replies to customers a month.</span><span class="l-ar">هذا الدليل للعيادات والصالونات والمطاعم وكل عمل يراسله الزبائن على واتساب ويحتاج إلى من يرد ليلًا. البناء والتجربة مجانيان. بعد الإطلاق تحتسب Meta الرسوم لكل رسالة، ويحصل كل رقم على 1,000 رد مجاني على الزبائن شهريًا.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">The Claude app with Claude Code (the `Code` tab), on a paid Claude plan</li><li class="l-en">A Facebook account, to open a free Meta developer account</li><li class="l-en">Your own phone with WhatsApp, to test</li><li class="l-en">To go live later: a business number that isn't on WhatsApp yet and can get an SMS, plus a payment method in Meta's Billing Hub</li><li class="l-ar">تطبيق Claude مع Claude Code (تبويب `Code`)، على خطة Claude مدفوعة</li><li class="l-ar">حساب فيسبوك، لفتح حساب مطوّر مجاني في Meta</li><li class="l-ar">هاتفك الشخصي مع واتساب، للتجربة</li><li class="l-ar">للإطلاق لاحقًا: رقم عمل غير مسجّل على واتساب ويستقبل رسالة نصية، ووسيلة دفع في Billing Hub لدى Meta</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Meta enforces WhatsApp's rules. Only message people who wrote to you first or agreed to hear from you. After 24 hours without a message from the customer, you can only send templates Meta approved. Meta also bans general-purpose AI chatbots on WhatsApp, so keep your agent about your business: bookings, prices, questions about you. Never paste your token into a chat, only into the .env file.</span><span class="l-ar">تطبّق Meta قواعد واتساب بصرامة. راسل فقط من كتب لك أولًا أو وافق على تلقي رسائلك. بعد 24 ساعة دون رسالة من الزبون، لا يمكنك إرسال إلا قوالب وافقت عليها Meta. وتمنع Meta روبوتات الذكاء الاصطناعي العامة على واتساب، فاجعل وكيلك خاصًا بعملك: الحجوزات والأسعار والأسئلة عنك. لا تلصق الرمز في أي محادثة أبدًا، فقط في ملف .env.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 12</span></div>
 </section>
 
 <section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
-  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="eyebrow"><span class="l-en">The setup</span><span class="l-ar">الإعداد</span></div><h2><span class="l-en">Meta app, test number, Claude Code, live</span><span class="l-ar">تطبيق Meta، رقم اختبار، Claude Code، إطلاق</span></h2>
   <div class="step"><div class="num">01</div><div>
-    <h2><span class="l-en">Create your Kapso account</span><span class="l-ar">أنشئ حسابك في Kapso</span></h2><p><span class="l-en">Sign up at app.kapso.ai, create a project and copy your API key. The free plan gives you 2,000 messages a month and a free pre-verified number for setup.</span><span class="l-ar">سجّل في app.kapso.ai، وأنشئ مشروعًا وانسخ مفتاح API. تمنحك الخطة المجانية 2,000 رسالة شهريًا ورقمًا مجانيًا موثّقًا مسبقًا لعملية الإعداد.</span></p></div></div>
+    <h2><span class="l-en">Open Claude Code (one time only)</span><span class="l-ar">افتح Claude Code (مرة واحدة فقط)</span></h2><p><span class="l-en">Download the Claude app and log in. Click the <code class="ic">Code</code> tab, then <code class="ic">Choose folder</code>, <code class="ic">New Folder</code>, name it <code class="ic">my-whatsapp-agent</code> and click <code class="ic">Open</code>. Every file Claude writes for your agent lives here. When Claude asks to run something, read it and click <code class="ic">Allow</code>.</span><span class="l-ar">نزّل تطبيق Claude وسجّل الدخول. اضغط تبويب <code class="ic">Code</code>، ثم <code class="ic">Choose folder</code> ثم <code class="ic">New Folder</code>، وسمّه <code class="ic">my-whatsapp-agent</code> واضغط <code class="ic">Open</code>. كل ملف يكتبه Claude لوكيلك يبقى هنا. حين يطلب Claude تشغيل شيء، اقرأه واضغط <code class="ic">Allow</code>.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Download the Claude app</span><span class="l-ar">نزّل تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><figure class="shot loop"><video poster="assets/claude-whatsapp/loop-setup.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: download the Claude app, open the Code tab, make a folder called my-whatsapp-agent, paste a message and click Allow"><source src="assets/claude-whatsapp/loop-setup.mp4" type="video/mp4"></video><figcaption>One folder for your agent. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  
   <div class="step"><div class="num">02</div><div>
-    <h2><span class="l-en">Install the WhatsApp skills</span><span class="l-ar">ثبّت مهارات واتساب</span></h2><p><span class="l-en">Run this in your terminal and pick Claude Code when it asks which agent. It adds four skills: integrate-whatsapp, automate-whatsapp, observe-whatsapp and integrate-whatsapp-calling.</span><span class="l-ar">نفّذ هذا الأمر في الطرفية واختر Claude Code عندما يسألك عن الوكيل. يضيف أربع مهارات: integrate-whatsapp وautomate-whatsapp وobserve-whatsapp وintegrate-whatsapp-calling.</span></p><pre>npx skills add gokapso/agent-skills</pre></div></div>
+    <h2><span class="l-en">Make a free Meta app</span><span class="l-ar">أنشئ تطبيق Meta مجانيًا</span></h2><p><span class="l-en">Open Meta's App Dashboard and log in with Facebook (register as a developer if it asks). Click <code class="ic">Create App</code>, add a name and your email, pick <code class="ic">Connect with customers through WhatsApp</code>, choose or create a business portfolio and click <code class="ic">Create app</code>. Then click <code class="ic">Start using the API</code>.</span><span class="l-ar">افتح App Dashboard من Meta وسجّل الدخول بفيسبوك (سجّل كمطوّر إن طُلب منك). اضغط <code class="ic">Create App</code>، وأضف اسمًا وبريدك، واختر <code class="ic">Connect with customers through WhatsApp</code>، ثم اختر محفظة أعمال أو أنشئ واحدة واضغط <code class="ic">Create app</code>. بعدها اضغط <code class="ic">Start using the API</code>.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Meta App Dashboard</span><span class="l-ar">لوحة تطبيقات Meta</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://developers.facebook.com/apps" target="_blank" rel="noopener">https://developers.facebook.com/apps</a></div><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Meta's Get Started page</span><span class="l-ar">صفحة البدء من Meta</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started" target="_blank" rel="noopener">https://developers.facebook.com/docs/whatsapp/cloud-api/get-started</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-whatsapp/shot-create-app.webp 1x, assets/claude-whatsapp/shot-create-app@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whatsapp/shot-create-app.png" alt="Meta's real Get Started page with Create App, the Connect with customers through WhatsApp use case and Start using the API circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whatsapp/shot-create-app@2x.webp"></picture><figcaption>Meta's real Get Started page, 9 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  
   <div class="step"><div class="num">03</div><div>
-    <h2><span class="l-en">Give Claude your key</span><span class="l-ar">أعطِ Claude مفتاحك</span></h2><p><span class="l-en">Add these to your terminal (or your shell profile) so the skills can talk to Kapso. Replace your-api-key with the key from step 1.</span><span class="l-ar">أضف هذين السطرين إلى الطرفية (أو إلى ملف إعدادات الـ shell) لتتمكن المهارات من الاتصال بـ Kapso. استبدل your-api-key بالمفتاح من الخطوة الأولى.</span></p><pre>export KAPSO_API_BASE_URL="https://api.kapso.ai"
-export KAPSO_API_KEY="your-api-key"</pre></div></div>
-  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 06</span></div>
+    <h2><span class="l-en">Get your free test number</span><span class="l-ar">احصل على رقم الاختبار المجاني</span></h2><p><span class="l-en">On the <code class="ic">API Setup</code> page, connect a Messaging account (Meta may have made one for you). Click <code class="ic">Generate access token</code>. Pick the test number in <code class="ic">From</code>, add your own WhatsApp number in <code class="ic">To</code>, type the code Meta sends you, then click <code class="ic">Send message</code>. Reply to that message from your phone. Keep the page open: you need the token and the <code class="ic">Phone number ID</code>.</span><span class="l-ar">في صفحة <code class="ic">API Setup</code>، اربط حساب Messaging (قد تكون Meta أنشأته لك). اضغط <code class="ic">Generate access token</code>. اختر رقم الاختبار في <code class="ic">From</code>، وأضف رقم واتساب الخاص بك في <code class="ic">To</code>، واكتب الرمز الذي ترسله Meta، ثم اضغط <code class="ic">Send message</code>. رد على الرسالة من هاتفك. أبقِ الصفحة مفتوحة: تحتاج إلى الرمز وإلى <code class="ic">Phone number ID</code>.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-whatsapp/shot-api-setup.webp 1x, assets/claude-whatsapp/shot-api-setup@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whatsapp/shot-api-setup.png" alt="Meta's real page: Generate access token, add a To phone number, Send message" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whatsapp/shot-api-setup@2x.webp"></picture><figcaption>Meta's real Get Started page, 9 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 12</span></div>
 </section>
 
 <section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
   
   <div class="step"><div class="num">04</div><div>
-    <h2><span class="l-en">Test on the sandbox number</span><span class="l-ar">جرّب على رقم الاختبار</span></h2><p><span class="l-en">In Kapso go to WhatsApp, then Sandbox, click Add Test Number and enter your own WhatsApp number. Send the 6-character code from your phone to activate it (it's case-sensitive). Now you can chat with your agent before you connect a real number.</span><span class="l-ar">في Kapso اذهب إلى WhatsApp ثم Sandbox، واضغط Add Test Number وأدخل رقم واتساب الخاص بك. أرسل الرمز المكوّن من 6 أحرف من هاتفك لتفعيله (يميّز بين الأحرف الكبيرة والصغيرة). الآن يمكنك محادثة وكيلك قبل ربط رقم حقيقي.</span></p></div></div>
-  <div class="step"><div class="num">05</div><div>
-    <h2><span class="l-en">Build the agent with Claude</span><span class="l-ar">ابنِ الوكيل مع Claude</span></h2><p><span class="l-en">Open Claude Code in an empty folder and paste the booking prompt from the next page. Claude uses the Kapso skills to build the workflow and connect it to the sandbox. Message the sandbox from your phone and check every reply.</span><span class="l-ar">افتح Claude Code في مجلد فارغ والصق أمر الحجز من الصفحة التالية. يستخدم Claude مهارات Kapso لبناء سير العمل وربطه برقم الاختبار. راسل رقم الاختبار من هاتفك وتحقق من كل رد.</span></p></div></div>
-  <div class="step"><div class="num">06</div><div>
-    <h2><span class="l-en">Connect your real number</span><span class="l-ar">اربط رقمك الحقيقي</span></h2><p><span class="l-en">When it works, connect your business number. Kapso generates a Meta setup link: log in with Facebook, add the number and verify it by SMS. Then point the agent at that number instead of the sandbox.</span><span class="l-ar">عندما يعمل كل شيء، اربط رقم عملك. تنشئ Kapso رابط إعداد من Meta: سجّل الدخول بفيسبوك، وأضف الرقم ووثّقه برسالة نصية. ثم وجّه الوكيل إلى هذا الرقم بدل رقم الاختبار.</span></p></div></div>
-  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 06</span></div>
-</section>
-
-<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
-  <div class="eyebrow"><span class="l-en">03 · Copy and paste</span><span class="l-ar">03 · انسخ والصق</span></div><h2><span class="l-en">Your <span class="em">prompts.</span></span><span class="l-ar">أوامرك <span class="em">الجاهزة.</span></span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
-  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Booking agent</span><span class="l-ar">1. وكيل الحجز</span></h4><pre>Use the Kapso WhatsApp skills to build a WhatsApp agent for my business, [business name].
-It answers in [Arabic and English], greets the customer, and helps them book an appointment.
+    <h2><span class="l-en">Let Claude Code build the agent</span><span class="l-ar">دع Claude Code يبني الوكيل</span></h2><p><span class="l-en">Paste this in the <code class="ic">Code</code> tab and fill the [brackets]. Claude writes the webhook, the reply and the booking, and makes a <code class="ic">.env</code> file with empty slots. Open <code class="ic">.env</code> yourself and paste in the token and <code class="ic">Phone number ID</code> from step 3. The verify token is any word you choose, like <code class="ic">my-salon-2026</code>.</span><span class="l-ar">عد إلى تبويب <code class="ic">Code</code>، والصق هذا واملأ ما بين [الأقواس]. يكتب Claude الـ webhook والرد والحجز، وينشئ ملف <code class="ic">.env</code> بخانات فارغة. افتح <code class="ic">.env</code> بنفسك والصق فيه الرمز و<code class="ic">Phone number ID</code> من الخطوة 3. رمز التحقق أي كلمة تختارها، مثل <code class="ic">my-salon-2026</code>.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code, then fill the [brackets]</span><span class="l-ar">الصق في Claude Code ثم املأ ما بين [الأقواس]</span></span><button class="cpy" type="button">Copy</button></div><pre>Build me a WhatsApp agent on Meta's WhatsApp Cloud API for my business, [business name].
+Use Meta's official API directly. No third-party WhatsApp services.
+It answers in [Arabic and English], greets the customer and helps them book.
 Open hours: [days and hours]. Each slot is [30] minutes.
-When someone asks for a time, offer the 3 nearest open slots, confirm the one they pick, and send a confirmation message.
-If they ask anything you can't answer, say a person will reply in the morning and flag the chat for me.
-Connect it to my Kapso sandbox so I can test it from my phone.</pre></div>
-  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. FAQ replies</span><span class="l-ar">2. الردود على الأسئلة الشائعة</span></h4><pre>Add an FAQ step to my WhatsApp agent.
-Here are my prices, location and the 10 questions customers ask most: [paste them].
-Answer only from this list. If the question isn't covered, hand it over to me.</pre></div>
-  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. Reminder template</span><span class="l-ar">3. قالب التذكير</span></h4><pre>Create a WhatsApp message template I can submit to Meta for approval:
-an appointment reminder sent 24 hours before, with the customer's name, the date and time, and a reply option to confirm or reschedule.
-Keep it short and in [Arabic].</pre></div>
-  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 06</span></div>
+When someone asks for a time, offer the 3 nearest open slots, confirm the one they pick and send a confirmation.
+If you can't answer something, say a person will reply in the morning and flag the chat for me.
+Make a .env file with empty slots for my token, Phone number ID and verify token. I'll fill them in myself.
+Log every message, give me a public test link for the webhook and tell me exactly what to paste in Meta's Configuration page.</pre></div><figure class="shot loop"><video poster="assets/claude-whatsapp/loop-build.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude Code chat building a salon's WhatsApp agent: webhook, .env slots, a public test link and 30 minute bookings"><source src="assets/claude-whatsapp/loop-build.mp4" type="video/mp4"></video><figcaption>Claude Code builds the agent. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 12</span></div>
 </section>
 
 <section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
   
-  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Check what broke</span><span class="l-ar">4. افحص ما تعطّل</span></h4><pre>Use the observe-whatsapp skill to check my agent's last 24 hours.
-Show me failed deliveries, webhook errors and any chat where the agent didn't answer, and tell me what to fix first.</pre></div>
-  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 06</span></div>
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Connect the webhook</span><span class="l-ar">اربط الـ webhook</span></h2><p><span class="l-en">Claude gives you a public test link. In your Meta app open <code class="ic">Use cases</code>, <code class="ic">Customize</code>, then <code class="ic">Configuration</code>. Paste the link in <code class="ic">Callback URL</code>, your verify token in <code class="ic">Verify token</code>, and click <code class="ic">Verify and save</code>. Then subscribe to the <code class="ic">messages</code> field so every customer message reaches your agent.</span><span class="l-ar">يعطيك Claude رابط تجربة عامًا. في تطبيق Meta افتح <code class="ic">Use cases</code> ثم <code class="ic">Customize</code> ثم <code class="ic">Configuration</code>. الصق الرابط في <code class="ic">Callback URL</code>، ورمز التحقق في <code class="ic">Verify token</code>، واضغط <code class="ic">Verify and save</code>. ثم اشترك في حقل <code class="ic">messages</code> لتصل كل رسالة من الزبائن إلى وكيلك.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-whatsapp/shot-webhook.webp 1x, assets/claude-whatsapp/shot-webhook@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whatsapp/shot-webhook.png" alt="Meta's real webhooks page: apps made with the Connect with customers use case go to Use cases, Customize, Configuration" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whatsapp/shot-webhook@2x.webp"></picture><figcaption>Meta's real webhooks page, 9 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Test it from your phone</span><span class="l-ar">جرّبه من هاتفك</span></h2><p><span class="l-en">From your own WhatsApp, message the test number. Ask for a booking, a price, and something it shouldn't know. Check every reply. The test number can message up to 5 phones you add in <code class="ic">To</code>, so add a friend if you want a second opinion.</span><span class="l-ar">من واتساب الخاص بك، راسل رقم الاختبار. اطلب حجزًا، واسأل عن سعر، واسأل عن شيء لا يجب أن يعرفه. تحقق من كل رد. يستطيع رقم الاختبار مراسلة حتى 5 هواتف تضيفها في <code class="ic">To</code>، فأضف صديقًا إن أردت رأيًا ثانيًا.</span></p><figure class="shot loop"><video poster="assets/claude-whatsapp/loop-flow.png" autoplay muted loop playsinline preload="metadata" aria-label="The round trip: a customer writes, Meta sends it to your webhook, Claude writes the reply and books, the reply lands in about a second"><source src="assets/claude-whatsapp/loop-flow.mp4" type="video/mp4"></video><figcaption>One message, start to finish. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Go live on your own number</span><span class="l-ar">انطلق برقمك الخاص</span></h2><p><span class="l-en">In Meta's <code class="ic">Business Settings</code>, open <code class="ic">System users</code>, add one, assign it your app and WhatsApp account, click <code class="ic">Generate token</code> and give it the 3 permissions shown. Put it in <code class="ic">.env</code>. Add your business number in <code class="ic">API Setup</code> and verify it by SMS. Then paste this so it runs 24/7.</span><span class="l-ar">في <code class="ic">Business Settings</code> لدى Meta، افتح <code class="ic">System users</code> وأضف واحدًا، وامنحه تطبيقك وحساب واتساب، واضغط <code class="ic">Generate token</code> وأعطه الصلاحيات الثلاث الظاهرة. ضعه في <code class="ic">.env</code>. أضف رقم عملك في <code class="ic">API Setup</code> ووثّقه برسالة نصية. ثم الصق هذا ليعمل على مدار الساعة.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Meta Business Settings</span><span class="l-ar">إعدادات أعمال Meta</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://business.facebook.com/settings" target="_blank" rel="noopener">https://business.facebook.com/settings</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصق في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Put my WhatsApp agent online so it runs 24/7, even with my laptop closed. Walk me through it one click at a time,
+then give me the new webhook link to paste in Meta's Configuration page.</pre></div><figure class="shot"><picture class="km-shot"><source media="(max-width: 640px)" type="image/webp" srcset="assets/claude-whatsapp/shot-token.m.webp 1x, assets/claude-whatsapp/shot-token.m@2x.webp 2x" width="956" height="717"><source type="image/webp" srcset="assets/claude-whatsapp/shot-token.webp 1x, assets/claude-whatsapp/shot-token@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whatsapp/shot-token.png" alt="Meta's real steps for a permanent token: System users, Generate token and the three permissions circled" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whatsapp/shot-token@2x.webp"></picture><figcaption>Meta's real Get Started page, 9 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  
+  <div class="step"><div class="num">08</div><div>
+    <h2><span class="l-en">Know what it costs</span><span class="l-ar">اعرف التكلفة</span></h2><p><span class="l-en">Messages customers send you are free. Since 1 Oct 2026, each number gets 1,000 free replies to customers a month, then Meta charges per message. Reminders and promos are approved templates, priced by the customer's country. Add a payment method in Meta's <code class="ic">Billing Hub</code> so replies keep going past 1,000.</span><span class="l-ar">الرسائل التي يرسلها الزبائن إليك مجانية. منذ 1 أكتوبر 2026، يحصل كل رقم على 1,000 رد مجاني على الزبائن شهريًا، ثم تحتسب Meta الرسوم لكل رسالة. التذكيرات والعروض قوالب معتمدة، وسعرها حسب بلد الزبون. أضف وسيلة دفع في <code class="ic">Billing Hub</code> لدى Meta لتستمر الردود بعد الألف.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Meta's pricing page</span><span class="l-ar">صفحة أسعار Meta</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">https://developers.facebook.com/docs/whatsapp/pricing</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/claude-whatsapp/shot-free-tier.webp 1x, assets/claude-whatsapp/shot-free-tier@2x.webp 2x" width="1280" height="720"><img src="assets/claude-whatsapp/shot-free-tier.png" alt="Meta's real pricing page: 1,000 free service messages per number per month, and add a payment method" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/claude-whatsapp/shot-free-tier@2x.webp"></picture><figcaption>Meta's real pricing page, 9 Dec 2026.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  
+  <div class="step"><div class="num">09</div><div>
+    <h2><span class="l-en">Fix anything that breaks</span><span class="l-ar">أصلح أي عطل</span></h2><p><span class="l-en">Your agent logs every message. If a reply doesn't arrive or something looks off, paste this. Claude Code reads the logs, explains Meta's error in plain words and fixes it.</span><span class="l-ar">يسجّل وكيلك كل رسالة. إذا لم يصل رد أو بدا شيء غريبًا، الصق هذا. يقرأ Claude Code السجلات، ويشرح خطأ Meta بكلمات بسيطة، ثم يصلحه.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصق في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Check my WhatsApp agent's logs for the last 24 hours.
+Show me failed sends, webhook errors and any chat where the agent didn't answer.
+Explain each Meta error code in plain words, then fix the first one.</pre></div><figure class="shot loop"><video poster="assets/claude-whatsapp/loop-fix.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample Claude Code chat reading the agent's logs, explaining error 131030 and fixing it"><source src="assets/claude-whatsapp/loop-fix.mp4" type="video/mp4"></video><figcaption>Claude reads the logs and fixes it. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
+  <div class="eyebrow"><span class="l-en">4 prompts to grow your agent</span><span class="l-ar">4 أوامر لتطوير وكيلك</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق أمرًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. FAQ replies</span><span class="l-ar">1. الردود على الأسئلة الشائعة</span><button class="cpy" type="button">Copy</button></h4><pre>Add an FAQ to my WhatsApp agent.
+Here are my prices, my location and the 10 questions customers ask most: [paste them].
+Answer only from this list. If a question isn't covered, hand the chat to me.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Booking reminder template</span><span class="l-ar">2. قالب تذكير بالموعد</span><button class="cpy" type="button">Copy</button></h4><pre>Write a WhatsApp message template I can submit to Meta for approval:
+an appointment reminder sent 24 hours before, with the customer's name, the date and time,
+and buttons to confirm or reschedule. Keep it short and in [Arabic].
+Then wire it into my agent so it sends the day before every booking.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. Hand the chat to you</span><span class="l-ar">3. حوّل المحادثة إليك</span><button class="cpy" type="button">Copy</button></h4><pre>When a customer types "human", "agent" or sounds upset, stop the AI replies for that chat,
+send me a WhatsApp on [my number] with a summary and a link to the chat,
+and start answering again only when I say "done".</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Your agent's week, on WhatsApp</span><span class="l-ar">4. أسبوع وكيلك، على واتساب</span><button class="cpy" type="button">Copy</button></h4><pre>Every Sunday at 9 pm, send me a WhatsApp summary of my agent's week:
+chats, bookings made, questions it couldn't answer, and the 3 FAQs I should add next.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 12</span></div>
 </section>
 
 <section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Give Claude its own WhatsApp number</span><span class="l-ar">امنح Claude رقم واتساب خاصًا به</span></span><span>WHATSAPP</span></div>
   <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
-  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
-  <p class="lead"><span class="l-en">Run it once this week on something real. Then tell me what it did: DM me on Instagram, I read them.</span><span class="l-ar">جرّبه هذا الأسبوع على عمل حقيقي، ثم أخبرني بالنتيجة عبر رسالة على إنستغرام، فأنا أقرأ الرسائل بنفسي.</span></p>
-  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Kapso, WhatsApp API platform (kapso.com, docs.kapso.ai)</li><li>Kapso agent skills by Kapso (github.com/gokapso/agent-skills)</li><li>WhatsApp Business messaging rules by Meta</li></ul>
+  <h2><span class="l-en">Answer your first customer <span class="em">tonight.</span></span><span class="l-ar">أجب أول زبون <span class="em">الليلة.</span></span></h2>
+  <p class="lead"><span class="l-en">Build it this week on your own test number. Then tell me what it booked: DM me on Instagram, I read them.</span><span class="l-ar">ابنه هذا الأسبوع على رقم الاختبار الخاص بك، ثم أخبرني بما حجزه عبر رسالة على إنستغرام، فأنا أقرأ الرسائل بنفسي.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>WhatsApp Cloud API by Meta: Get Started, webhooks and pricing docs (developers.facebook.com/docs/whatsapp), read 9 Dec 2026</li><li>Claude Code by Anthropic</li><li>All prompts written by Karemops.ai for this guide. Chats and names in the loops are samples</li></ul>
   <div class="cta">
-    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كريم المؤيد</span></div>
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
     <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
     <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
     <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
   </div>
-  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 06</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">12 / 12</span></div>
 </section>
 <script>
 (function(){
@@ -226,6 +295,59 @@ Show me failed deliveries, webhook errors and any chat where the agent didn't an
   document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
 })();
 </script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
 <!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
 </body>
 </html>
