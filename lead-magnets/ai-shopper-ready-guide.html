@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get picked when AI shops for your customer | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · BUYER</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 83</span><span class="l-ar">دليل عملي · رقم 83</span></div>
+  <h1><span class="l-en">Get picked when AI <span class="em">shops for your customer.</span></span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي <span class="em">نيابة عن عميلك.</span></span></h1>
+  <p class="lead"><span class="l-en">Your next customer might send an AI to shop for them. It reads a few sites, names a few places, and gives up at the first login wall. This is the checklist from the reel: send an AI shopper to your own site, write the basics as text, let AI agents in, and claim your business in ChatGPT and Google. No code.</span><span class="l-ar">عميلك القادم قد يرسل ذكاءً اصطناعيًا ليتسوّق عنه. يقرأ بضعة مواقع، ويذكر أماكن قليلة، ويستسلم عند أول طلب تسجيل دخول. هذه قائمة الفحص من الفيديو: أرسل متسوّقًا آليًا إلى موقعك، واكتب الأساسيات نصًا، واسمح للوكلاء بالدخول، وسجّل نشاطك في ChatGPT. بلا كود.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Go to [yoursite.com] and buy [one real product or service] for me, like a shopper's AI would.
+Stop before paying. Never type card or payment details.
+Note every place you get stuck: price, stock, sign-up, pop-ups or CAPTCHA, shipping, delivery, returns.
+Report: your steps, where you got stuck and why, and the top 3 fixes.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 01 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 01 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">7 steps, each with a short animation: send an AI shopper to your site, ask who AI recommends near you, write prices, stock, shipping and returns as text, let AI agents in, remove what stops them at checkout, keep reviews fresh, and claim your business in ChatGPT and Google. Plus 6 prompts.</span><span class="l-ar">7 خطوات، لكل منها رسم متحرك قصير: أرسل متسوّقًا آليًا إلى موقعك، واسأل الذكاء الاصطناعي من يرشّح قربك، واكتب الأسعار والتوفر والشحن والإرجاع نصًا، واسمح للوكلاء بالدخول، وأزل ما يوقفهم عند الدفع، وحافظ على تقييمات حديثة، وسجّل نشاطك في ChatGPT. ومعها 6 أوامر.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Your website has a new kind of visitor: an AI shopping for a person. Someone asks ChatGPT or Claude for the best place near them, or tells it to find and buy something, and the AI reads a few sites and comes back with a short list.</span><span class="l-ar">لموقعك زائر من نوع جديد: ذكاء اصطناعي يتسوّق نيابة عن شخص. يسأل أحدهم ChatGPT أو Claude عن أفضل مكان قربه، أو يطلب منه أن يجد شيئًا ويشتريه، فيقرأ بضعة مواقع ويعود بقائمة قصيرة.</span></p>
+  <p><span class="l-en">Investors at a16z call this the B2A economy: business to agent. Salesforce says AI and agents influenced 20% of global orders in last year's Cyber Week, and Adobe says shoppers who arrived from an AI tool in September converted 90% better than the rest.</span><span class="l-ar">يسمّي مستثمرو a16z هذا اقتصاد B2A: من الأعمال إلى الوكيل. وتقول Salesforce إن الذكاء الاصطناعي والوكلاء أثّروا في 20% من الطلبات حول العالم في أسبوع Cyber Week الماضي، وتقول Adobe إن المتسوّقين القادمين من أداة ذكاء اصطناعي في سبتمبر اشتروا بنسبة أعلى بـ90% من غيرهم.</span></p>
+  <p><span class="l-en">Most sites were built for people, and agents get stuck on them: prices inside a photo, a forced sign-up, a CAPTCHA, a setting that blocks AI without the owner knowing. When an agent gets stuck, it moves to the next shop.</span><span class="l-ar">معظم المواقع بُنيت للناس، والوكلاء يعلقون فيها: أسعار داخل صورة، وتسجيل إجباري، وCAPTCHA، وإعداد يمنع الذكاء الاصطناعي دون علم صاحب الموقع. وحين يعلق الوكيل، ينتقل إلى المتجر التالي.</span></p>
+  <p><span class="l-en">Before, you sold to people. Now you sell to people and the AI choosing for them. The fixes below take an afternoon.</span><span class="l-ar">في الماضي كنت تبيع للناس. اليوم تبيع للناس وللذكاء الاصطناعي الذي يختار عنهم. والإصلاحات أدناه تأخذ بعد ظهر واحد.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">Claude with Claude in Chrome (any paid Claude plan) for the shopping test. No paid plan? ChatGPT or Claude with web search still reads your site</li><li class="l-en">Access to your website (or whoever runs it for you) and your Google Business Profile</li><li class="l-en">One hour. No code</li><li class="l-ar">Claude مع Claude in Chrome (أي خطة Claude مدفوعة) لاختبار التسوّق. بلا خطة مدفوعة؟ ChatGPT أو Claude مع البحث في الويب يقرأ موقعك أيضًا</li><li class="l-ar">إمكانية الوصول إلى موقعك (أو إلى من يديره لك) وإلى ملفك في Google Business Profile</li><li class="l-ar">ساعة واحدة. بلا كود</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">In the test, the AI stops before paying: never give it card details. AI tools ask the person before important actions like paying, so this is about getting chosen, not about AI spending money on its own. Change your website only through the people or tools that already run it, and keep a copy first.</span><span class="l-ar">في الاختبار يتوقف الذكاء الاصطناعي قبل الدفع: لا تعطه بيانات بطاقتك أبدًا. أدوات الذكاء الاصطناعي تسأل الشخص قبل الخطوات المهمة مثل الدفع، فالأمر هنا أن يقع عليك الاختيار، لا أن ينفق الذكاء الاصطناعي المال وحده. عدّل موقعك فقط عبر من يديره أصلًا، واحتفظ بنسخة أولًا.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Send an AI shopper to your own site</span><span class="l-ar">أرسل متسوّقًا آليًا إلى موقعك</span></h2><p><span class="l-en">Open Claude in Chrome, paste the prompt below with your site and one real product, and watch it click through like a customer's AI. It stops before paying. The report is your to-do list.</span><span class="l-ar">افتح Claude in Chrome، والصق الأمر أدناه مع موقعك ومنتج حقيقي واحد، وشاهده يتنقّل كما يفعل وكيل العميل. يتوقف قبل الدفع. والتقرير قائمة مهامك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Get Claude in Chrome</span><span class="l-ar">احصل على Claude in Chrome</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.com/claude-in-chrome" target="_blank" rel="noopener">https://claude.com/claude-in-chrome</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude in Chrome, then fill the [brackets]</span><span class="l-ar">الصق في Claude in Chrome ثم املأ ما بين [الأقواس]</span></span><button class="cpy" type="button">Copy</button></div><pre>Go to [yoursite.com] and buy [one real product or service] for me, like a shopper's AI would.
+Stop before paying. Never type card or payment details.
+Note every place you get stuck: price, stock, sign-up, pop-ups or CAPTCHA, shipping, delivery, returns.
+Report: your steps, where you got stuck and why, and the top 3 fixes.</pre></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-test.png" autoplay muted loop playsinline preload="metadata" aria-label="An AI shopper clicks through a sample shop and reports a forced sign-up and a shipping cost it couldn't find"><source src="assets/ai-shopper-ready/loop-test.mp4" type="video/mp4"></video><figcaption>Where the AI got stuck. Sample shop.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Ask AI who it recommends near you</span><span class="l-ar">اسأل الذكاء الاصطناعي من يرشّح قربك</span></h2><p><span class="l-en">Paste the prompt below with your service and your area, the way a customer would ask. Are you on the list? Look at who is, and why the AI says it picked them. Try it in ChatGPT and in Claude.</span><span class="l-ar">الصق الأمر أدناه مع خدمتك ومنطقتك، كما يسأل العميل. هل أنت في القائمة؟ انظر من فيها ولماذا يقول إنه اختارهم. جرّبه في ChatGPT وفي Claude.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste as a customer would</span><span class="l-ar">الصقه كما يسأل العميل</span></span><button class="cpy" type="button">Copy</button></div><pre>What are the best places for [your service] in [your area]? Give me your top 5 and why you picked each one.</pre></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-ask.png" autoplay muted loop playsinline preload="metadata" aria-label="An AI answer names two sample cafés with many reviews and leaves out a shop with few old reviews"><source src="assets/ai-shopper-ready/loop-ask.mp4" type="video/mp4"></video><figcaption>Who gets named, and who doesn't. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Write the basics as text</span><span class="l-ar">اكتب الأساسيات نصًا</span></h2><p><span class="l-en">If an agent can't read it, it can't buy it. Price, stock, shipping cost, delivery time and your return policy go on the page as text, not in a photo, a PDF or behind a click. Paste the prompt below with your price list and Claude rewrites it.</span><span class="l-ar">إن لم يستطع الوكيل قراءتها، لن يستطيع الشراء. السعر والتوفر وتكلفة الشحن ومدة التوصيل وسياسة الإرجاع تُكتب في الصفحة نصًا، لا في صورة ولا في PDF ولا خلف نقرة. الصق الأمر أدناه مع قائمة أسعارك ويعيد Claude كتابتها.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude with your price list</span><span class="l-ar">الصق في Claude مع قائمة أسعارك</span></span><button class="cpy" type="button">Copy</button></div><pre>Here is my product or services page, or a photo of my price list: [paste the text or attach the photo].
+Rewrite it as plain text for my website, one line each: the price (or "from" price), what's included,
+whether it's available, shipping cost and delivery time (or how long a service takes), and how to buy or book.
+Add one short line each for my return policy and my cancellation policy: [paste them].
+Keep my words. Don't add anything I don't offer.</pre></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-prices.png" autoplay muted loop playsinline preload="metadata" aria-label="A product written as plain text with price, stock, shipping, delivery time and returns"><source src="assets/ai-shopper-ready/loop-prices.mp4" type="video/mp4"></video><figcaption>Written out, so AI can read it. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Don't block AI agents</span><span class="l-ar">لا تمنع وكلاء الذكاء الاصطناعي</span></h2><p><span class="l-en">Cloudflare now blocks AI crawlers by default on new sites, so many owners block agents and don't know it. Turn that off. On Cloudflare: <code class="ic">Security</code>, <code class="ic">Settings</code>, filter <code class="ic">Bot traffic</code>, open <code class="ic">AI Crawler and Agent access policies</code>. Allow Agent (AI shopping for a person) and Search. Training is your call. Then check your robots.txt with the prompt below. On Shopify, products in the Shopify Catalog can already show in ChatGPT.</span><span class="l-ar">صار Cloudflare يمنع زواحف الذكاء الاصطناعي تلقائيًا على المواقع الجديدة، فكثيرون يمنعون الوكلاء دون أن يعرفوا. أوقف هذا المنع. على Cloudflare: <code class="ic">Security</code> ثم <code class="ic">Settings</code>، صفِّ حسب <code class="ic">Bot traffic</code>، وافتح <code class="ic">AI Crawler and Agent access policies</code>. اسمح بـAgent (ذكاء يتسوّق لشخص) وبـSearch. أما Training فقرارك. ثم افحص ملف robots.txt بالأمر أدناه. وعلى Shopify، منتجاتك في Shopify Catalog قد تظهر أصلًا في ChatGPT.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude with your robots.txt</span><span class="l-ar">الصق في Claude مع ملف robots.txt</span></span><button class="cpy" type="button">Copy</button></div><pre>Here is my robots.txt file: [paste everything from yoursite.com/robots.txt].
+In plain words: does it block any of these? OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User.
+If yes, show me the exact lines to change, and what each one does. Don't change anything about other bots.</pre></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-door.png" autoplay muted loop playsinline preload="metadata" aria-label="Cloudflare's three AI types: Agent allowed, Search allowed, Training your choice"><source src="assets/ai-shopper-ready/loop-door.mp4" type="video/mp4"></video><figcaption>Agent and Search in. Training is your call.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Remove what stops an agent at checkout</span><span class="l-ar">أزل ما يوقف الوكيل عند الدفع</span></h2><p><span class="l-en">Agents stop at a login and hand it back to the person, and many give up. Turn on guest checkout. Keep CAPTCHAs and pop-ups off product and checkout pages unless you need them for fraud. Ask your web person to add product markup with the prompt below. Skip llms.txt for now: studies show AI tools barely read it.</span><span class="l-ar">الوكلاء يتوقفون عند تسجيل الدخول ويعيدون الأمر للشخص، وكثيرون يستسلمون. فعّل الشراء كضيف. أبعد الـCAPTCHA والنوافذ المنبثقة عن صفحات المنتج والدفع إلا للحماية من الاحتيال. واطلب ممن يدير موقعك إضافة بيانات المنتج بالأمر أدناه. ولا تنشغل بملف llms.txt الآن: الدراسات تقول إن أدوات الذكاء الاصطناعي بالكاد تقرؤه.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude, then send it to your web person</span><span class="l-ar">الصق في Claude ثم أرسله لمن يدير موقعك</span></span><button class="cpy" type="button">Copy</button></div><pre>I'll give this to the person who runs my website. Here is one product page: [paste the link or the text].
+Write the product markup Google asks for in its merchant listing guide: name, price, currency and whether it's in stock.
+Explain in 3 lines what it does and where it goes on the page. Don't invent prices or stock.</pre></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-easy.png" autoplay muted loop playsinline preload="metadata" aria-label="A card compares what lets an AI shopper finish (guest checkout, text prices) with what stops it (forced sign-up, CAPTCHA, pop-ups)"><source src="assets/ai-shopper-ready/loop-easy.mp4" type="video/mp4"></video><figcaption>Easy for AI, easy for people.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Keep reviews fresh and your Google profile full</span><span class="l-ar">حافظ على تقييمات حديثة وملف Google كامل</span></h2><p><span class="l-en">When AI picks a few names, reviews count, and newer is better. Fill your Google Business Profile: hours, services, photos, products. Then ask happy customers for a review every week. The prompt below writes the message for you.</span><span class="l-ar">حين يختار الذكاء الاصطناعي أسماء قليلة، تهمّ التقييمات، والأحدث أفضل. أكمل ملفك في Google Business Profile: ساعات العمل والخدمات والصور والمنتجات. ثم اطلب من العملاء الراضين تقييمًا كل أسبوع. الأمر أدناه يكتب الرسالة عنك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Google Business Profile</span><span class="l-ar">افتح Google Business Profile</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://business.google.com" target="_blank" rel="noopener">https://business.google.com</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">الصق في Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Write a short WhatsApp message I can send to a happy customer after a visit, asking for a Google review.
+My business: [name and what you do]. Friendly, one line of thanks, the link: [your review link].
+Give me 3 versions: English, Arabic, and a mix.</pre></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-reviews.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: update hours and photos, ask for reviews, reply to every review, keep them coming weekly"><source src="assets/ai-shopper-ready/loop-reviews.mp4" type="video/mp4"></video><figcaption>A few new reviews a week.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Claim your business in ChatGPT and Google</span><span class="l-ar">سجّل نشاطك في ChatGPT وGoogle</span></h2><p><span class="l-en">Businesses in ChatGPT is free in beta. In ChatGPT, open Business Hub from the sidebar and search your business name. Prove it's yours (business phone or email, a domain record, or your Shopify store), wait for OpenAI's email, then pass an ID check. Add your products as a CSV or a feed (prompt 5), your logo, delivery and return policy. For Gemini, upload the same product list to Google Merchant Center (free). Claude has no claim page yet: it reads your site, so steps 3 to 5 cover it. Claiming doesn't promise a recommendation. It makes sure what AI says about you is right.</span><span class="l-ar">خدمة Businesses in ChatGPT مجانية في مرحلتها التجريبية. في ChatGPT افتح Business Hub من الشريط الجانبي وابحث باسم نشاطك. أثبت أنه لك (هاتف أو بريد العمل، أو سجل في نطاقك، أو متجر Shopify)، وانتظر رسالة OpenAI، ثم أكمل التحقق من الهوية. أضف منتجاتك كملف CSV أو feed (الأمر 5)، وشعارك، وسياسة التوصيل والإرجاع. ولـGemini، ارفع قائمة المنتجات نفسها إلى Google Merchant Center (مجانًا). أما Claude فلا صفحة تسجيل له بعد: يقرأ موقعك، والخطوات 3 إلى 5 تغطيه. التسجيل لا يضمن الترشيح، لكنه يضمن أن ما يقوله الذكاء الاصطناعي عنك صحيح.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open ChatGPT Business Hub</span><span class="l-ar">افتح ChatGPT Business Hub</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://chatgpt.com/business-hub" target="_blank" rel="noopener">https://chatgpt.com/business-hub</a></div><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Google Merchant Center</span><span class="l-ar">افتح Google Merchant Center</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://merchants.google.com" target="_blank" rel="noopener">https://merchants.google.com</a></div><figure class="shot loop"><video poster="assets/ai-shopper-ready/loop-monthly.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: open Business Hub, find your business, verify it's yours, add products and policies"><source src="assets/ai-shopper-ready/loop-monthly.mp4" type="video/mp4"></video><figcaption>Your business, claimed in ChatGPT.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  <div class="eyebrow"><span class="l-en">6 prompts to stay on the list</span><span class="l-ar">6 أوامر لتبقى في القائمة</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. An FAQ page from your DMs</span><span class="l-ar">1. صفحة أسئلة شائعة من رسائلك</span><button class="cpy" type="button">Copy</button></h4><pre>Here are the questions customers ask me most: [paste 10 DMs or emails].
+Write an FAQ page for my website: one clear question and a short answer each, with prices where they apply.
+Plain text, my tone.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. How AI sees you vs 3 competitors</span><span class="l-ar">2. كيف يراك الذكاء الاصطناعي مقارنة بـ3 منافسين</span><button class="cpy" type="button">Copy</button></h4><pre>Compare [yoursite.com] with [competitor 1], [competitor 2] and [competitor 3].
+For each: are prices written, is shipping or booking clear, can you buy without an account, how fresh are the reviews?
+Tell me the 3 things I should fix first.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. One line that says who you are</span><span class="l-ar">3. سطر واحد يقول من أنت</span><button class="cpy" type="button">Copy</button></h4><pre>Write one sentence for the top of my homepage that says what I do, for whom, where, and the starting price.
+My business: [details]. Give me 5 options, under 25 words each.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Replies to your reviews</span><span class="l-ar">4. ردود على تقييماتك</span><button class="cpy" type="button">Copy</button></h4><pre>Here are my latest Google reviews: [paste them].
+Draft a short reply to each: thank them by name, mention what they liked, and fix the problem publicly if there was one.
+Never argue.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. A product list for ChatGPT</span><span class="l-ar">5. قائمة منتجات لـChatGPT</span><button class="cpy" type="button">Copy</button></h4><pre>Here is my product list: [paste or attach it].
+Turn it into a CSV with one row per product: name, description, price, currency, in stock (yes or no), link, image link.
+Flag any product missing a price or a link. Don't invent anything.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">6. The monthly check</span><span class="l-ar">6. الفحص الشهري</span><button class="cpy" type="button">Copy</button></h4><pre>Run the shopping test again on [yoursite.com] and stop before paying.
+Compare with last month: [paste last month's report].
+What got better, and where does it still get stuck?</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Get picked when AI shops for your customer</span><span class="l-ar">كن الاختيار حين يتسوّق الذكاء الاصطناعي نيابة عن عميلك</span></span><span>BUYER</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Send an AI shopper to your own site today. Fix the first place it gets stuck. Before, you sold to people. Now you sell to people and the AI choosing for them.</span><span class="l-ar">أرسل متسوّقًا آليًا إلى موقعك اليوم، وأصلح أول مكان يعلق فيه. في الماضي كنت تبيع للناس. اليوم تبيع للناس وللذكاء الاصطناعي الذي يختار عنهم.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>B2A term from a16z. Order and conversion figures as reported by Salesforce (Cyber Week) and Adobe (September). Bot names from OpenAI and Anthropic. Cloudflare setting from Cloudflare's docs. Product markup from Google's merchant listing guide. Businesses in ChatGPT from OpenAI. Claude in Chrome by Anthropic</li><li>All prompts written by Karemops.ai for this guide. Shops, names and numbers in the animations are samples</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
