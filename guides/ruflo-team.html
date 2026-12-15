@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Turn Claude Code into a whole team | Karemops.ai</title>
-<meta name="description" content="Ruflo (it used to be called Claude Flow) adds a team of specialized agents to Claude Code: planners, coders, testers and reviewers that share one memory and work in parallel." />
+<meta name="description" content="Ruflo plugs into Claude Code and runs a team of agents at once: queen agents lead, specialist agents research, code, test and review, and they all share one memory. This is the setup from the reel, all inside the Claude app." />
 <meta property="og:title" content="Turn Claude Code into a whole team | Karemops.ai" />
-<meta property="og:description" content="Ruflo (it used to be called Claude Flow) adds a team of specialized agents to Claude Code: planners, coders, testers and reviewers that share one memory and work in parallel." />
+<meta property="og:description" content="Ruflo plugs into Claude Code and runs a team of agents at once: queen agents lead, specialist agents research, code, test and review, and they all share one memory. This is the setup from the reel, all inside the Claude app." />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://www.karemopsai.com/guides/ruflo-team.html" />
 <meta property="og:image" content="https://www.karemopsai.com/lead-magnets/banner.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--canvas:#F2F4F8;--paper:#FAFAF8;--white:#FFFFFF;--ink:#0B1220;--muted:#5A6478;--line:#E2E6EE;
 --blue:#0866FF;--blue-soft:#EAF2FF;--blue-line:#C9DCFF;--code:#F3F6FB;
@@ -84,9 +84,49 @@ html[data-lang="ar"] h1{letter-spacing:0;line-height:1.3}
 html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700;font-size:1em}
 html[data-lang="ar"] .eyebrow,html[data-lang="ar"] h2,html[data-lang="ar"] .cta .k{letter-spacing:0}
 html[data-lang="ar"] .lede,html[data-lang="ar"] .what p,html[data-lang="ar"] .inside li{line-height:1.85}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}</style>
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+:root{--canvas:#E7E0D2;--paper:#FBF7EF;--ink:#1A1714;--navy:#0E1A33;--muted:#4A4438;--subtle:#7A7262;--line:#E4DACA;
+--code:#F6F0E4;--cream:#F2EAD9;--brass:#B08D57;--serif:'Cormorant Garamond',Georgia,serif;
+--repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px)}
+.repp{height:8px;background:var(--repp)}
+.wordmark{color:var(--navy)}
+.nav{border-bottom:1px solid var(--brass);padding:6px 0 16px;margin-bottom:30px}
+.lang{background:var(--paper);border-color:var(--line)}
+.eyebrow{font-weight:700;letter-spacing:.16em;font-size:11px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,7vw,62px);line-height:1;letter-spacing:-.01em;color:var(--navy)}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1em}
+.meta .dot{background:var(--brass)}
+.stage{border-radius:0;padding:30px;background:var(--cream);background-image:none;border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px;margin:36px 6px 0}
+.win{border-radius:12px;border:0;box-shadow:0 14px 34px rgba(14,26,51,.16),0 2px 6px rgba(14,26,51,.08)}
+.win .bar{background:var(--navy);color:var(--paper);border-bottom:0}
+.win .bar i{background:rgba(251,247,239,.28)}
+h2{font-family:var(--serif);font-weight:600;font-size:32px;letter-spacing:-.01em;text-transform:none;color:var(--navy);line-height:1.1}
+.inside{border-top:1px solid var(--brass)}
+.inside .n{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.1}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0}
+.gate{border-radius:0;border:1px solid var(--line);border-top:1.5px solid var(--brass);box-shadow:none}
+.gate .lock{border-radius:0;background:var(--cream)}
+.gate h3,.cta h3{font-family:var(--serif);font-weight:600;font-size:30px;letter-spacing:-.01em;line-height:1.1}
+.gate h3{color:var(--navy)}
+#gate-form input{border-radius:999px;padding:13px 18px;background:#fff}
+#gate-form button,#gate-form .gate-open-btn{border-radius:999px;padding:13px 22px}
+#gate-form button:hover{filter:none;background:#1E7AFF}
+.cta{background:var(--navy);border-radius:0;position:relative;overflow:hidden;padding:36px 28px 28px}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{color:#4D92FF;opacity:1;font-weight:700;letter-spacing:.16em}
+.pill{border-radius:999px;background:transparent;border:1px solid rgba(176,141,87,.7)}
+.book{background:var(--blue);color:#fff;border-radius:999px}
+.book:hover{background:#1E7AFF}
+footer{border-top:1px solid var(--brass)}
+.kf-crest{display:block;margin:0 auto 14px;width:40px;height:50px}
+.kf-socials a{border-color:var(--line);background:var(--paper)}
+html[data-lang="ar"] h1,html[data-lang="ar"] h2,html[data-lang="ar"] .gate h3,html[data-lang="ar"] .cta h3,html[data-lang="ar"] .inside .n{font-family:var(--arab);font-weight:700}
+html[data-lang="ar"] h1{font-size:clamp(32px,6vw,48px);line-height:1.3}
+html[data-lang="ar"] h2{font-size:26px}html[data-lang="ar"] .gate h3,html[data-lang="ar"] .cta h3{font-size:24px;line-height:1.35}.disc{font-size:11.5px;line-height:1.6;color:var(--muted,#4A4438);margin:14px 0 4px;max-width:62ch}.disc a{color:inherit;text-decoration:underline}
+</style>
 </head>
 <body>
+<div class="repp"></div>
 <div class="container">
   <nav class="nav">
     <a href="https://www.karemopsai.com/" class="wordmark">karemops<i>.ai</i></a>
@@ -96,23 +136,22 @@ html[data-lang="ar"] .lede,html[data-lang="ar"] .what p,html[data-lang="ar"] .in
     </div>
   </nav>
 
-  <div class="eyebrow"><span class="l-en">Field guide · No. 23 · Comment FLOW</span><span class="l-ar">دليل عملي · رقم 23 · اكتب FLOW</span></div>
-  <h1><span class="l-en">Turn Claude Code into a <span class="em">whole team</span>.</span><span class="l-ar">حوّل Claude Code إلى <span class="em">فريق كامل</span>.</span></h1>
-  <p class="meta"><span class="l-en">By Karem AlMoayyad</span><span class="l-ar">إعداد كريم المؤيد</span><span class="dot"></span><span class="l-en">2 Nov 2026</span><span class="l-ar">2 نوفمبر 2026</span><span class="dot"></span><span class="l-en">Free guide · EN + Arabic</span><span class="l-ar">دليل مجاني · عربي وإنجليزي</span></p>
-  <p class="lede"><span class="l-en">Ruflo (it used to be called Claude Flow) adds a team of specialized agents to Claude Code: planners, coders, testers and reviewers that share one memory and work in parallel.</span><span class="l-ar">يضيف Ruflo (كان اسمه Claude Flow سابقًا) فريقًا من الوكلاء المتخصصين إلى Claude Code: من يخطط ومن يبرمج ومن يختبر ومن يراجع، يتشاركون ذاكرة واحدة ويعملون في الوقت نفسه.</span></p>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 23 · Comment SQUAD</span><span class="l-ar">دليل عملي · رقم 23 · اكتب SQUAD</span></div>
+  <h1><span class="l-en">Turn Claude Code into a <span class="em">whole team.</span></span><span class="l-ar">حوّل Claude Code إلى <span class="em">فريق كامل.</span></span></h1>
+  <p class="meta"><span class="l-en">By Karem AlMoayyad</span><span class="l-ar">إعداد كارم المؤيد</span><span class="dot"></span><span class="l-en">13 Dec 2026</span><span class="l-ar">13 ديسمبر 2026</span><span class="dot"></span><span class="l-en">Free guide · EN + Arabic</span><span class="l-ar">دليل مجاني · عربي وإنجليزي</span></p>
+  <p class="lede"><span class="l-en">Ruflo plugs into Claude Code and runs a team of agents at once: queen agents lead, specialist agents research, code, test and review, and they all share one memory. This is the setup from the reel, all inside the Claude app.</span><span class="l-ar">يتصل Ruflo بـClaude Code ويشغّل فريقًا من الوكلاء في الوقت نفسه: وكلاء «ملكات» يقودون، ووكلاء متخصصون يبحثون ويبرمجون ويختبرون ويراجعون، وكلهم يتشاركون ذاكرة واحدة. هذا هو الإعداد من الفيديو، كله داخل تطبيق Claude.</span></p>
 
-  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude Code</span></div><pre><span class="p">&gt;</span> /plugin marketplace add ruvnet/ruflo<span class="caret"></span></pre></div></div>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>/plugin marketplace add ruvnet/ruflo<span class="caret"></span></pre></div></div>
 
   <div class="section what">
     <h2><span class="l-en">What this is</span><span class="l-ar">ما هذا</span></h2>
-    <p><span class="l-en">Ruflo is a free, open-source layer that sits around Claude Code. It ships close to 100 specialized agents, a shared memory that persists between sessions, and routing that sends each task to a suitable model. Once it's installed you keep using Claude Code normally, and its hooks coordinate the agents in the background.</span><span class="l-ar">Ruflo طبقة مجانية مفتوحة المصدر تعمل حول Claude Code. تضم قرابة 100 وكيل متخصص، وذاكرة مشتركة تبقى بين الجلسات، وتوجيهًا يرسل كل مهمة إلى النموذج المناسب. بعد التثبيت تستمر في استخدام Claude Code كالمعتاد، وتنسّق الـ hooks عمل الوكلاء في الخلفية.</span></p>
-    <p><span class="l-en">It's for people who already use Claude Code on real work and keep hitting the limit of one agent: long builds, big refactors, research plus build plus testing in one go. If you're still learning Claude Code, skip this for now and come back when one agent stops being enough.</span><span class="l-ar">هذا الدليل لمن يستخدم Claude Code في عمل حقيقي ويصطدم بحدود الوكيل الواحد: مشاريع طويلة، وإعادة هيكلة كبيرة، وبحث وبناء واختبار دفعة واحدة. إذا كنت ما زلت تتعلم Claude Code، فأجّل هذا وعُد إليه حين لا يعود وكيل واحد كافيًا.</span></p>
+    <p><span class="l-en">Ruflo (it used to be called Claude Flow) is free and open source, by Reuven Cohen. It adds 100+ specialist agents to Claude Code: coder, tester, reviewer, architect, security, docs.</span><span class="l-ar">Ruflo (كان اسمه Claude Flow) مجاني ومفتوح المصدر، من Reuven Cohen. يضيف إلى Claude Code أكثر من 100 وكيل متخصص: مبرمج، ومختبِر، ومراجع، ومصمّم بنية، وأمان، وتوثيق.</span></p><p><span class="l-en">Queen agents split the job and put the results together. The specialists work in parallel and share one memory, so the same project gets faster with each run. The creator's guide says by run 5 to 10 it's noticeably quicker.</span><span class="l-ar">الوكلاء «الملكات» يقسّمون العمل ويجمعون النتائج. والمتخصصون يعملون بالتوازي ويتشاركون ذاكرة واحدة، فيصبح المشروع نفسه أسرع مع كل تشغيل. ودليل صاحب الفيديو يقول إنه يصبح أسرع بوضوح بين التشغيل الخامس والعاشر.</span></p><p><span class="l-en">Its router sorts tasks by how hard they are: easy ones to a cheaper model, hard ones to Claude. The reel says up to 50% fewer tokens, and the creator's guide says up to 75% off your bill. The cost tracker in step 4 shows what you really save.</span><span class="l-ar">يرتّب الموجّه المهام حسب صعوبتها: السهلة إلى نموذج أرخص، والصعبة إلى Claude. يقول الفيديو حتى 50% توكنز أقل، ويقول دليل صاحبه حتى 75% أقل في فاتورتك. ومتتبّع التكلفة في الخطوة 4 يريك ما توفّره فعلًا.</span></p><p><span class="l-en">After setup you keep using Claude Code the normal way. Ruflo coordinates the agents in the background.</span><span class="l-ar">بعد الإعداد تستعمل Claude Code كالمعتاد، وينسّق Ruflo عمل الوكلاء في الخلفية.</span></p>
   </div>
 
   <div class="section">
     <h2><span class="l-en">What's inside</span><span class="l-ar">في هذا الدليل</span></h2>
-    <ul class="inside"><li class="l-en"><span class="n">01</span><span>Add the Ruflo marketplace</span></li><li class="l-en"><span class="n">02</span><span>Install the core plugin</span></li><li class="l-en"><span class="n">03</span><span>Open the console</span></li><li class="l-en"><span class="n">04</span><span>Or use the CLI route</span></li><li class="l-en"><span class="n">05</span><span>Run one real task</span></li><li class="l-en"><span class="n">06</span><span>Keep it small at first</span></li><li class="l-en"><span class="n">07</span><span>3 copy-paste prompts: 1. Build with a team, 2. Research, then build, 3. Review my project</span></li><li class="l-ar"><span class="n">01</span><span>أضف متجر Ruflo</span></li><li class="l-ar"><span class="n">02</span><span>ثبّت الإضافة الأساسية</span></li><li class="l-ar"><span class="n">03</span><span>افتح لوحة التحكم</span></li><li class="l-ar"><span class="n">04</span><span>أو استخدم طريقة الطرفية</span></li><li class="l-ar"><span class="n">05</span><span>نفّذ مهمة حقيقية</span></li><li class="l-ar"><span class="n">06</span><span>ابدأ صغيرًا</span></li><li class="l-ar"><span class="n">07</span><span>3 أوامر جاهزة للنسخ: 1. ابنِ مع فريق، 2. ابحث ثم ابنِ، 3. راجع مشروعي</span></li></ul>
-    <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">More agents means more usage. A swarm burns through your Claude limit faster than a single chat, so start on a small task and watch it. Ruflo's mods run with your account's permissions and aren't sandboxed: read what a mod does before you install it. Its default control level is read plus ask, keep it there until you trust it.</span><span class="l-ar">وكلاء أكثر يعني استهلاكًا أكثر. فريق الوكلاء يستنفد حد Claude أسرع من محادثة واحدة، فابدأ بمهمة صغيرة وراقب الاستهلاك. إضافات Ruflo تعمل بصلاحيات حسابك وليست معزولة: اقرأ ما تفعله أي إضافة قبل تثبيتها. مستوى التحكم الافتراضي هو القراءة مع طلب الإذن، فأبقِه كذلك حتى تثق به.</span></div>
+    <ul class="inside"><li class="l-en"><span class="n">01</span><span>Open a real project in Claude Code</span></li><li class="l-en"><span class="n">02</span><span>Add the Ruflo marketplace</span></li><li class="l-en"><span class="n">03</span><span>Install the core and the swarm</span></li><li class="l-en"><span class="n">04</span><span>Turn on the cost tracker first</span></li><li class="l-en"><span class="n">05</span><span>Run your first swarm, read only</span></li><li class="l-en"><span class="n">06</span><span>Send easy tasks to cheaper models</span></li><li class="l-en"><span class="n">07</span><span>Keep your first week safe</span></li><li class="l-en"><span class="n">08</span><span>6 copy-paste prompts</span></li><li class="l-ar"><span class="n">01</span><span>افتح مشروعًا حقيقيًا في Claude Code</span></li><li class="l-ar"><span class="n">02</span><span>أضف متجر Ruflo</span></li><li class="l-ar"><span class="n">03</span><span>ثبّت الأساس والفريق</span></li><li class="l-ar"><span class="n">04</span><span>فعّل متتبّع التكلفة أولًا</span></li><li class="l-ar"><span class="n">05</span><span>شغّل أول فريق للقراءة فقط</span></li><li class="l-ar"><span class="n">06</span><span>أرسل المهام السهلة إلى نماذج أرخص</span></li><li class="l-ar"><span class="n">07</span><span>اجعل أسبوعك الأول آمنًا</span></li><li class="l-ar"><span class="n">08</span><span>6 أوامر جاهزة للنسخ</span></li></ul>
+    <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">More agents means more usage, so start small and watch the cost tracker. Ruflo's plugins run with your account's permissions: read what a plugin does before you add it, and keep autopilot off in your first week. Save your project (a commit) before any swarm that writes code.</span><span class="l-ar">وكلاء أكثر يعني استهلاكًا أكثر، فابدأ صغيرًا وراقب متتبّع التكلفة. إضافات Ruflo تعمل بصلاحيات حسابك: اقرأ ما تفعله أي إضافة قبل إضافتها، وأبقِ autopilot مطفأً في أسبوعك الأول. واحفظ مشروعك (commit) قبل أي فريق يكتب كودًا.</span></div>
   </div>
 
   <div class="gate" id="gate">
@@ -125,6 +164,8 @@ html[data-lang="ar"] .lede,html[data-lang="ar"] .what p,html[data-lang="ar"] .in
     </form>
   </div>
 
+  <p class="disc" style="margin:0 auto 28px"><span class="l-en">"<span class="disc-r" style="color:#C62828;font-weight:600">Before you install any skill,</span> install {A} and scan it. SAFE or LOW is fine. CAUTION or CRITICAL means you install at your own risk, or ask Claude to rebuild it without the risky parts.</span><span class="l-ar">"<span class="disc-r" style="color:#C62828;font-weight:600">قبل أن تثبّت أي skill،</span> ثبّت {A} وافحصها. SAFE أو LOW: لا مشكلة. CAUTION أو CRITICAL: التثبيت على مسؤوليتك، أو اطلب من Claude أن يعيد بناءها بدون الأجزاء الخطرة.</span></p>
+
   <div class="cta" id="work">
     <div class="k"><span class="l-en">Work with Karemops</span><span class="l-ar">اعمل مع Karemops</span></div>
     <h3><span class="l-en">Want this built for your business?</span><span class="l-ar">تريد أن نبني هذا لعملك؟</span></h3>
@@ -136,7 +177,7 @@ html[data-lang="ar"] .lede,html[data-lang="ar"] .what p,html[data-lang="ar"] .in
 </div>
 
 <footer>
-  <div class="kf-brand"><img src="/avatar.jpg" alt="Karem" /><span>KAREMOPS.AI · KAREM ALMOAYYAD</span></div>
+  <svg class="kf-crest" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div class="kf-brand"><img src="/avatar.jpg" alt="Karem" /><span>KAREMOPS.AI · KAREM ALMOAYYAD</span></div>
   <div class="kf-contact"><span class="l-en">Contact</span><span class="l-ar">تواصل</span>: <a href="mailto:Karem@karemopsai.com" class="ltr">Karem@karemopsai.com</a></div>
   <div class="kf-socials">
     <a href="https://instagram.com/karemops.ai" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
