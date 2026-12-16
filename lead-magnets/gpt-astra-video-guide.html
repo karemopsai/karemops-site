@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT can now watch your videos | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · ASTRA</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 95</span><span class="l-ar">دليل عملي · رقم 95</span></div>
+  <h1><span class="l-en">ChatGPT can now <span class="em">watch</span> your videos.</span><span class="l-ar">ChatGPT صار <span class="em">يشاهد</span> فيديوهاتك.</span></h1>
+  <p class="lead"><span class="l-en">The GPT-6.3 Astra setup from the reel. OpenAI's newest model takes a video, sound included, and answers questions about what happens in it. Here's how to give it your first video, and 5 business jobs to hand it.</span><span class="l-ar">إعداد GPT-6.3 Astra من الفيديو. أحدث نموذج من OpenAI يأخذ فيديو، مع الصوت، ويجيب عن أسئلتك حول ما يحدث فيه. هنا كيف تعطيه أول فيديو، و5 أعمال تعطيه إياها.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Watch this video from start to end, sound included.
+It shows [what the video is, e.g. our Tuesday team meeting].
+I need [the result, e.g. every action item and who owns it].
+Give me timestamps for each point so I can check it.
+If you can't see or hear something clearly, say so. Don't guess.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 06 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 06 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">7 steps, each with a short animation: check you can use it, update the app, open Work, pick GPT-6.3 Astra, attach the video, ask a clear question, check your data settings. Plus 5 business uses and a bonus prompt.</span><span class="l-ar">7 خطوات، لكل منها رسم متحرك قصير: تأكد أنه متاح لك، وحدّث التطبيق، وافتح Work، واختر GPT-6.3 Astra، وأرفق الفيديو، واسأل سؤالًا واضحًا، وراجع إعدادات بياناتك. ومعها 5 استعمالات للعمل وأمر إضافي.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">GPT-6.3 Astra is OpenAI's new model in ChatGPT and Codex. It's the first Astra that can follow motion and sound in a video directly, so it catches things a still frame misses.</span><span class="l-ar">GPT-6.3 Astra هو نموذج OpenAI الجديد في ChatGPT وCodex. وهو أول Astra يتابع الحركة والصوت في الفيديو مباشرة، فيلتقط أشياء تفوت الصورة الثابتة.</span></p>
+  <p><span class="l-en">The reel shows tests by regular users, not OpenAI demos. One person rebuilt 4 cross-cut shredded sheets in about 20 minutes. Another guessed a phone passcode from finger movement, right within 10 guesses in 4 of 5 videos. A third read handwriting from the hand's motion and the marker's sound.</span><span class="l-ar">في الفيديو تجارب لمستخدمين عاديين، لا عروض من OpenAI. واحد أعاد بناء 4 أوراق مقطّعة بآلة تقطيع متقاطع في نحو 20 دقيقة. وآخر خمّن رمز قفل هاتف من حركة الأصابع، وأصاب ضمن 10 تخمينات في 4 من 5 فيديوهات. وثالث قرأ خط اليد من حركة اليد وصوت القلم.</span></p>
+  <p><span class="l-en">This guide skips the party tricks. It sets Astra up and gives you 5 business jobs: meetings, demos, sales calls, shelves and site walks.</span><span class="l-ar">هذا الدليل يترك الاستعراض جانبًا. يجهّز لك Astra ويعطيك 5 أعمال: الاجتماعات، وعروض المنتجات، ومكالمات المبيعات، والرفوف، وجولات المواقع.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">ChatGPT Plus, Pro, Business or Enterprise. OpenAI's video help page lists these 4 plans. Edu has the model, so check with your school's workspace admin</li><li class="l-en">A video file: MP4 or WebM, up to 512 MB, that you have permission to share</li><li class="l-en">A normal chat. Video doesn't work in Temporary Chat or with Lockdown Mode on</li><li class="l-ar">ChatGPT Plus أو Pro أو Business أو Enterprise. صفحة مساعدة الفيديو من OpenAI تذكر هذه الخطط الأربع. وخطة Edu فيها النموذج، فاسأل مسؤول مساحة العمل في مؤسستك</li><li class="l-ar">ملف فيديو: MP4 أو WebM، حتى 512 ميغابايت، ولديك إذن بمشاركته</li><li class="l-ar">محادثة عادية. الفيديو لا يعمل في Temporary Chat ولا مع تشغيل Lockdown Mode</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">What the tests mean for you: shredding alone may not protect a sensitive paper, so use a micro-cut shredder for client files. And cover your hand and screen when you type a passcode where a camera can see you. Before you upload, remember OpenAI's safety checks review transcripts and selected frames of video uploads, so leave out faces, card numbers and client data you're not allowed to share.</span><span class="l-ar">ماذا تعني هذه التجارب لك: التقطيع وحده قد لا يحمي ورقة حساسة، فاستعمل آلة تقطيع ناعم لملفات العملاء. وغطِّ يدك وشاشتك حين تكتب رمز القفل أمام كاميرا. وقبل أن ترفع فيديو، تذكّر أن فحوصات الأمان في OpenAI تراجع نصوص الفيديوهات المرفوعة وبعض لقطاتها، فلا ترفع وجوهًا أو أرقام بطاقات أو بيانات عملاء لا يحق لك مشاركتها.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Check you can use it</span><span class="l-ar">تأكد أنه متاح لك</span></h2><p><span class="l-en">OpenAI's video help page lists Plus, Pro, Business and Enterprise. Free and Go don't get video in the app. Prices change, so check the current one on OpenAI's pricing page before you upgrade.</span><span class="l-ar">صفحة مساعدة الفيديو من OpenAI تذكر Plus وPro وBusiness وEnterprise. أما Free وGo فلا فيديو فيهما داخل التطبيق. الأسعار تتغير، فتحقق من السعر الحالي في صفحة أسعار OpenAI قبل أن ترقّي خطتك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">See ChatGPT plans and prices</span><span class="l-ar">شاهد خطط ChatGPT وأسعارها</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">https://openai.com/chatgpt/pricing/</a></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-plans.png" autoplay muted loop playsinline preload="metadata" aria-label="Who gets video: Plus, Pro, Business, Enterprise. Not in Temporary Chat"><source src="assets/gpt-astra-video/loop-plans.mp4" type="video/mp4"></video><figcaption>Plus or higher. From OpenAI's help page.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Update the ChatGPT app</span><span class="l-ar">حدّث تطبيق ChatGPT</span></h2><p><span class="l-en">On your phone, update ChatGPT from the App Store or Google Play, then open it and sign in with your paid account. On a computer, use chatgpt.com or the desktop app.</span><span class="l-ar">على هاتفك، حدّث ChatGPT من App Store أو Google Play، ثم افتحه وسجّل الدخول بحسابك المدفوع. وعلى الكمبيوتر، استعمل chatgpt.com أو تطبيق سطح المكتب.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Get the ChatGPT apps</span><span class="l-ar">حمّل تطبيقات ChatGPT</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://openai.com/chatgpt/download/" target="_blank" rel="noopener">https://openai.com/chatgpt/download/</a></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-update.png" autoplay muted loop playsinline preload="metadata" aria-label="Update the app, open it, sign in with a paid account"><source src="assets/gpt-astra-video/loop-update.mp4" type="video/mp4"></video><figcaption>Update, then sign in. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Open Work</span><span class="l-ar">افتح Work</span></h2><p><span class="l-en">Video lives in Work, not in plain Chat. On your phone, start a new chat from Home, tap the message box, tap the model name, then choose <code class="ic">Work</code>. Don't see separate Chat and Work options? Your app already has them together, so go straight to the next step.</span><span class="l-ar">الفيديو موجود في Work، لا في Chat العادي. على هاتفك، ابدأ محادثة جديدة من Home، واضغط خانة الرسالة، ثم اسم النموذج، واختر <code class="ic">Work</code>. لا ترى خيارين منفصلين لـChat وWork؟ معناه أن تطبيقك يجمعهما، فانتقل مباشرة إلى الخطوة التالية.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">OpenAI's Work help page</span><span class="l-ar">صفحة مساعدة Work من OpenAI</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex</a></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-work.png" autoplay muted loop playsinline preload="metadata" aria-label="New chat from Home, tap the message box, tap the model name, choose Work"><source src="assets/gpt-astra-video/loop-work.mp4" type="video/mp4"></video><figcaption>Video lives in Work. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Pick GPT-6.3 Astra</span><span class="l-ar">اختر GPT-6.3 Astra</span></h2><p><span class="l-en">Tap the model name in the message box and choose <code class="ic">GPT-6.3 Astra</code>. OpenAI warns that on phones the box can still say <code class="ic">GPT-6.2 Astra</code> after the update, so check it and switch it yourself. The older model won't hear the sound in your video.</span><span class="l-ar">اضغط اسم النموذج في خانة الرسالة واختر <code class="ic">GPT-6.3 Astra</code>. وتنبّه OpenAI إلى أن الخانة على الهاتف قد تبقى على <code class="ic">GPT-6.2 Astra</code> بعد التحديث، فتأكد منها وبدّلها بنفسك. النموذج الأقدم لا يسمع الصوت في فيديوك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">OpenAI: choosing a model</span><span class="l-ar">OpenAI: اختيار النموذج</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt" target="_blank" rel="noopener">https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt</a></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-model.png" autoplay muted loop playsinline preload="metadata" aria-label="Tap the model name, choose GPT-6.3 Astra, not 6.2"><source src="assets/gpt-astra-video/loop-model.mp4" type="video/mp4"></video><figcaption>6.3, not 6.2. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Attach the video</span><span class="l-ar">أرفق الفيديو</span></h2><p><span class="l-en">Tap the <code class="ic">+</code> in the message box. On the web, OpenAI calls the option <code class="ic">Add photos & files</code>. Your phone may word it differently. Pick your MP4 or WebM, up to 512 MB. OpenAI says video upload "varies by account, app, and upload method", so if your phone won't take it, send the file to your computer and use chatgpt.com.</span><span class="l-ar">اضغط <code class="ic">+</code> في خانة الرسالة. على الويب تسمّي OpenAI هذا الخيار <code class="ic">Add photos & files</code>، وقد يختلف الاسم على هاتفك. اختر ملف MP4 أو WebM حتى 512 ميغابايت. وتقول OpenAI إن رفع الفيديو يختلف حسب الحساب والتطبيق وطريقة الرفع، فإن لم يقبله هاتفك، انقل الملف إلى الكمبيوتر واستعمل chatgpt.com.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">OpenAI: analyze uploaded videos</span><span class="l-ar">OpenAI: تحليل الفيديوهات المرفوعة</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding" target="_blank" rel="noopener">https://help.openai.com/en/articles/20001708-analyze-uploaded-videos-with-video-understanding</a></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-attach.png" autoplay muted loop playsinline preload="metadata" aria-label="Tap plus, Add photos and files, MP4 or WebM up to 512 MB"><source src="assets/gpt-astra-video/loop-attach.mp4" type="video/mp4"></video><figcaption>Plus, then your file. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Ask a clear question</span><span class="l-ar">اسأل سؤالًا واضحًا</span></h2><p><span class="l-en">A video with no question gets you a vague summary. Tell Astra what the video is, what you need out of it, and ask for timestamps so you can check every answer yourself. Paste this with your video and change the [brackets].</span><span class="l-ar">فيديو بلا سؤال يعطيك ملخصًا عامًا. قل لـAstra ما هو الفيديو، وما الذي تحتاجه منه، واطلب أوقاتًا محددة لتتحقق من كل جواب بنفسك. الصق هذا مع الفيديو وغيّر ما بين [الأقواس].</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste with your video</span><span class="l-ar">الصقه مع الفيديو</span></span><button class="cpy" type="button">Copy</button></div><pre>Watch this video from start to end, sound included.
+It shows [what the video is, e.g. our Tuesday team meeting].
+I need [the result, e.g. every action item and who owns it].
+Give me timestamps for each point so I can check it.
+If you can't see or hear something clearly, say so. Don't guess.</pre></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-ask.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample answer: action items with timestamps, and it says when something is unclear"><source src="assets/gpt-astra-video/loop-ask.mp4" type="video/mp4"></video><figcaption>Ask for timestamps. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Check your data settings</span><span class="l-ar">راجع إعدادات بياناتك</span></h2><p><span class="l-en">On Free, Plus and Pro, OpenAI can train on your chats by default. To stop that, open the sidebar, tap your profile, then <code class="ic">Settings</code>, <code class="ic">Data controls</code>, and turn off <code class="ic">Improve the model for everyone</code>. Business and Enterprise workspaces aren't used for training by default. A chat you delete is scheduled for removal within 30 days.</span><span class="l-ar">في Free وPlus وPro، تستطيع OpenAI أن تدرّب على محادثاتك افتراضيًا. لإيقاف ذلك، افتح الشريط الجانبي، واضغط صورة حسابك، ثم <code class="ic">Settings</code> ثم <code class="ic">Data controls</code>، وأطفئ <code class="ic">Improve the model for everyone</code>. ومساحات Business وEnterprise لا تُستعمل للتدريب افتراضيًا. والمحادثة التي تحذفها تُجدول لإزالتها خلال 30 يومًا.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">OpenAI: data controls</span><span class="l-ar">OpenAI: التحكم بالبيانات</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt</a></div><figure class="shot loop"><video poster="assets/gpt-astra-video/loop-data.png" autoplay muted loop playsinline preload="metadata" aria-label="Settings, Data controls, turn off Improve the model for everyone"><source src="assets/gpt-astra-video/loop-data.mp4" type="video/mp4"></video><figcaption>Your data, your call. From OpenAI's help page.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  <div class="eyebrow"><span class="l-en">5 business jobs to hand it</span><span class="l-ar">5 أعمال تعطيه إياها</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Read the whiteboard from a meeting</span><span class="l-ar">1. اقرأ السبّورة من اجتماع</span><button class="cpy" type="button">Copy</button></h4><pre>This is a video of our meeting. Read everything written on the whiteboard, including what gets erased or added along the way.
+Then give me a clean list: decisions, action items with owners, and open questions.
+Add the timestamp where each one appears.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Turn a product demo into a how-to</span><span class="l-ar">2. حوّل فيديو عرض المنتج إلى شرح مكتوب</span><button class="cpy" type="button">Copy</button></h4><pre>This is a screen recording of me using [product name].
+Turn it into a written how-to for a new customer: numbered steps, the exact button names you see, and a tip wherever I slow down or go back.
+Keep each step to one or two lines.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. Review a recorded sales call</span><span class="l-ar">3. راجع مكالمة مبيعات مسجّلة</span><button class="cpy" type="button">Copy</button></h4><pre>This is a recorded sales call with [prospect type]. I'm the seller.
+Tell me: the moment the buyer got interested, every objection they raised and how I answered, where I talked too long, and the next step we agreed.
+Then give me 3 things to do differently on the next call, with timestamps.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Check a shelf for missing stock</span><span class="l-ar">4. افحص الرفوف بحثًا عن نقص</span><button class="cpy" type="button">Copy</button></h4><pre>This is a walk past the shelves in my [shop or warehouse].
+List every empty or low spot you can see, with the aisle or shelf and the timestamp.
+Compare it with this list of products that should be there: [paste product list].
+If a label is too blurry to read, say so.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. Turn a site walk into a punch list</span><span class="l-ar">5. حوّل جولة الموقع إلى قائمة إصلاحات</span><button class="cpy" type="button">Copy</button></h4><pre>This is a walk through [the site or unit] at [address or project name]. You'll hear me pointing things out.
+Make a punch list: each issue, the room or area, what needs fixing, and the timestamp.
+Group it by trade (paint, electrical, plumbing, other).</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Bonus: find the moment</span><span class="l-ar">إضافي: جد اللحظة</span><button class="cpy" type="button">Copy</button></h4><pre>In this video, when does [the thing, e.g. the customer first mention price]?
+Give me the exact timestamp and quote what's said.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">ChatGPT can now watch your videos</span><span class="l-ar">ChatGPT صار يشاهد فيديوهاتك</span></span><span>ASTRA</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Pick one video you already have: last week's meeting, a sales call, a walk through the shop. Give it to Astra with a clear question tonight, and check its timestamps. That's an hour of rewatching you don't do again.</span><span class="l-ar">اختر فيديو عندك أصلًا: اجتماع الأسبوع الماضي، أو مكالمة مبيعات، أو جولة في المحل. أعطه لـAstra الليلة مع سؤال واضح، وتحقق من أوقاته. هذه ساعة من إعادة المشاهدة لن تحتاجها مرة أخرى.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Facts from OpenAI's "Introducing GPT-6.3 Astra" launch page and its help pages on video understanding, Work, choosing a model and data controls (read 16 Dec 2026)</li><li>Reel clips by @thijs (shredder), Intelligence @Intelligence_ai (passcode) and @saad_im5 (handwriting) on X. These are their tests, not OpenAI's</li><li>All prompts written by Karemops.ai for this guide. Videos and names in the animations are samples</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
