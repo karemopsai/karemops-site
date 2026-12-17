@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a one-take AI film | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · PORTAL</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 96</span><span class="l-ar">دليل عملي · رقم 96</span></div>
+  <h1><span class="l-en">Make a <span class="em">one-take</span> AI film.</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي <span class="em">بلقطة واحدة</span>.</span></h1>
+  <p class="lead"><span class="l-en">How I made the portal film from the reel: a phoenix flies out of my window and across Lebanon, 5 AI clips stitched into what looks like one take. Here's the method, the prompt shape that held the bird steady, and the traps that cost me credits.</span><span class="l-ar">كيف صنعت فيلم البوابة من الفيديو: عنقاء تطير من نافذتي وتعبر لبنان، 5 مقاطع بالذكاء الاصطناعي مركّبة لتبدو لقطة واحدة. هنا الطريقة، وشكل الأمر الذي حافظ على شكل الطائر، والأخطاء التي كلّفتني رصيدًا.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>The video opens exactly on Image 1, the start frame, with no cut, no jump and no change of light, already moving at the same speed.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 05 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 05 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">7 steps, each with a short animation: make your stills, storyboard in 10 s pieces, open Seedance in References mode, write the prompt, chain the clips, draft cheap then upscale, stitch it. Plus 5 prompt lines that did the work and a bonus for putting yourself in.</span><span class="l-ar">7 خطوات، لكل منها رسم متحرك قصير: اصنع صورك الثابتة، وقسّم القصة إلى قطع من 10 ثوانٍ، وافتح Seedance بوضع References، واكتب الأمر، واربط المقاطع، وجرّب بجودة منخفضة ثم ارفع الجودة، وركّب الفيلم. ومعها 5 أسطر أوامر صنعت الفرق وإضافة لتضع نفسك في الفيلم.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">The film is 5 clips of about 10 s each, made in Seedance 2.5 inside Higgsfield. Raouché, Jeita, Baalbek, the Cedars and Bsharri, Zokak el-Blat, then back to my shoulder. About 53 s in all.</span><span class="l-ar">الفيلم 5 مقاطع، كل واحد نحو 10 ثوانٍ، مصنوعة في Seedance 2.5 داخل Higgsfield. الروشة، ثم جعيتا، ثم بعلبك، ثم الأرز وبشري، ثم زقاق البلاط، ثم العودة إلى كتفي. نحو 53 ثانية كلها.</span></p>
+  <p><span class="l-en">Two things make it look like one shot. The same character sheet goes into every clip, so the bird never changes. And each clip starts on the last frame of the one before, so there's no cut.</span><span class="l-ar">شيئان يجعلانه يبدو لقطة واحدة. ورقة الشخصية نفسها تدخل في كل مقطع، فلا يتغير الطائر. وكل مقطع يبدأ على آخر إطار من المقطع الذي قبله، فلا يوجد قطع.</span></p>
+  <p><span class="l-en">It cost 1,220 Higgsfield credits on our run, drafts and fixes included. Credit prices change, so check yours before you start.</span><span class="l-ar">كلّف 1,220 رصيدًا في Higgsfield في تجربتنا، مع المسودات والتصحيحات. وأسعار الرصيد تتغير، فتحقق منها قبل أن تبدأ.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A Higgsfield account with credits. The link below is my referral link: it supports what I make, at no extra cost to you</li><li class="l-en">An image model for your stills. We used GPT Image 2.6</li><li class="l-en">Real photos of every place you want in the film, and a video editor to join the clips</li><li class="l-ar">حساب Higgsfield فيه رصيد. الرابط أدناه رابط الإحالة الخاص بي: يدعم ما أصنعه، بلا أي تكلفة إضافية عليك</li><li class="l-ar">نموذج صور لصورك الثابتة. نحن استعملنا GPT Image 2.6</li><li class="l-ar">صور حقيقية لكل مكان تريده في الفيلم، وبرنامج مونتاج لتركيب المقاطع</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Use only your own face, or a face you have permission to use. Real places are fine, but leave out other people's faces, logos and anything that looks like a famous film: Higgsfield blocked our Extend attempts as protected content twice. The credits came back, and References mode worked.</span><span class="l-ar">استعمل وجهك أنت فقط، أو وجهًا عندك إذن باستعماله. الأماكن الحقيقية لا مشكلة فيها، لكن اترك وجوه الآخرين والشعارات وأي شيء يشبه فيلمًا مشهورًا: Higgsfield منع محاولاتنا بوضع Extend مرتين لأنه اعتبرها محتوى محميًا. عاد الرصيد، ونجح وضع References.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Make your stills first</span><span class="l-ar">اصنع صورك الثابتة أولًا</span></h2><p><span class="l-en">Before any video, make one character sheet: the same character from 5 angles on a plain background. That sheet goes into every clip, so the character never changes. Then collect one real photo of each place. The closer the real photo, the closer the video gets to the real place.</span><span class="l-ar">قبل أي فيديو، اصنع ورقة شخصية واحدة: الشخصية نفسها من 5 زوايا على خلفية سادة. هذه الورقة تدخل في كل مقطع، فلا تتغير الشخصية. ثم اجمع صورة حقيقية لكل مكان. كلما كانت الصورة الحقيقية أقرب، اقترب الفيديو من المكان الحقيقي.</span></p><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-stills.png" autoplay muted loop playsinline preload="metadata" aria-label="One character sheet with 5 poses, plus one real photo per place"><source src="assets/higgsfield-portal/loop-stills.mp4" type="video/mp4"></video><figcaption>Stills first, video second. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Storyboard in 10 s pieces</span><span class="l-ar">قسّم القصة إلى قطع من 10 ثوانٍ</span></h2><p><span class="l-en">Cut your film into clips of about 10 s, each one moving from one place to the next. Ours went Raouché, Jeita, Baalbek, the Cedars and Bsharri, Zokak el-Blat, then back to the balcony. Write one line per clip: where it starts, where it ends.</span><span class="l-ar">قسّم فيلمك إلى مقاطع من نحو 10 ثوانٍ، كل واحد ينتقل من مكان إلى الذي بعده. فيلمنا ذهب من الروشة إلى جعيتا إلى بعلبك إلى الأرز وبشري إلى زقاق البلاط، ثم عاد إلى الشرفة. اكتب سطرًا لكل مقطع: أين يبدأ وأين ينتهي.</span></p><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-board.png" autoplay muted loop playsinline preload="metadata" aria-label="Five 10 second clips, each from one place to the next"><source src="assets/higgsfield-portal/loop-board.mp4" type="video/mp4"></video><figcaption>One place to the next. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Open Seedance in References mode</span><span class="l-ar">افتح Seedance بوضع References</span></h2><p><span class="l-en">In Higgsfield, open <code class="ic">Video</code>, pick <code class="ic">Seedance 2.5</code> and switch to <code class="ic">References</code> mode. You can upload up to 7 images. Name each one in your prompt: "Image 1 is the start frame, Image 2 is the character sheet". Use References, not Extend: Extend got blocked on our run.</span><span class="l-ar">في Higgsfield، افتح <code class="ic">Video</code>، واختر <code class="ic">Seedance 2.5</code>، وانتقل إلى وضع <code class="ic">References</code>. تستطيع رفع حتى 7 صور. سمِّ كل صورة في الأمر: "Image 1 is the start frame, Image 2 is the character sheet". استعمل References لا Extend: فـExtend مُنع في تجربتنا.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Higgsfield (my referral link)</span><span class="l-ar">Higgsfield (رابط الإحالة الخاص بي)</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://higgsfield.ai?fpr=karemopsai" target="_blank" rel="noopener">https://higgsfield.ai?fpr=karemopsai</a></div><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-refs.png" autoplay muted loop playsinline preload="metadata" aria-label="Higgsfield, Video, Seedance 2.5, References mode, up to 7 images"><source src="assets/higgsfield-portal/loop-refs.mp4" type="video/mp4"></video><figcaption>References, not Extend. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Write the prompt in this shape</span><span class="l-ar">اكتب الأمر بهذا الشكل</span></h2><p><span class="l-en">Every clip used this shape. Paste it and change the [brackets]. The camera rule matters most: it makes the clips feel like one drone shot.</span><span class="l-ar">كل مقطع استعمل هذا الشكل. الصقه وغيّر ما بين [الأقواس]. قاعدة الكاميرا هي الأهم: تجعل المقاطع تبدو لقطة درون واحدة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste into Seedance</span><span class="l-ar">الصقه في Seedance</span></span><button class="cpy" type="button">Copy</button></div><pre>Inputs: Image 1 is [the start frame]. Image 2 is [your character sheet]. Image 3 is [the real place].
+
+[CHARACTER], FIXED, NEVER CHANGE: exactly the [character] in Image 2. [Colours, size, material, 2 or 3 lines.] No glow, no sparkles, never a cartoon.
+
+Shot 1, 0 to 4 s. [What happens, fast action in the first second.]
+Shot 2, 4 to 10 s. [Where it goes next, and how the clip ends.]
+
+The camera stays about 1 m behind the [character] the whole shot, same size in frame. No cuts, no zooms, no pull-backs.
+A real phone or drone video, not CGI. Only natural light. No fog, no glow, no text.
+Sound effects only, no music: [3 or 4 sounds].</pre></div><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-shape.png" autoplay muted loop playsinline preload="metadata" aria-label="Inputs, fixed character, Shot 1 and Shot 2, camera rule, realism, sound"><source src="assets/higgsfield-portal/loop-shape.mp4" type="video/mp4"></video><figcaption>Same shape every clip. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Chain the clips</span><span class="l-ar">اربط المقاطع</span></h2><p><span class="l-en">Save the last frame of clip 1. It becomes Image 1 of clip 2. Then open clip 2's prompt with the line below, word for word. That's how 5 clips play as one take.</span><span class="l-ar">احفظ آخر إطار من المقطع 1. يصبح Image 1 في المقطع 2. ثم افتح أمر المقطع 2 بالسطر أدناه، كلمة بكلمة. هكذا تُعرض 5 مقاطع كلقطة واحدة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">First line of every clip after the first</span><span class="l-ar">أول سطر في كل مقطع بعد الأول</span></span><button class="cpy" type="button">Copy</button></div><pre>The video opens exactly on Image 1, the start frame, with no cut, no jump and no change of light, already moving at the same speed.</pre></div><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-chain.png" autoplay muted loop playsinline preload="metadata" aria-label="Last frame of clip 1 becomes Image 1 of clip 2"><source src="assets/higgsfield-portal/loop-chain.mp4" type="video/mp4"></video><figcaption>Last frame in, no cut. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Draft cheap, fix one flaw, upscale the winner</span><span class="l-ar">جرّب بجودة منخفضة، وأصلح عيبًا واحدًا، وارفع جودة الأفضل</span></h2><p><span class="l-en">Make drafts at 480p, 2 per batch: that was 60 credits on our run. Watch both and name the one thing that's wrong. Fix only that in one more batch. Then upscale just the winner to 1080p (160 credits for us). Upscaling keeps your draft, it doesn't make a new one. Trap: on a job with 2 videos, the upgrade button upscales the first video, so open the exact clip you picked before you press it.</span><span class="l-ar">اصنع مسودات بدقة 480p، اثنتين في كل دفعة: كلّفتنا 60 رصيدًا. شاهد الاثنتين وحدّد شيئًا واحدًا خطأ. أصلحه وحده في دفعة أخرى. ثم ارفع جودة الفائز فقط إلى 1080p (كلّفنا 160 رصيدًا). رفع الجودة يحافظ على مسودتك ولا يصنع واحدة جديدة. انتبه: في مهمة فيها فيديوهان، زر الترقية يرفع جودة الفيديو الأول، فافتح المقطع الذي اخترته بالضبط قبل أن تضغطه.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Higgsfield (my referral link)</span><span class="l-ar">Higgsfield (رابط الإحالة الخاص بي)</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://higgsfield.ai?fpr=karemopsai" target="_blank" rel="noopener">https://higgsfield.ai?fpr=karemopsai</a></div><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-draft.png" autoplay muted loop playsinline preload="metadata" aria-label="480p drafts, 2 per batch, fix one flaw, upscale only the winner"><source src="assets/higgsfield-portal/loop-draft.mp4" type="video/mp4"></video><figcaption>Fix one flaw at a time. From our run.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Stitch it into one take</span><span class="l-ar">ركّبه في لقطة واحدة</span></h2><p><span class="l-en">In your editor, put the clips in order. Trim the repeated first frame at each join, so nothing stutters. Add a short audio crossfade at each join. Hold the last frame for 1.5 s with your end title. No music: the sound effects carry it.</span><span class="l-ar">في برنامج المونتاج، رتّب المقاطع. احذف الإطار الأول المكرر عند كل وصلة، كي لا يتقطع شيء. وأضف انتقالًا صوتيًا قصيرًا عند كل وصلة. وثبّت آخر إطار 1.5 ثانية مع عنوان النهاية. بلا موسيقى: المؤثرات الصوتية تكفي.</span></p><figure class="shot loop"><video poster="assets/higgsfield-portal/loop-stitch.png" autoplay muted loop playsinline preload="metadata" aria-label="Trim the repeated frame, short crossfades, hold the last frame 1.5 s"><source src="assets/higgsfield-portal/loop-stitch.mp4" type="video/mp4"></video><figcaption>One take, no music. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  <div class="eyebrow"><span class="l-en">5 prompt lines that did the work</span><span class="l-ar">5 أسطر أوامر صنعت الفرق</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. The character sheet</span><span class="l-ar">1. ورقة الشخصية</span><button class="cpy" type="button">Copy</button></h4><pre>Real reference photograph of ONE [character] on a plain warm-grey studio background, soft even natural light.
+Five views of the same [character] in one image, evenly spaced, no text, no labels:
+close-up of the head, three-quarter portrait, full-body side view, [a pose in motion], [a pose next to a person for scale].
+[Colours and size, word for word as in your video prompts.]
+A real photo, not a render, not CGI. Matte real textures, no glow.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. The fixed character block</span><span class="l-ar">2. فقرة الشخصية الثابتة</span><button class="cpy" type="button">Copy</button></h4><pre>[CHARACTER], FIXED, NEVER CHANGE: exactly the [character] in Image 2.
+[Head colour], [body colour], [wing or clothing colour], [eye colour].
+About [size], full size and heavy.
+Matte dry real [feathers, fur or fabric]. No glow, no fire, no sparkles, no iridescence, never a cartoon.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. The camera rule</span><span class="l-ar">3. قاعدة الكاميرا</span><button class="cpy" type="button">Copy</button></h4><pre>The camera stays about 1 m behind the [character] the whole shot.
+The [character] keeps the same size in frame.
+No cuts, no zooms, no pull-backs.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. The realism and sound lines</span><span class="l-ar">4. سطرا الواقعية والصوت</span><button class="cpy" type="button">Copy</button></h4><pre>Match the real places in the reference images exactly.
+A real phone or drone video, not a render, not CGI, not a fairy tale.
+Only natural light. Nothing too clean, too symmetric or too saturated.
+No fog, no glow, no fantasy light rays, no text.
+Sound effects only, no music: [sound 1], [sound 2], [sound 3].</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. Fix a hard cut</span><span class="l-ar">5. أصلح القطع المفاجئ</span><button class="cpy" type="button">Copy</button></h4><pre>One single continuous take, the picture never cuts and never dissolves:
+[the same action as before, written again in one sentence].</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Bonus: put yourself in the last shot</span><span class="l-ar">إضافي: ضع نفسك في اللقطة الأخيرة</span><button class="cpy" type="button">Copy</button></h4><pre>Image 7 is [your name]'s face in profile: exactly this face, hair and beard.
+[At the moment the face shows]: he turns his head and his face shows in profile, exactly the face of Image 7.
+Hold still for the last 1.5 s.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a one-take AI film</span><span class="l-ar">اصنع فيلمًا بالذكاء الاصطناعي بلقطة واحدة</span></span><span>PORTAL</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Start small: one character sheet, one place you love, one 10 s clip. Get that clip right, then chain the next one onto its last frame. That's the whole film, one clip at a time.</span><span class="l-ar">ابدأ صغيرًا: ورقة شخصية واحدة، ومكان واحد تحبه، ومقطع واحد من 10 ثوانٍ. أتقن هذا المقطع، ثم اربط الذي بعده على آخر إطار منه. هذا هو الفيلم كله، مقطعًا بعد مقطع.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Film made by Karemops.ai in Seedance 2.5 inside Higgsfield, 18 Dec 2026. Credit numbers are from our own run</li><li>The Higgsfield link is a referral link. All prompts written by Karemops.ai for this guide</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
