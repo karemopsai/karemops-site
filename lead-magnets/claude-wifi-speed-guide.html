@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your WiFi faster with one Claude Code prompt | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · WIFI</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 98</span><span class="l-ar">دليل عملي · رقم 98</span></div>
+  <h1><span class="l-en">Make your WiFi faster with one <span class="em">Claude Code</span> prompt.</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في <span class="em">Claude Code</span>.</span></h1>
+  <p class="lead"><span class="l-en">The router check from the reel. You give Claude Code one sentence. It finds your router, runs a speed test, finds what's slowing your WiFi and gives you the fixes. Then a second speed test shows you the difference.</span><span class="l-ar">فحص الراوتر من الفيديو. تعطي Claude Code جملة واحدة، فيجد الراوتر، ويقيس السرعة، ويعرف ما يبطئ الواي فاي، ويعطيك الإصلاحات. ثم يريك قياس ثانٍ الفرق.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Connect to my router and find everything slowing my WiFi.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">9 steps, each with a short animation: what you need, open Claude Code, set the rules, type the router password, test the speed, find the background apps, check the channel, apply the fixes one at a time, test again. Plus 4 copy-paste prompts and a bonus.</span><span class="l-ar">9 خطوات، لكل منها رسم متحرك قصير: ما تحتاجه، وفتح Claude Code، ووضع القواعد، وكتابة كلمة سر الراوتر، وقياس السرعة، وكشف التطبيقات في الخلفية، وفحص القناة، وتطبيق الإصلاحات واحدًا واحدًا، والقياس من جديد. ومعها 4 أوامر جاهزة وأمر إضافي.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Claude Code is the part of the Claude app that can run things on your computer. Your computer is on the office WiFi, so Claude Code can reach your router's settings page, the same page you'd open in a browser, and work through it like a detective.</span><span class="l-ar">Claude Code هو الجزء من تطبيق Claude الذي يستطيع تشغيل أشياء على كمبيوترك. كمبيوترك متصل بواي فاي المكتب، فيصل Claude Code إلى صفحة إعدادات الراوتر، وهي الصفحة نفسها التي تفتحها في المتصفح، ويفحصها مثل محقق.</span></p>
+  <p><span class="l-en">It tests your speed, finds the apps pulling data in the background, checks if nearby networks share your channel, and gives you a list of fixes. You say yes to each one, and it tests again so you see what changed.</span><span class="l-ar">يقيس سرعتك، ويكشف التطبيقات التي تسحب الإنترنت في الخلفية، ويفحص إن كانت الشبكات القريبة تشاركك القناة، ويعطيك قائمة إصلاحات. توافق على كل واحد منها، ثم يقيس من جديد لترى ما تغيّر.</span></p>
+  <p><span class="l-en">In the video that started this, the creator says one person found 23 possible fixes and their speed doubled, and he calls it up to 10x. That's one person's result. Your router, your internet plan and your office are different, so treat it as a check, not a promise.</span><span class="l-ar">في الفيديو الأصلي، يقول صاحبه إن شخصًا وجد 23 إصلاحًا ممكنًا وتضاعفت سرعته، ويسمّيها حتى 10 أضعاف. هذه نتيجة شخص واحد. الراوتر عندك وباقة الإنترنت والمكتب مختلفة، فاعتبره فحصًا لا وعدًا.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A Mac or Windows computer connected to the office WiFi, with the Claude desktop app</li><li class="l-en">A Claude Pro plan or higher, which includes Claude Code</li><li class="l-en">Your router's admin password. It's often on a sticker under the router, or your internet provider has it</li><li class="l-en">A network you own or run. Only check your own</li><li class="l-ar">كمبيوتر Mac أو Windows متصل بواي فاي المكتب، وعليه تطبيق Claude</li><li class="l-ar">خطة Claude Pro أو أعلى، وفيها Claude Code</li><li class="l-ar">كلمة سر المدير للراوتر. غالبًا تجدها على ملصق تحت الراوتر، أو عند مزوّد الإنترنت</li><li class="l-ar">شبكة تملكها أو تديرها. افحص شبكتك فقط</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Do the fixes after hours: some router changes drop everyone's connection for a minute. Some routers from internet providers lock certain settings, so Claude may only be able to read them. WiFi can't beat the internet plan you pay for: if your speed test is already close to your plan, the fix is a better plan, not a setting. And if your router still uses the password from the sticker, change it after this check.</span><span class="l-ar">طبّق الإصلاحات بعد الدوام: بعض تغييرات الراوتر تقطع الاتصال عن الجميع لدقيقة. وبعض الراوترات من مزوّدي الإنترنت تقفل إعدادات معينة، فقد يستطيع Claude قراءتها فقط. والواي فاي لا يتجاوز سرعة الباقة التي تدفع ثمنها: إن كان قياسك قريبًا من باقتك، فالحل باقة أفضل لا إعداد. وإن كان الراوتر ما زال على كلمة السر المكتوبة على الملصق، غيّرها بعد هذا الفحص.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Get the right setup</span><span class="l-ar">جهّز ما تحتاجه</span></h2><p><span class="l-en">You need a computer on the office WiFi, not your phone. Open the Claude desktop app on it and sign in with Claude Pro or higher. Claude Code lives in the <code class="ic">Code</code> tab. Only run this on a network you own or manage.</span><span class="l-ar">تحتاج كمبيوترًا متصلًا بواي فاي المكتب، لا هاتفك. افتح تطبيق Claude عليه وسجّل الدخول بخطة Pro أو أعلى. Claude Code موجود في تبويب <code class="ic">Code</code>. افحص فقط شبكة تملكها أو تديرها.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Download the Claude app</span><span class="l-ar">حمّل تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-setup.png" autoplay muted loop playsinline preload="metadata" aria-label="A computer on the office WiFi, the Claude app Code tab, Pro or higher, the router password"><source src="assets/claude-wifi-speed/loop-setup.mp4" type="video/mp4"></video><figcaption>Computer, Claude app, password. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Open Claude Code and ask</span><span class="l-ar">افتح Claude Code واطلب</span></h2><p><span class="l-en">In the <code class="ic">Code</code> tab, start a new session and pick an empty folder, like one called <code class="ic">wifi-speed</code>. Then send one sentence. Claude Code looks for your router on the network by itself.</span><span class="l-ar">في تبويب <code class="ic">Code</code>، ابدأ جلسة جديدة واختر مجلدًا فارغًا، مثل مجلد اسمه <code class="ic">wifi-speed</code>. ثم أرسل جملة واحدة. يبحث Claude Code عن الراوتر في الشبكة بنفسه.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Connect to my router and find everything slowing my WiFi.</pre></div><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-open.png" autoplay muted loop playsinline preload="metadata" aria-label="You ask Claude Code to connect to the router, it finds it and asks for the admin password"><source src="assets/claude-wifi-speed/loop-open.mp4" type="video/mp4"></video><figcaption>One sentence. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Set the rules first</span><span class="l-ar">ضع القواعد أولًا</span></h2><p><span class="l-en">Before it touches anything, tell Claude Code how to work: look first, ask before any change, and write down every old setting so you can undo it. The first prompt below has these rules built in. Use it instead of the short sentence for the full check in one go.</span><span class="l-ar">قبل أن يلمس أي شيء، قل لـClaude Code كيف يعمل: يقرأ أولًا، ويسألك قبل أي تغيير، ويكتب كل إعداد قديم لتستطيع التراجع. الأمر الأول في الأسفل فيه هذه القواعد. استعمله بدل الجملة القصيرة للفحص الكامل دفعة واحدة.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-rules.png" autoplay muted loop playsinline preload="metadata" aria-label="Look first, ask before any change, write down old settings"><source src="assets/claude-wifi-speed/loop-rules.mp4" type="video/mp4"></video><figcaption>Rules before the router. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Type the router password yourself</span><span class="l-ar">اكتب كلمة سر الراوتر بنفسك</span></h2><p><span class="l-en">When Claude Code asks for the router's admin password, type it in. It's often on a sticker under the router, or ask your internet provider. If Claude Code asks permission to run a command, read what it wants to do, then allow it.</span><span class="l-ar">حين يطلب Claude Code كلمة سر المدير للراوتر، اكتبها. غالبًا تجدها على ملصق تحت الراوتر، أو اسأل مزوّد الإنترنت. وإن طلب Claude Code إذنًا لتشغيل أمر، اقرأ ما يريد فعله ثم اسمح له.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-login.png" autoplay muted loop playsinline preload="metadata" aria-label="Claude Code waits for you to type the router admin password"><source src="assets/claude-wifi-speed/loop-login.mp4" type="video/mp4"></video><figcaption>You type it. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Test your speed first</span><span class="l-ar">قِس سرعتك أولًا</span></h2><p><span class="l-en">Ask Claude Code to run a speed test from this computer and keep the result. This is your before number. Run it at a normal busy time, not at night, so the comparison is fair.</span><span class="l-ar">اطلب من Claude Code قياس السرعة من هذا الكمبيوتر وحفظ النتيجة. هذا رقمك قبل الإصلاح. قِس في وقت عمل عادي، لا في الليل، لتكون المقارنة عادلة.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-before.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample speed test before any fix: 38 down, 9 up"><source src="assets/claude-wifi-speed/loop-before.mp4" type="video/mp4"></video><figcaption>Your before number. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Find the apps pulling data</span><span class="l-ar">اكشف التطبيقات التي تسحب الإنترنت</span></h2><p><span class="l-en">Ask which apps on this computer use the internet in the background, like cloud backups, sync folders and updates. One backup uploading all day can slow the whole office. Claude Code shows you the list and suggests what to pause or move to after hours.</span><span class="l-ar">اسأل أي التطبيقات على هذا الكمبيوتر تستعمل الإنترنت في الخلفية، مثل النسخ الاحتياطي ومجلدات المزامنة والتحديثات. نسخة احتياطية واحدة ترفع طوال اليوم قد تبطئ المكتب كله. يريك Claude Code القائمة ويقترح ما توقفه أو تؤجله لما بعد الدوام.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-apps.png" autoplay muted loop playsinline preload="metadata" aria-label="A cloud backup and two laptop updates pulling data in the background"><source src="assets/claude-wifi-speed/loop-apps.mp4" type="video/mp4"></video><figcaption>Hidden data eaters. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Check your neighbour's channel</span><span class="l-ar">افحص قناة جارك</span></h2><p><span class="l-en">WiFi runs on channels. If the offices around you use the same one, everyone slows down. Claude Code checks the networks nearby and tells you if a quieter channel would help.</span><span class="l-ar">الواي فاي يعمل على قنوات. إن كانت المكاتب حولك على القناة نفسها، يبطئ الجميع. يفحص Claude Code الشبكات القريبة ويقول لك إن كانت قناة أهدأ ستساعد.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-channel.png" autoplay muted loop playsinline preload="metadata" aria-label="Your WiFi on channel 6 with 5 neighbour networks, channel 11 suggested"><source src="assets/claude-wifi-speed/loop-channel.mp4" type="video/mp4"></video><figcaption>Crowded channel? Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">08</div><div>
+    <h2><span class="l-en">Apply the fixes, one at a time</span><span class="l-ar">طبّق الإصلاحات واحدًا واحدًا</span></h2><p><span class="l-en">Claude Code gives you a list of fixes, biggest first. Do them one by one: it tells you what it will change, waits for your yes, and writes down the old setting. One at a time means you know which fix helped, and you can undo the one that didn't.</span><span class="l-ar">يعطيك Claude Code قائمة إصلاحات، الأهم أولًا. طبّقها واحدًا بعد الآخر: يقول لك ما سيغيّره، وينتظر موافقتك، ويكتب الإعداد القديم. واحد في كل مرة يعني أنك تعرف أي إصلاح ساعد، وتستطيع التراجع عن الذي لم يساعد.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-fixes.png" autoplay muted loop playsinline preload="metadata" aria-label="A list of three fixes, each one asking before it changes"><source src="assets/claude-wifi-speed/loop-fixes.mp4" type="video/mp4"></video><figcaption>One fix, one yes. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="step"><div class="num">09</div><div>
+    <h2><span class="l-en">Test again and compare</span><span class="l-ar">قِس من جديد وقارن</span></h2><p><span class="l-en">Run the speed test again at the same kind of time as the first one, and ask Claude Code to show before and after side by side. If a fix made no difference, put it back. Then ask for the undo note below and keep it.</span><span class="l-ar">أعد قياس السرعة في وقت مشابه للمرة الأولى، واطلب من Claude Code أن يعرض قبل وبعد جنبًا إلى جنب. إن لم يغيّر إصلاح شيئًا، أرجعه. ثم اطلب ملاحظة التراجع في الأسفل واحتفظ بها.</span></p><figure class="shot loop"><video poster="assets/claude-wifi-speed/loop-after.png" autoplay muted loop playsinline preload="metadata" aria-label="A sample before and after speed test, with the result depending on your router and plan"><source src="assets/claude-wifi-speed/loop-after.mp4" type="video/mp4"></video><figcaption>Before and after. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  <div class="eyebrow"><span class="l-en">4 prompts for a faster WiFi</span><span class="l-ar">4 أوامر لواي فاي أسرع</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. The full speed check</span><span class="l-ar">1. فحص السرعة الكامل</span><button class="cpy" type="button">Copy</button></h4><pre>Connect to my router and find everything slowing my WiFi.
+This is my office network and I'm the owner.
+Rules:
+- Look first. Read the settings and change nothing until I say yes.
+- Ask me before any change and any install.
+- Before you change a setting, write down the old value so I can undo it.
+When you need the router's admin password, ask me and I'll type it.
+1. Run a speed test from this computer and save the result.
+2. Show me which apps on this computer use the internet in the background.
+3. Check if nearby WiFi networks are crowding my channel.
+4. Give me a short list of fixes, biggest first, in plain words.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Find what's slowing my WiFi</span><span class="l-ar">2. اعرف ما يبطئ الواي فاي</span><button class="cpy" type="button">Copy</button></h4><pre>Find what's slowing my WiFi right now.
+Check the router settings, the apps on this computer that use the internet in the background, and the WiFi channels nearby.
+Explain each problem in one line, and how much it's likely to matter.
+Don't change anything yet.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. One fix at a time, tested</span><span class="l-ar">3. إصلاح واحد في كل مرة، مع قياس</span><button class="cpy" type="button">Copy</button></h4><pre>Do fix number [1] from your list. Ask me before you change it, and tell me exactly what you'll change.
+When it's done, run the speed test again and show me before and after.
+If it got worse or nothing changed, put the old setting back.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. The undo note</span><span class="l-ar">4. ملاحظة التراجع</span><button class="cpy" type="button">Copy</button></h4><pre>Write a short note I can keep: the speed before and after, every change we made, the old settings, and how to undo each one.
+Save it in this folder as wifi-speed.md.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Bonus: who's on it</span><span class="l-ar">إضافي: من على الشبكة</span><button class="cpy" type="button">Copy</button></h4><pre>Show me every device on my WiFi and flag the ones that don't look like ours. Don't block anything yet.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">12 / 13</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make your WiFi faster with one Claude Code prompt</span><span class="l-ar">اجعل الواي فاي أسرع بأمر واحد في Claude Code</span></span><span>WIFI</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Run the check tonight after everyone leaves. Tomorrow you'll know your real speed, what was eating it, and which fixes made a difference.</span><span class="l-ar">شغّل الفحص الليلة بعد أن يغادر الجميع. وغدًا تعرف سرعتك الحقيقية، وما كان يستهلكها، وأي إصلاح صنع الفرق.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Topic from a reel by @abdallahkhraisatt on Instagram. His numbers are his result, not ours</li><li>All prompts written by Karemops.ai for this guide. Speeds, apps and channels in the animations are samples</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">13 / 13</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>

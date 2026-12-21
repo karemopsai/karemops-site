@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 video effects you ask Claude Code for by name | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+<style id="fx-layer">.shot.loop{text-align:center}.shot.loop video{max-height:340px!important;width:auto!important;max-width:100%;aspect-ratio:9/16;margin:0 auto;background:var(--white)}</style></head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · EFFECTS</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 99</span><span class="l-ar">دليل عملي · رقم 99</span></div>
+  <h1><span class="l-en">20 video effects you ask <span class="em">Claude Code</span> for by name.</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من <span class="em">Claude Code</span> بالاسم.</span></h1>
+  <p class="lead"><span class="l-en">Every effect from the reel, as a copy-paste prompt with a preview of what it does. Paste one setup prompt first, then any effect. No editing app, no timeline.</span><span class="l-ar">كل مؤثر من الفيديو كأمر جاهز للنسخ، مع معاينة لما يفعله. الصق أمر الإعداد أولًا، ثم أي مؤثر. لا تطبيق مونتاج ولا خط زمني.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>From [0:02] to [0:03], wipe the frame left to right into an old film look: warm colour, heavy grain, a slight frame wobble and dark edges.
+Right after [0:03], wipe back to the normal picture the same way.<span class="caret"></span></pre><div class="note"><span class="l-en">Effect 07 of this guide. Copy it as is.</span><span class="l-ar">المؤثر 07 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">1 setup prompt, then 20 effect prompts, each with a preview, in five groups: Text and captions 01 to 05; Transitions 06; Looks and grades 07 to 10; UI and screens 11 to 19; CTAs 20. Then how to fix it by talking and one prompt to export your MP4.</span><span class="l-ar">أمر إعداد واحد، ثم 20 أمرًا للمؤثرات، لكل منها معاينة، في خمس مجموعات: النص والترجمة 01 إلى 05؛ الانتقالات 06؛ المظهر والألوان 07 إلى 10؛ الواجهات والشاشات 11 إلى 19؛ دعوة للتعليق 20. ثم كيف تعدّل بالكلام وأمر واحد لتصدير ملف MP4.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Claude Code builds each effect in code on top of your own talking video, using HyperFrames, HeyGen's free, open-source video tool. It renders the MP4 on your own computer.</span><span class="l-ar">يبني Claude Code كل مؤثر بالكود فوق فيديوك وأنت تتكلم، عبر HyperFrames، أداة الفيديو المجانية مفتوحة المصدر من HeyGen. ويصدّر ملف MP4 على كمبيوترك.</span></p>
+  <p><span class="l-en">You don't install anything by hand. One setup prompt has Claude Code check your computer, start the project with your video and cut you out of it, so text can sit behind your head.</span><span class="l-ar">لا تثبّت شيئًا بيدك. أمر إعداد واحد يجعل Claude Code يفحص كمبيوترك، ويبدأ المشروع بفيديوك، ويقصّك منه، فيقف النص خلف رأسك.</span></p>
+  <p><span class="l-en">Every card has a short preview from Karem's reel, the effect's name, what it does and its prompt. The five groups: Text and captions 01 to 05; Transitions 06; Looks and grades 07 to 10; UI and screens 11 to 19; CTAs 20. The times in the prompts are examples: change the [brackets] to your own line.</span><span class="l-ar">في كل بطاقة معاينة قصيرة من فيديو كارم، واسم المؤثر، وما يفعله، وأمره. المجموعات الخمس: النص والترجمة 01 إلى 05؛ الانتقالات 06؛ المظهر والألوان 07 إلى 10؛ الواجهات والشاشات 11 إلى 19؛ دعوة للتعليق 20. الأوقات في الأوامر أمثلة: غيّر ما بين [الأقواس] إلى جملتك.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A Mac or Windows computer with the Claude desktop app (not the phone app)</li><li class="l-en">A paid Claude plan, which includes Claude Code</li><li class="l-en">A talking video of you, filmed vertical on your phone, saved as me.mp4 in a folder</li><li class="l-en">About 30 minutes the first time</li><li class="l-ar">كمبيوتر Mac أو Windows عليه تطبيق Claude (لا تطبيق الهاتف)</li><li class="l-ar">خطة Claude مدفوعة، وفيها Claude Code</li><li class="l-ar">فيديو لك وأنت تتكلم، مصوّر عموديًا على هاتفك، باسم me.mp4 داخل مجلد</li><li class="l-ar">نحو 30 دقيقة في المرة الأولى</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">The first run takes a few minutes: Claude Code may install Node.js and FFmpeg along the way, and HyperFrames downloads a browser for rendering and a model for the cutout. Claude Code uses your plan's limits, and a video with many effects uses a lot of them, so do one effect, check it, then the next.</span><span class="l-ar">التشغيل الأول يأخذ بضع دقائق: قد يثبّت Claude Code برنامجي Node.js وFFmpeg في الطريق، وتنزّل HyperFrames متصفحًا للتصدير ونموذجًا للقص. يستهلك Claude Code من حدود خطتك، والفيديو المليء بالمؤثرات يستهلك الكثير، فاعمل مؤثرًا واحدًا وافحصه ثم انتقل إلى التالي.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  <div class="eyebrow"><span class="l-en">02 · Setup, then 20 effects</span><span class="l-ar">02 · الإعداد، ثم 20 مؤثرًا</span></div><h2><span class="l-en">Paste, then <span class="em">pick an effect.</span></span><span class="l-ar">الصق، ثم <span class="em">اختر مؤثرًا.</span></span></h2>
+  <div class="step"><div class="num">00</div><div>
+    <h2><span class="l-en">Paste one setup prompt</span><span class="l-ar">الصق أمر إعداد واحد</span></h2><p><span class="l-en">Put your video in a folder and name it <code class="ic">me.mp4</code>. Open the Claude desktop app, go to the <code class="ic">Code</code> tab, start a new session in that folder, and paste this. Claude Code checks your computer, starts the project and makes the cutout. Say yes when it asks to install something. Your video is in Arabic? Change English to Arabic in the prompt.</span><span class="l-ar">ضع فيديوك في مجلد وسمّه <code class="ic">me.mp4</code>. افتح تطبيق Claude على الكمبيوتر، وادخل تبويب <code class="ic">Code</code>، وابدأ جلسة جديدة في ذلك المجلد، والصق هذا الأمر. يفحص Claude Code كمبيوترك، ويبدأ المشروع، ويقصّك من الفيديو. وافق حين يطلب تثبيت شيء. فيديوك بالعربية؟ غيّر English إلى Arabic في الأمر.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Download the Claude app</span><span class="l-ar">حمّل تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Set up HyperFrames in this folder so I can add effects to my video. I'm not a developer, so tell me what each step does in one plain line.
+1. Run npx hyperframes doctor. Only Node.js 22 or newer, FFmpeg and Chrome matter: ignore the optional extras. If one of the three is missing, tell me and install it after I say yes.
+2. My video is me.mp4 in this folder. Start a vertical project from it (portrait, 1080x1920) called my-effects, with my words transcribed so you know when I say each word. My video is in English. (If it's in Arabic, add --language ar --model large.)
+3. Cut me out of the video with HyperFrames' remove-background command and save it in the project as me-cutout.webm. The first time, it downloads a background-removal model, and it may ask to install a helper package called sharp.
+From now on, put any effect that goes behind me between me.mp4 and me-cutout.webm.
+Ask me before every install. When it's all ready, tell me in one line.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Big number open</span><span class="l-ar">رقم كبير في البداية</span></h2><p><span class="l-en">Text and captions. A giant number slams in behind you on the first frame.</span><span class="l-ar">النص والترجمة. رقم ضخم يرتطم خلفك في أول لقطة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>On the very first frame, slam the number [18] in behind me, huge and heavy, so it fills the wall behind my head.
+Under my chin, add a thin bar that reads "[18 effects]" on top and "[all built by Claude Code]" under it.
+Hold both until [0:02], then cut them.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-big-number-open.jpg" autoplay muted loop playsinline preload="none" aria-label="Big number open: a giant number slams in behind you on the first frame"><source src="assets/claude-effects/fx-big-number-open.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Word stamp</span><span class="l-ar">ختم الكلمة</span></h2><p><span class="l-en">Text and captions. One word hits the wall behind you, a letter per beat.</span><span class="l-ar">النص والترجمة. كلمة واحدة تُختم على الجدار خلفك، حرفًا مع كل نبضة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], when I say "[never]", stamp that word on the wall behind me in big heavy capitals.
+One letter lands at a time, each with a small punch in scale.
+Keep it behind me, and clear it the moment I finish the word.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-word-stamp.jpg" autoplay muted loop playsinline preload="none" aria-label="Word stamp: one word hits the wall behind you, a letter per beat"><source src="assets/claude-effects/fx-word-stamp.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Gravity drop</span><span class="l-ar">سقوط الحروف</span></h2><p><span class="l-en">Text and captions. A word falls in letter by letter and lands with a thud.</span><span class="l-ar">النص والترجمة. كلمة تسقط حرفًا حرفًا وتهبط بثقل.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:03], drop the word "[GRAVITY]" in from above the frame, one letter after another.
+Each letter falls fast, bounces a little and settles behind me.
+When the last letter lands, shake the whole frame for 4 frames.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-gravity-drop.jpg" autoplay muted loop playsinline preload="none" aria-label="Gravity drop: a word falls in letter by letter and lands with a thud"><source src="assets/claude-effects/fx-gravity-drop.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Knockout captions</span><span class="l-ar">ترجمة مفرّغة</span></h2><p><span class="l-en">Text and captions. Captions grow line by line, then the video plays through one word.</span><span class="l-ar">النص والترجمة. الترجمة تكبر سطرًا بعد سطر، ثم يظهر الفيديو داخل كلمة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Caption my line from [0:01] to [0:03] word by word, each new line bigger than the last.
+On the word "[knockout]", fill the screen with that word in solid white (stack it on two lines if it's long) and cut the letters out, so my video plays inside them.
+Go back to normal captions after the word.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-knockout-captions.jpg" autoplay muted loop playsinline preload="none" aria-label="Knockout captions: captions grow line by line, then the video plays through one word"><source src="assets/claude-effects/fx-knockout-captions.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Giant captions</span><span class="l-ar">ترجمة عملاقة</span></h2><p><span class="l-en">Text and captions. The caption box swells into a slab for your payoff line.</span><span class="l-ar">النص والترجمة. مربع الترجمة يكبر ليصير لوحًا لسطرك الأهم.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>On my last line at [0:04], grow the caption box until it covers the bottom half of the screen.
+Then set "[GIANT CAPTIONS]" under it in the biggest type that fits the width.
+Hold it to the last frame of the video.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-giant-captions.jpg" autoplay muted loop playsinline preload="none" aria-label="Giant captions: the caption box swells into a slab for your payoff line"><source src="assets/claude-effects/fx-giant-captions.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Camera transitions</span><span class="l-ar">حركات الكاميرا</span></h2><p><span class="l-en">Transitions. Every cut gets its own camera move.</span><span class="l-ar">الانتقالات. لكل قطع حركة كاميرا مختلفة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Give every cut in my video a different camera move (if it's one long take, cut at my pauses): a whip pan, then a fast zoom, then a spin, then a push in, then a drop.
+Keep each move under 8 frames, and never start one in the middle of a word.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-camera-transitions.jpg" autoplay muted loop playsinline preload="none" aria-label="Camera transitions: every cut gets its own camera move"><source src="assets/claude-effects/fx-camera-transitions.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Film look</span><span class="l-ar">مظهر الفيلم</span></h2><p><span class="l-en">Looks and grades. A hard wipe turns one line into old film, then back.</span><span class="l-ar">المظهر والألوان. مسحة حادة تحوّل جملة واحدة إلى فيلم قديم ثم تعود.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>From [0:02] to [0:03], wipe the frame left to right into an old film look: warm colour, heavy grain, a slight frame wobble and dark edges.
+Right after [0:03], wipe back to the normal picture the same way.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-film-look.jpg" autoplay muted loop playsinline preload="none" aria-label="Film look: a hard wipe turns one line into old film, then back"><source src="assets/claude-effects/fx-film-look.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">08</div><div>
+    <h2><span class="l-en">Grade slider</span><span class="l-ar">شريط الألوان</span></h2><p><span class="l-en">Looks and grades. A line sweeps across and recolours everything behind it.</span><span class="l-ar">المظهر والألوان. خط يعبر الشاشة ويغيّر الألوان خلفه.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], sweep a thin vertical line across the frame from left to right.
+Everything the line has passed turns [cool blue]. Everything ahead of it stays as it is.
+At [0:03], sweep it back and bring the normal colours back.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-grade-slider.jpg" autoplay muted loop playsinline preload="none" aria-label="Grade slider: a line sweeps across and recolours everything behind it"><source src="assets/claude-effects/fx-grade-slider.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">09</div><div>
+    <h2><span class="l-en">Mood curtain</span><span class="l-ar">ستارة المزاج</span></h2><p><span class="l-en">Looks and grades. A dark, moody look falls down the frame.</span><span class="l-ar">المظهر والألوان. مظهر داكن ينسدل على الشاشة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], drop a dark, moody grade over the frame from top to bottom, like a curtain falling, over about 10 frames.
+Lift it back up when I finish the word.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-mood-curtain.jpg" autoplay muted loop playsinline preload="none" aria-label="Mood curtain: a dark, moody look falls down the frame"><source src="assets/claude-effects/fx-mood-curtain.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">10</div><div>
+    <h2><span class="l-en">Eyedropper grade</span><span class="l-ar">قطّارة الألوان</span></h2><p><span class="l-en">Looks and grades. An eyedropper picks colours off the shot while the picture darkens.</span><span class="l-ar">المظهر والألوان. قطّارة تلتقط ألوانًا من اللقطة والصورة تزداد قتامة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], show a small eyedropper that hops to 5 spots in the frame, like my shirt, the wall and the lamp.
+Each colour it picks drops into a row of swatches at the bottom.
+With every swatch, darken the picture one step.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-eyedropper-grade.jpg" autoplay muted loop playsinline preload="none" aria-label="Eyedropper grade: an eyedropper picks colours off the shot while the picture darkens"><source src="assets/claude-effects/fx-eyedropper-grade.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">12 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">11</div><div>
+    <h2><span class="l-en">Keycaps</span><span class="l-ar">أزرار الكيبورد</span></h2><p><span class="l-en">UI and screens. Shortcut keys rain down and pile on your head.</span><span class="l-ar">الواجهات والشاشات. أزرار اختصارات تمطر وتتكوّم على رأسك.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], rain keyboard keys down from the top: [Cmd C, Cmd V, Cmd Z, J, K, L].
+They bounce and pile up on top of my head and shoulders.
+At [0:03], sweep them all off the side of the frame.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-keycaps.jpg" autoplay muted loop playsinline preload="none" aria-label="Keycaps: shortcut keys rain down and pile on your head"><source src="assets/claude-effects/fx-keycaps.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">13 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">12</div><div>
+    <h2><span class="l-en">Icon strike</span><span class="l-ar">شطب الأيقونات</span></h2><p><span class="l-en">UI and screens. App icons pop in, get crossed out and fall.</span><span class="l-ar">الواجهات والشاشات. أيقونات تظهر ثم تُشطب وتسقط.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], pop 3 app icons in next to me, one per beat. Make them simple coloured shapes, no real logos.
+Draw a red line through each one, then let it drop off the bottom of the frame.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-icon-strike.jpg" autoplay muted loop playsinline preload="none" aria-label="Icon strike: app icons pop in, get crossed out and fall"><source src="assets/claude-effects/fx-icon-strike.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">14 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">13</div><div>
+    <h2><span class="l-en">Receipt printer</span><span class="l-ar">طابعة الإيصال</span></h2><p><span class="l-en">UI and screens. A tiny printer prints your line, tears it and flicks it away.</span><span class="l-ar">الواجهات والشاشات. طابعة صغيرة تطبع جملتك ثم تمزّقها وترميها.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], slide a small receipt printer up from the bottom of the frame.
+It prints a receipt that reads "[make the captions bigger]".
+When it finishes, tear the receipt off and flick it out of frame.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-receipt-printer.jpg" autoplay muted loop playsinline preload="none" aria-label="Receipt printer: a tiny printer prints your line, tears it and flicks it away"><source src="assets/claude-effects/fx-receipt-printer.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">15 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">14</div><div>
+    <h2><span class="l-en">Storyboard deck</span><span class="l-ar">مجموعة القصص المصوّرة</span></h2><p><span class="l-en">UI and screens. Your video's plan deals out as cards and one flips.</span><span class="l-ar">الواجهات والشاشات. خطة الفيديو تُوزَّع كبطاقات وواحدة تنقلب.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], deal 6 cards across the screen like a hand of cards.
+Each card shows one beat of this video: a time and one short line. Use these beats: [paste your beats here].
+Flip the middle card over to show its note, then gather the cards away.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-storyboard-deck.jpg" autoplay muted loop playsinline preload="none" aria-label="Storyboard deck: your video's plan deals out as cards and one flips"><source src="assets/claude-effects/fx-storyboard-deck.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">16 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">15</div><div>
+    <h2><span class="l-en">File drop</span><span class="l-ar">إسقاط الملف</span></h2><p><span class="l-en">UI and screens. Your raw file drops in, opens and gets stamped.</span><span class="l-ar">الواجهات والشاشات. ملفك الخام يسقط ويُفتح ويُختم.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], show an upload box in the middle of the frame.
+A video file called "[raw-take.mov]" drops into it and opens.
+It flashes 2 frames from my clip, and a red "BAD TAKE" stamp hits each one.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-file-drop.jpg" autoplay muted loop playsinline preload="none" aria-label="File drop: your raw file drops in, opens and gets stamped"><source src="assets/claude-effects/fx-file-drop.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">17 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">16</div><div>
+    <h2><span class="l-en">Prompt bar</span><span class="l-ar">شريط الأمر</span></h2><p><span class="l-en">UI and screens. A chat bar types your instruction and the answer rolls in.</span><span class="l-ar">الواجهات والشاشات. شريط محادثة يكتب طلبك ويظهر الرد.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], slide a chat bar up at the bottom of the frame.
+It types "[add a prompt bar]" letter by letter, the send button pulses, and a short reply slides in above it.
+Bring the same bar back every time I say what I told the AI.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-prompt-bar.jpg" autoplay muted loop playsinline preload="none" aria-label="Prompt bar: a chat bar types your instruction and the answer rolls in"><source src="assets/claude-effects/fx-prompt-bar.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">18 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">17</div><div>
+    <h2><span class="l-en">Video card</span><span class="l-ar">بطاقة الفيديو</span></h2><p><span class="l-en">UI and screens. A player card unfolds and skips through chapters.</span><span class="l-ar">الواجهات والشاشات. بطاقة مشغّل تنفتح وتقفز بين الفصول.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], unfold a video player card next to me.
+Its progress bar has 3 chapters: [Setup, Edit, Render].
+Skip the playhead from one chapter to the next, one per beat, then fold the card away.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-video-card.jpg" autoplay muted loop playsinline preload="none" aria-label="Video card: a player card unfolds and skips through chapters"><source src="assets/claude-effects/fx-video-card.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">19 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">18</div><div>
+    <h2><span class="l-en">Reel cascade</span><span class="l-ar">شلال الريلز</span></h2><p><span class="l-en">UI and screens. Your own videos fly in and build a wall behind you.</span><span class="l-ar">الواجهات والشاشات. فيديوهاتك تطير وتبني جدارًا خلفك.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], fly [8] of my video thumbnails in from the edges of the frame and stack them into a wall behind me.
+Use the images in the [thumbs] folder in this project.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-reel-cascade.jpg" autoplay muted loop playsinline preload="none" aria-label="Reel cascade: your own videos fly in and build a wall behind you"><source src="assets/claude-effects/fx-reel-cascade.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">20 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">19</div><div>
+    <h2><span class="l-en">Page scroll</span><span class="l-ar">تمرير الصفحة</span></h2><p><span class="l-en">UI and screens. A real page scrolls by and one row lights up.</span><span class="l-ar">الواجهات والشاشات. صفحة حقيقية تمر وسطر واحد يضيء.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>At [0:02], show [page.png] scrolling up inside a simple browser window next to me.
+Stop on the row that says "[page scroll]" and highlight it in yellow.
+Hold for a beat, then slide the window away.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-page-scroll.jpg" autoplay muted loop playsinline preload="none" aria-label="Page scroll: a real page scrolls by and one row lights up"><source src="assets/claude-effects/fx-page-scroll.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">21 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">20</div><div>
+    <h2><span class="l-en">Comment drop</span><span class="l-ar">إسقاط التعليق</span></h2><p><span class="l-en">CTAs. Your keyword falls into a comment box and gets a reply.</span><span class="l-ar">دعوة للتعليق. كلمتك تسقط في مربع تعليق وتأتيها رد.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>On my call to action at [0:02], drop the letters [E F F E C T S] one by one into a comment box (plain, no real app logos).
+The comment posts, then a reply that says "[sent ✓]" drops in under it.</pre></div><figure class="shot loop"><video poster="assets/claude-effects/fx-comment-drop.jpg" autoplay muted loop playsinline preload="none" aria-label="Comment drop: your keyword falls into a comment box and gets a reply"><source src="assets/claude-effects/fx-comment-drop.mp4" type="video/mp4"></video></figure></div></div>
+  <div class="step"><div class="num">21</div><div>
+    <h2><span class="l-en">Fix it by talking</span><span class="l-ar">عدّل بالكلام</span></h2><p><span class="l-en">Don't like something? Say it like you'd say it to an editor: "make it bigger", "start it half a second later", "use my brand blue". Claude Code changes the code and the preview updates.</span><span class="l-ar">لم يعجبك شيء؟ قله كما تقوله لمحرر: "كبّرها"، "ابدأها بعد نصف ثانية"، "استعمل أزرق علامتي". يغيّر Claude Code الكود وتتحدّث المعاينة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Example fix</span><span class="l-ar">مثال على تعديل</span></span><button class="cpy" type="button">Copy</button></div><pre>Make the [word stamp] bigger and start it half a second later.
+Keep everything else the same and show me the preview again.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">22 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  
+  <div class="step"><div class="num">22</div><div>
+    <h2><span class="l-en">Export your MP4</span><span class="l-ar">صدّر ملف MP4</span></h2><p><span class="l-en">When it looks right, ask for the final file. Claude Code checks every frame first, then renders the video on your computer.</span><span class="l-ar">حين يصير جاهزًا، اطلب الملف النهائي. يفحص Claude Code كل لقطة أولًا، ثم يصدّر الفيديو على كمبيوترك.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Check the whole video for problems and fix anything broken.
+Then export it as a vertical MP4 called my-video.mp4 in this folder, and tell me where it is.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">23 / 24</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">20 video effects you ask Claude Code for by name</span><span class="l-ar">20 مؤثرًا للفيديو تطلبها من Claude Code بالاسم</span></span><span>EFFECTS</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Paste the setup prompt tonight, then put one effect on one line of your next video. Once it works, add a second. That's how a whole reel of effects gets built.</span><span class="l-ar">الصق أمر الإعداد الليلة، ثم ضع مؤثرًا واحدًا على جملة واحدة من فيديوك القادم. حين ينجح، أضف ثانيًا. هكذا يُبنى ريل كامل من المؤثرات.</span></p>
+  <p class="disc"><span class="l-en"><span class="disc-r" style="color:#C62828;font-weight:600">Before you install any skill,</span> install <a href="https://github.com/NVIDIA/skillspector" target="_blank" rel="noopener">NVIDIA SkillSpector</a> and scan it. SAFE or LOW is fine. CAUTION or CRITICAL means you install at your own risk, or ask Claude to rebuild it without the risky parts.</span><span class="l-ar"><span class="disc-r" style="color:#C62828;font-weight:600">قبل أن تثبّت أي skill،</span> ثبّت <a href="https://github.com/NVIDIA/skillspector" target="_blank" rel="noopener">NVIDIA SkillSpector</a> وافحصها. SAFE أو LOW: لا مشكلة. CAUTION أو CRITICAL: التثبيت على مسؤوليتك، أو اطلب من Claude أن يعيد بناءها بدون الأجزاء الخطرة.</span></p>
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Format from a reel by @justyn.ai on Instagram. The effect names are the ones Karem says in his reel, and every preview is from Karem's reel</li><li>Every description and prompt written by Karemops.ai for this guide. HyperFrames is by HeyGen (Apache 2.0)</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">24 / 24</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<script id="fx-layer-js">(function(){var vs=[].slice.call(document.querySelectorAll('.shot.loop video'));
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+vs.forEach(function(v){v.removeAttribute('autoplay');v.preload='none';v.pause();});
+if(still||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}});},{rootMargin:'200px 0px'});
+vs.forEach(function(v){io.observe(v);});})();</script></body>
+</html>

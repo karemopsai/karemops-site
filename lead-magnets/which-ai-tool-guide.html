@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI tool for which job | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · TOOLS</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 100</span><span class="l-ar">دليل عملي · رقم 100</span></div>
+  <h1><span class="l-en">Which AI tool for <span class="em">which job.</span></span><span class="l-ar">أي أداة ذكاء اصطناعي <span class="em">لأي مهمة.</span></span></h1>
+  <p class="lead"><span class="l-en">The six jobs from the reel, each with a bad, a good and a great tool. For every job you get the pick, why it wins, and a first prompt to try it today.</span><span class="l-ar">المهام الست من الفيديو، ولكل مهمة أداة سيئة وأداة جيدة وأداة ممتازة. لكل مهمة تحصل على الاختيار، وسبب تفوّقه، وأول أمر تجربه اليوم.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Here's my rough draft: [paste your email or post].
+Rewrite it so it sounds like me: short, direct and friendly.
+Keep it under [120] words and give me 2 versions.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 01 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 01 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">Six jobs: writing, research, apps and websites, content creation, coding and making money. Each has the pick, one line on why it wins and why the bad one loses, its link and a first prompt to copy. Then a one-page cheat sheet of all six.</span><span class="l-ar">ست مهام: الكتابة، والبحث، والتطبيقات والمواقع، وصناعة المحتوى، والبرمجة، وكسب المال. لكل منها الاختيار، وسطر عن سبب فوزه وسبب خسارة الأسوأ، ورابطه، وأول أمر تنسخه. ثم ورقة مختصرة للست في صفحة واحدة.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Most people open one AI tool for everything. Every tool is built for something, and when you use it for the wrong job you get average work and think AI is overrated.</span><span class="l-ar">معظم الناس يفتحون أداة ذكاء اصطناعي واحدة لكل شيء. كل أداة مبنية لشيء معيّن، وحين تستعملها للمهمة الخطأ تحصل على عمل عادي وتظن أن الذكاء الاصطناعي مبالغ فيه.</span></p>
+  <p><span class="l-en">So every job here gets three tools: the one most people reach for (bad), a solid one (good) and the one built for it (great). The picks are Karem's, the same ones as in the reel.</span><span class="l-ar">لذلك لكل مهمة هنا ثلاث أدوات: التي يلجأ إليها معظم الناس (سيئة)، وأداة جيدة، والأداة المبنية لهذه المهمة (ممتازة). الاختيارات لكارم، وهي نفسها التي في الفيديو.</span></p>
+  <p><span class="l-en">Prices and free plans are the ones on each tool's own site on 20 Dec 2026. They change often, so check the plan before you pay.</span><span class="l-ar">الأسعار والخطط المجانية هي المذكورة على موقع كل أداة في 20 ديسمبر 2026. تتغيّر كثيرًا، فتحقق من الخطة قبل أن تدفع.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A phone or a computer with a browser</li><li class="l-en">Free accounts on the tools you want to try (most have a free plan)</li><li class="l-en">Claude Pro or higher, only for the coding job (Claude Code)</li><li class="l-en">One real task from this week to test each tool on</li><li class="l-ar">هاتف أو كمبيوتر مع متصفح</li><li class="l-ar">حسابات مجانية على الأدوات التي تريد تجربتها (لمعظمها خطة مجانية)</li><li class="l-ar">خطة Claude Pro أو أعلى، لمهمة البرمجة فقط (Claude Code)</li><li class="l-ar">مهمة حقيقية واحدة من هذا الأسبوع لتجرّب عليها كل أداة</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Free plans have limits, and each tool counts them its own way. Blotato has no free plan: its 7-day trial needs a card, so cancel before day 7 if you don't keep it. Never paste passwords, card numbers or a client's private data into any of these tools.</span><span class="l-ar">للخطط المجانية حدود، وكل أداة تحسبها بطريقتها. Blotato بلا خطة مجانية: تجربتها لـ7 أيام تحتاج بطاقة، فألغِها قبل اليوم السابع إن لم تحتفظ بها. لا تلصق أبدًا كلمات سر أو أرقام بطاقات أو بيانات عميل خاصة في أي من هذه الأدوات.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The six jobs</span><span class="l-ar">02 · المهام الست</span></div><h2><span class="l-en">One job, <span class="em">one tool.</span></span><span class="l-ar">مهمة واحدة، <span class="em">أداة واحدة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Writing: use Claude</span><span class="l-ar">الكتابة: استعمل Claude</span></h2><p><span class="l-en">Claude writes like a person: it keeps your tone, follows your rules and doesn't pad. DeepSeek is a solid free option for a first draft. Meta AI is fine for a quick reply inside WhatsApp or Instagram, but it's the weakest of the three for anything you'd send to a client. Claude is free to start, and Pro is $20 a month.</span><span class="l-ar">يكتب Claude مثل إنسان: يحافظ على أسلوبك، ويتبع قواعدك، ولا يحشو الكلام. DeepSeek خيار مجاني جيد لمسودة أولى. وMeta AI مناسب لرد سريع داخل واتساب أو إنستغرام، لكنه الأضعف بين الثلاثة لأي شيء سترسله لعميل. Claude مجاني للبداية، وخطة Pro بـ20 دولارًا شهريًا.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Claude</span><span class="l-ar">افتح Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Here's my rough draft: [paste your email or post].
+Rewrite it so it sounds like me: short, direct and friendly.
+Keep it under [120] words and give me 2 versions.</pre></div><figure class="shot loop"><video poster="assets/which-ai-tool/loop-writing.png" autoplay muted loop playsinline preload="metadata" aria-label="Writing: Meta AI is bad, DeepSeek is good, Claude is great"><source src="assets/which-ai-tool/loop-writing.mp4" type="video/mp4"></video><figcaption>Writing. From the reel.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Research: use Perplexity</span><span class="l-ar">البحث: استعمل Perplexity</span></h2><p><span class="l-en">Perplexity is built around search, and every answer shows its sources so you can click and check them. NotebookLM is great when you already have the material: it only answers from the files and links you give it. ChatGPT can search too, but it's a general assistant, so for research you end up checking where each answer came from. Perplexity has a free plan.</span><span class="l-ar">Perplexity مبني حول البحث، وكل إجابة تعرض مصادرها لتضغط عليها وتتحقق. NotebookLM ممتاز حين تكون المادة عندك: يجيب فقط من الملفات والروابط التي تعطيه إياها. ChatGPT يبحث أيضًا، لكنه مساعد عام، فتجد نفسك في البحث تتحقق من مصدر كل إجابة. لدى Perplexity خطة مجانية.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Perplexity</span><span class="l-ar">افتح Perplexity</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://www.perplexity.ai" target="_blank" rel="noopener">https://www.perplexity.ai</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Perplexity</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>What are the [3] biggest changes in [my industry] in the last [6 months]?
+Give me a source for every point, and tell me which ones matter most for a [small business owner].</pre></div><figure class="shot loop"><video poster="assets/which-ai-tool/loop-research.png" autoplay muted loop playsinline preload="metadata" aria-label="Research: ChatGPT is bad, NotebookLM is good, Perplexity is great"><source src="assets/which-ai-tool/loop-research.mp4" type="video/mp4"></video><figcaption>Research. From the reel.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Apps and websites: use Emergent</span><span class="l-ar">التطبيقات والمواقع: استعمل Emergent</span></h2><p><span class="l-en">You describe the app in plain words, and Emergent's agents design it, code it and put it online, start to finish. Lovable is a strong builder too, with a few free credits every day. Base44 gets a quick first version up, but it's the one of the three you'll outgrow first. Emergent has free monthly credits, then Standard is $20 a month.</span><span class="l-ar">تصف التطبيق بكلمات بسيطة، فيصمّمه وكلاء Emergent ويبرمجونه وينشرونه من البداية إلى النهاية. Lovable أداة بناء قوية أيضًا، مع رصيد مجاني صغير كل يوم. Base44 يعطيك نسخة أولى سريعة، لكنه الذي ستكبر عليه أولًا بين الثلاثة. لدى Emergent رصيد شهري مجاني، ثم خطة Standard بـ20 دولارًا شهريًا.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Emergent</span><span class="l-ar">افتح Emergent</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://emergent.sh" target="_blank" rel="noopener">https://emergent.sh</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Emergent</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Build me a simple booking app for [my barbershop].
+Customers pick a service, a day and a time, and I see all bookings on one page.
+Make it work well on a phone and keep it simple.</pre></div><figure class="shot loop"><video poster="assets/which-ai-tool/loop-apps.png" autoplay muted loop playsinline preload="metadata" aria-label="Apps and websites: Base44 is bad, Lovable is good, Emergent is great"><source src="assets/which-ai-tool/loop-apps.mp4" type="video/mp4"></video><figcaption>Apps and websites. From the reel.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Content creation: use Grok</span><span class="l-ar">صناعة المحتوى: استعمل Grok</span></h2><p><span class="l-en">This is Karem's own pick. Grok is part of X, so it sees what people are posting right now, and it writes the post and makes the image in the same chat. Claude writes the stronger copy, but it doesn't make images. ChatGPT does a bit of everything, which is why its posts sound like everyone else's. Grok is free to start, and Plus is $8 a month.</span><span class="l-ar">هذا اختيار كارم نفسه. Grok جزء من X، فيرى ما ينشره الناس الآن، ويكتب المنشور ويصنع الصورة في المحادثة نفسها. Claude يكتب نصًا أقوى، لكنه لا يصنع الصور. وChatGPT يفعل قليلًا من كل شيء، ولهذا تبدو منشوراته مثل منشورات الجميع. Grok مجاني للبداية، وخطة Plus بـ8 دولارات شهريًا.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Grok</span><span class="l-ar">افتح Grok</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://grok.com" target="_blank" rel="noopener">https://grok.com</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Grok</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Give me [5] post ideas for [my gym] based on what people are talking about this week.
+For each one: a hook, 3 short lines of copy, and an idea for the image.
+Then make the image for the best one.</pre></div><figure class="shot loop"><video poster="assets/which-ai-tool/loop-content.png" autoplay muted loop playsinline preload="metadata" aria-label="Content creation: ChatGPT is bad, Claude is good, Grok is great"><source src="assets/which-ai-tool/loop-content.mp4" type="video/mp4"></video><figcaption>Content creation. From the reel.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Coding: use Claude Code</span><span class="l-ar">البرمجة: استعمل Claude Code</span></h2><p><span class="l-en">Claude Code lives in the Claude desktop app, in the Code tab. You talk to it in plain words and it reads your files, plans the change and makes it, with no code editor to learn. Codex does the same job inside ChatGPT, in the cloud on Plus and up. Cursor is a code editor made for developers, so you'd have to learn it first. Claude Code needs Claude Pro or higher.</span><span class="l-ar">يعيش Claude Code في تطبيق Claude على الكمبيوتر، في تبويب Code. تكلّمه بكلمات بسيطة فيقرأ ملفاتك ويخطط للتغيير وينفّذه، دون محرر كود تتعلمه. Codex يؤدي المهمة نفسها داخل ChatGPT، في السحابة مع خطة Plus وما فوقها. أما Cursor فمحرر كود مصمّم للمبرمجين، فعليك أن تتعلمه أولًا. يحتاج Claude Code إلى خطة Claude Pro أو أعلى.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open the Claude app</span><span class="l-ar">افتح تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in the Code tab</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Look at this folder and explain what's in it in plain words.
+Then [add a contact form to the homepage of my website].
+Show me your plan and wait for my yes before you change anything.</pre></div><figure class="shot loop"><video poster="assets/which-ai-tool/loop-coding.png" autoplay muted loop playsinline preload="metadata" aria-label="Coding: Cursor is bad, Codex is good, Claude is great"><source src="assets/which-ai-tool/loop-coding.mp4" type="video/mp4"></video><figcaption>Coding. From the reel.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Making money: use Claude</span><span class="l-ar">كسب المال: استعمل Claude</span></h2><p><span class="l-en">Getting paid starts with an offer and the words that sell it, and that's what Claude does best: it plans the offer, writes the posts and drafts the messages. Blotato is good for the next step, posting and scheduling to many platforms at once, but there's no free plan (a 7-day trial needs a card, then Solo is $29 a month). Perplexity finds information, but it doesn't do the work for you.</span><span class="l-ar">الدخل يبدأ بعرض وبكلمات تبيعه، وهذا أفضل ما يفعله Claude: يخطط العرض، ويكتب المنشورات، ويصوغ الرسائل. Blotato جيد للخطوة التالية، أي النشر والجدولة على منصات كثيرة معًا، لكن لا خطة مجانية فيه (التجربة لـ7 أيام تحتاج بطاقة، ثم خطة Solo بـ29 دولارًا شهريًا). وPerplexity يجد المعلومات، لكنه لا ينجز العمل عنك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Claude</span><span class="l-ar">افتح Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>I [run a small bakery in my city].
+Give me [3] simple offers I could sell this month: who each one is for, the price, and why they'd buy.
+Then write the first post and the first DM I'd send to sell the best one.</pre></div><figure class="shot loop"><video poster="assets/which-ai-tool/loop-money.png" autoplay muted loop playsinline preload="metadata" aria-label="Making money: Perplexity is bad, Blotato is good, Claude is great"><source src="assets/which-ai-tool/loop-money.mp4" type="video/mp4"></video><figcaption>Making money. From the reel.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Your one-page cheat sheet</span><span class="l-ar">ورقتك المختصرة في صفحة واحدة</span></h2><p><span class="l-en">All six jobs on one page. Screenshot it, or copy the text version below into your notes. When a new job comes up, ask yourself which of the six it is before you open a tool.</span><span class="l-ar">الوظائف الست في صفحة واحدة. التقط لها صورة، أو انسخ النسخة النصية أدناه إلى ملاحظاتك. حين تظهر مهمة جديدة، اسأل نفسك أي واحدة من الست هي قبل أن تفتح أي أداة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">The cheat sheet as text</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Writing: Claude (good: DeepSeek, skip: Meta AI)
+Research: Perplexity (good: NotebookLM, skip: ChatGPT)
+Apps and websites: Emergent (good: Lovable, skip: Base44)
+Content creation: Grok (good: Claude, skip: ChatGPT)
+Coding: Claude (good: Codex, skip: Cursor)
+Making money: Claude (good: Blotato, skip: Perplexity)
+
+Links
+Claude: claude.ai
+Perplexity: perplexity.ai
+Emergent: emergent.sh
+Grok: grok.com
+Claude Code: the Code tab in the Claude desktop app</pre></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/which-ai-tool/cheat-sheet.webp 1x" width="1080" height="1420"><img src="assets/which-ai-tool/cheat-sheet.png" alt="Cheat sheet: the bad, good and great tool for each of the six jobs" width="1080" height="1420" loading="lazy" decoding="async" data-zoom="assets/which-ai-tool/cheat-sheet.webp"></picture><figcaption>Save this one.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  <div class="eyebrow"><span class="l-en">03 · Bonus</span><span class="l-ar">03 · إضافة</span></div><h2><span class="l-en">Ask Claude <span class="em">which one.</span></span><span class="l-ar">اسأل Claude <span class="em">أيها.</span></span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Not sure which job it is?</span><span class="l-ar">لست متأكدًا أي مهمة هي؟</span><button class="cpy" type="button">Copy</button></h4><pre>Here's a task I need done this week: [describe it].
+Which of these six jobs is it: writing, research, apps and websites, content creation, coding or making money?
+Then tell me the first step to do it.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Which AI tool for which job</span><span class="l-ar">أي أداة ذكاء اصطناعي لأي مهمة</span></span><span>TOOLS</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Pick one job you do every week and try its great tool on it tomorrow. Use it for a week before you judge it.</span><span class="l-ar">اختر مهمة تقوم بها كل أسبوع وجرّب أداتها الممتازة عليها غدًا. استعملها أسبوعًا قبل أن تحكم عليها.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Format from a reel by @sabrina_ramonov on Instagram. The picks are Karem's, as in his reel</li><li>Every prompt written by Karemops.ai for this guide. Prices from each tool's official site on 20 Dec 2026</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 10</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
