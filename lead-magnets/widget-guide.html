@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Put your business on your Home Screen | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · WIDGET</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 97</span><span class="l-ar">دليل عملي · رقم 97</span></div>
+  <h1><span class="l-en">Put your business on your <span class="em">Home Screen</span>.</span><span class="l-ar">ضع عملك على <span class="em">الشاشة الرئيسية</span>.</span></h1>
+  <p class="lead"><span class="l-en">The widget setup from the reel. Claude can now build an iPhone Home Screen widget from one chat message. Here's how to make one for your business, add it to your Home Screen, and the limits to know first.</span><span class="l-ar">إعداد الودجت من الفيديو. صار Claude يبني ودجت للشاشة الرئيسية في iPhone من رسالة واحدة. هنا كيف تصنع واحدًا لعملك، وتضيفه إلى شاشتك، والحدود التي يجب أن تعرفها أولًا.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Make me a widget with today's leads from my Google Sheet.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">7 steps, each with a short animation: check you can use it, ask Claude for the widget, let it use your data, find it on the Home Screen, pick your widget, change it by asking, know the limits. Plus 4 business widgets to copy and a bonus prompt.</span><span class="l-ar">7 خطوات، لكل منها رسم متحرك قصير: تأكد أنه متاح لك، واطلب الودجت من Claude، واسمح له ببياناتك، وجده في الشاشة الرئيسية، واختر الودجت، وغيّره بطلب، واعرف الحدود. ومعها 4 ودجت للعمل تنسخها وأمر إضافي.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Claude widgets are a new beta in the Claude iPhone and iPad app. You ask Claude in a chat for a widget, it builds it, and you add it to your Home Screen like any other widget.</span><span class="l-ar">ودجت Claude ميزة تجريبية جديدة في تطبيق Claude على iPhone وiPad. تطلب من Claude في محادثة ودجت، فيبنيه، وتضيفه إلى شاشتك الرئيسية مثل أي ودجت آخر.</span></p>
+  <p><span class="l-en">A widget can read from one connected app, like a Google Sheet, or from your location, a website or Claude itself. iOS refreshes it about every 15 to 60 minutes, so the numbers stay close to live.</span><span class="l-ar">يقرأ الودجت من تطبيق متصل واحد، مثل Google Sheet، أو من موقعك، أو من موقع إلكتروني، أو من Claude نفسه. ويحدّثه iOS تقريبًا كل 15 إلى 60 دقيقة، فتبقى الأرقام قريبة من الواقع.</span></p>
+  <p><span class="l-en">Most examples online are water trackers and habit streaks. This guide builds the business version: today's leads, today's sales, your next meeting and a launch countdown.</span><span class="l-ar">معظم الأمثلة على الإنترنت متابعة شرب الماء والعادات اليومية. هذا الدليل يبني نسخة العمل: عملاء اليوم، ومبيعات اليوم، واجتماعك التالي، وعدّاد للإطلاق.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A Claude Pro, Max or Ultra plan. Widgets are in beta on these 3 plans</li><li class="l-en">An iPhone or iPad on iOS 26.4 or later, with the latest Claude app. The extra large size needs iOS 27</li><li class="l-en">For the leads and sales widgets: a Google Sheet with your data, and Google Sheets connected to Claude</li><li class="l-ar">خطة Claude Pro أو Max أو Ultra. الودجت تجريبي على هذه الخطط الثلاث</li><li class="l-ar">iPhone أو iPad بنظام iOS 26.4 أو أحدث، مع آخر نسخة من تطبيق Claude. الحجم الكبير جدًا يحتاج iOS 27</li><li class="l-ar">لودجت العملاء والمبيعات: Google Sheet فيه بياناتك، وGoogle Sheets متصل بـClaude</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Before you put business numbers on your Home Screen: anyone holding your locked phone can see your widgets. iOS hides private values only if you turn off `Lock Screen Widgets` in `Settings`, `Face ID & Passcode`. Keep client names and card numbers out of widgets you don't want seen. And if a widget runs on a scheduled task, removing it from the Home Screen doesn't stop the task. Delete the widget in Claude to stop both.</span><span class="l-ar">قبل أن تضع أرقام عملك على الشاشة الرئيسية: أي شخص يمسك هاتفك المقفل يرى الودجت. لا يخفي iOS القيم الخاصة إلا إذا أطفأت `Lock Screen Widgets` في `Settings` ثم `Face ID & Passcode`. أبعد أسماء العملاء وأرقام البطاقات عن أي ودجت لا تريد أن يراه أحد. وإن كان الودجت يعمل بمهمة مجدولة، فإزالته من الشاشة لا توقف المهمة. احذف الودجت داخل Claude لتوقفهما معًا.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Check you can use it</span><span class="l-ar">تأكد أنه متاح لك</span></h2><p><span class="l-en">Widgets are in beta on Claude Pro, Max and Ultra. You need the latest Claude app on an iPhone or iPad with iOS 26.4 or later. Check yours in <code class="ic">Settings</code>, <code class="ic">General</code>, <code class="ic">About</code>. Make widgets in a normal chat: they don't work in incognito chats.</span><span class="l-ar">الودجت تجريبي على Claude Pro وMax وUltra. تحتاج آخر نسخة من تطبيق Claude على iPhone أو iPad بنظام iOS 26.4 أو أحدث. تحقق من نظامك في <code class="ic">Settings</code> ثم <code class="ic">General</code> ثم <code class="ic">About</code>. اصنع الودجت في محادثة عادية، فهو لا يعمل في المحادثات المخفية.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Anthropic's widget help page</span><span class="l-ar">صفحة مساعدة الودجت من Anthropic</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios" target="_blank" rel="noopener">https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios</a></div><figure class="shot loop"><video poster="assets/widget/loop-plans.png" autoplay muted loop playsinline preload="metadata" aria-label="Beta on Pro, Max and Ultra, iOS 26.4 or later, latest app, not in incognito"><source src="assets/widget/loop-plans.mp4" type="video/mp4"></video><figcaption>Pro and up, iOS 26.4. From Anthropic's help page.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Ask Claude for the widget</span><span class="l-ar">اطلب الودجت من Claude</span></h2><p><span class="l-en">Open a new chat in the Claude app and ask for the widget in one message. Say what it shows and where the data comes from. Anthropic says Claude makes the best widgets with the newest Opus or Sonnet model. Want a head start? There are templates in <code class="ic">Settings</code>, <code class="ic">Widgets</code> in the Claude app.</span><span class="l-ar">افتح محادثة جديدة في تطبيق Claude واطلب الودجت في رسالة واحدة. قل ماذا يعرض ومن أين تأتي البيانات. وتقول Anthropic إن Claude يصنع أفضل ودجت مع أحدث نموذج Opus أو Sonnet. تريد بداية أسرع؟ في تطبيق Claude قوالب جاهزة في <code class="ic">Settings</code> ثم <code class="ic">Widgets</code>.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in a new chat</span><span class="l-ar">الصقه في محادثة جديدة</span></span><button class="cpy" type="button">Copy</button></div><pre>Make me a widget with today's leads from my Google Sheet.</pre></div><figure class="shot loop"><video poster="assets/widget/loop-ask.png" autoplay muted loop playsinline preload="metadata" aria-label="You ask for a leads widget, Claude builds it and asks to allow Google Sheets"><source src="assets/widget/loop-ask.mp4" type="video/mp4"></video><figcaption>One message. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Let it use your data</span><span class="l-ar">اسمح له ببياناتك</span></h2><p><span class="l-en">Each widget can use one connected app, like Google Sheets, plus your location, a website or Claude. The widget waits until you tap <code class="ic">Allow</code>. Most finance, health and fitness apps are blocked, like QuickBooks, Stripe and Strava. So keep your sales in a Google Sheet and point the widget there.</span><span class="l-ar">كل ودجت يستعمل تطبيقًا متصلًا واحدًا، مثل Google Sheets، ومعه موقعك أو موقع إلكتروني أو Claude. ينتظر الودجت حتى تضغط <code class="ic">Allow</code>. ومعظم تطبيقات المال والصحة واللياقة ممنوعة، مثل QuickBooks وStripe وStrava. لذلك ضع مبيعاتك في Google Sheet ووجّه الودجت إليه.</span></p><figure class="shot loop"><video poster="assets/widget/loop-data.png" autoplay muted loop playsinline preload="metadata" aria-label="Works: Google Sheets, location, a website. One app per widget. Most finance and health apps blocked"><source src="assets/widget/loop-data.mp4" type="video/mp4"></video><figcaption>One app per widget. From Anthropic's help page.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Find it on your Home Screen</span><span class="l-ar">جده في الشاشة الرئيسية</span></h2><p><span class="l-en">Open the Claude app once so your phone gets the widget. Then touch and hold an empty spot on your Home Screen, tap <code class="ic">Edit</code>, then <code class="ic">Add Widget</code>. Choose Claude in the list and swipe to <code class="ic">Widgets</code>. Claude not in the list? Touch and hold the Claude icon and tap <code class="ic">Don't Require Face ID</code>.</span><span class="l-ar">افتح تطبيق Claude مرة واحدة ليصل الودجت إلى هاتفك. ثم المس مكانًا فارغًا في الشاشة الرئيسية مطولًا، واضغط <code class="ic">Edit</code> ثم <code class="ic">Add Widget</code>. اختر Claude من القائمة واسحب إلى <code class="ic">Widgets</code>. لا ترى Claude في القائمة؟ المس أيقونة Claude مطولًا واضغط <code class="ic">Don't Require Face ID</code>.</span></p><figure class="shot loop"><video poster="assets/widget/loop-home.png" autoplay muted loop playsinline preload="metadata" aria-label="Open Claude once, touch and hold the Home Screen, Edit, Add Widget, choose Claude"><source src="assets/widget/loop-home.mp4" type="video/mp4"></video><figcaption>Hold, Edit, Add Widget. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Pick your widget</span><span class="l-ar">اختر الودجت</span></h2><p><span class="l-en">Swipe to the size you want and tap <code class="ic">Add Widget</code>. A sheet opens. Tap <code class="ic">Choose</code>, then tap the widget Claude made. Tap outside the sheet to close it. Done: it's on your Home Screen.</span><span class="l-ar">اسحب إلى الحجم الذي تريده واضغط <code class="ic">Add Widget</code>. تفتح نافذة. اضغط <code class="ic">Choose</code> ثم الودجت الذي صنعه Claude. اضغط خارج النافذة لتغلقها. انتهى: صار على شاشتك.</span></p><figure class="shot loop"><video poster="assets/widget/loop-pick.png" autoplay muted loop playsinline preload="metadata" aria-label="Pick a size, Add Widget, Choose, tap your widget, tap outside the sheet"><source src="assets/widget/loop-pick.mp4" type="video/mp4"></video><figcaption>Choose, then your widget. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Change it by asking</span><span class="l-ar">غيّره بطلب</span></h2><p><span class="l-en">Want it different? Go back to the chat where you made it and ask, like "Show this week, not just today". To change the size, touch and hold the widget on your Home Screen and tap a size. To take it off, touch and hold it, tap <code class="ic">Remove Widget</code>, then <code class="ic">Remove</code>.</span><span class="l-ar">تريده مختلفًا؟ ارجع إلى المحادثة التي صنعته فيها واطلب، مثل "اعرض هذا الأسبوع، لا اليوم فقط". ولتغيير الحجم، المس الودجت مطولًا في الشاشة الرئيسية واختر حجمًا. ولإزالته، المسه مطولًا واضغط <code class="ic">Remove Widget</code> ثم <code class="ic">Remove</code>.</span></p><figure class="shot loop"><video poster="assets/widget/loop-edit.png" autoplay muted loop playsinline preload="metadata" aria-label="Ask in the same chat to change it. Touch and hold the widget to change its size"><source src="assets/widget/loop-edit.mp4" type="video/mp4"></video><figcaption>Ask, it updates. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Know the limits</span><span class="l-ar">اعرف الحدود</span></h2><p><span class="l-en">Each widget can ask Claude 30 times a day on each device, and making or changing a widget counts toward your plan usage. iOS decides when it refreshes, about every 15 to 60 minutes for a widget you look at often. Open the Claude app at least once a week, or connected widgets stop updating. You can't share a widget, and its data stays on your device.</span><span class="l-ar">كل ودجت يسأل Claude 30 مرة في اليوم على كل جهاز، وصنع الودجت أو تغييره يُحسب من استهلاك خطتك. ويقرر iOS متى يحدّثه، تقريبًا كل 15 إلى 60 دقيقة للودجت الذي تنظر إليه كثيرًا. افتح تطبيق Claude مرة في الأسبوع على الأقل، وإلا يتوقف تحديث الودجت المتصل. ولا يمكنك مشاركة الودجت، وبياناته تبقى على جهازك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Anthropic's widget help page</span><span class="l-ar">صفحة مساعدة الودجت من Anthropic</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios" target="_blank" rel="noopener">https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios</a></div><figure class="shot loop"><video poster="assets/widget/loop-limits.png" autoplay muted loop playsinline preload="metadata" aria-label="30 asks a day per widget per device, refresh about every 15 to 60 minutes, open Claude weekly"><source src="assets/widget/loop-limits.mp4" type="video/mp4"></video><figcaption>Beta limits. From Anthropic's help page.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  <div class="eyebrow"><span class="l-en">4 business widgets to copy</span><span class="l-ar">4 ودجت للعمل تنسخها</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Today's leads from a Google Sheet</span><span class="l-ar">1. عملاء اليوم من Google Sheet</span><button class="cpy" type="button">Copy</button></h4><pre>Make me a small widget with today's leads from my Google Sheet called [sheet name].
+The leads are on the [tab name] tab. Column [A] is the date, [B] the name, [C] where they came from.
+Show today's count big, and the last 3 names with their source under it.
+If there are no leads yet today, say "No leads yet".</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Today's sales</span><span class="l-ar">2. مبيعات اليوم</span><button class="cpy" type="button">Copy</button></h4><pre>Make me a widget with today's sales from my Google Sheet called [sheet name], tab [tab name].
+Column [A] is the date and column [B] is the amount in [currency].
+Show today's total big, the number of orders, and how today compares with the same day last week.
+Use words, not only colors, for up and down.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. My next meeting</span><span class="l-ar">3. اجتماعي التالي</span><button class="cpy" type="button">Copy</button></h4><pre>Make me a widget that shows my next meeting from [my Google Calendar].
+Show the time, the title and who it's with, and how many minutes until it starts.
+If I have nothing else today, say "Clear for today".
+If you can't use that app in a widget, tell me, and use a Google Sheet with my meetings instead.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Launch countdown</span><span class="l-ar">4. عدّاد الإطلاق</span><button class="cpy" type="button">Copy</button></h4><pre>Make me a countdown widget for my launch on [date, e.g. 15 January 2027].
+Show the days left big, and under it the launch name: [launch name].
+On launch day, show "Launch day. Go."
+No connected app needed.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Bonus: change it later</span><span class="l-ar">إضافي: غيّره لاحقًا</span><button class="cpy" type="button">Copy</button></h4><pre>Change my [leads] widget: show this week instead of today, and make the number bigger.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Put your business on your Home Screen</span><span class="l-ar">ضع عملك على الشاشة الرئيسية</span></span><span>WIDGET</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Start with the leads widget tonight. One message, one Google Sheet, and tomorrow morning you see today's leads before you open a single app.</span><span class="l-ar">ابدأ بودجت العملاء الليلة. رسالة واحدة وGoogle Sheet واحد، وصباح الغد ترى عملاء اليوم قبل أن تفتح أي تطبيق.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Facts from Anthropic's help page "Make your own Home Screen widgets with Claude for iOS" (read 18 Dec 2026). Widgets are a beta, so steps and limits can change</li><li>All prompts written by Karemops.ai for this guide. Names and numbers in the animations are samples</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
