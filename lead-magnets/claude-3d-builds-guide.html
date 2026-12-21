@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build it in 3D with Claude | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · BUILD</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 101</span><span class="l-ar">دليل عملي · رقم 101</span></div>
+  <h1><span class="l-en">Build it in 3D with <span class="em">Claude.</span></span><span class="l-ar">ابنِها ثلاثية الأبعاد مع <span class="em">Claude.</span></span></h1>
+  <p class="lead"><span class="l-en">4 builds to start with, plus 6 prototypes for your business. Type what you want, Claude builds it in 3D, tests it, and you export it to print.</span><span class="l-ar">4 نماذج للبداية، و6 نماذج لبزنسك. اكتب ما تريد، ويبنيه Claude ثلاثي الأبعاد، ويختبره، ثم تصدّره للطباعة.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Use 3D Builds to design a store display stand for 12 perfume bottles.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">How to open 3D Builds, 4 builds to start with, how to test and export, then 6 business prototype prompts. Every prompt in a Copy box.</span><span class="l-ar">كيف تفتح 3D Builds، و4 نماذج للبداية، وكيف تختبر وتصدّر، ثم 6 أوامر لنماذج بزنس. كل أمر في مربع نسخ.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Claude 3D Builds is new with Claude Opus 5.6 and Sonnet 5.6 (21 Dec 2026). You describe an object, Claude builds a 3D model, you change it by talking, then you export it to 3D print or build it yourself.</span><span class="l-ar">Claude 3D Builds ميزة جديدة مع Claude Opus 5.6 وSonnet 5.6 (21 ديسمبر 2026). تصف شيئًا، فيبني Claude نموذجًا ثلاثي الأبعاد، تعدّله بالكلام، ثم تصدّره للطباعة ثلاثية الأبعاد أو تصنعه بنفسك.</span></p>
+  <p><span class="l-en">It runs a physics test so you can see if your design holds up, and a stress test that shows where it might bend or break.</span><span class="l-ar">يجري اختبار فيزياء لترى إن كان تصميمك يصمد، واختبار ضغط يريك أين قد ينثني أو ينكسر.</span></p>
+  <p><span class="l-en">Change the [brackets] in each prompt to your own sizes. Measurements and how you plan to make it are the two things that make the biggest difference.</span><span class="l-ar">غيّر ما بين [الأقواس] في كل أمر إلى مقاساتك. المقاسات وطريقة الصنع هما أكثر ما يصنع الفرق.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A Claude Pro, Max or Ultra plan (3D Builds is in beta)</li><li class="l-en">claude.ai or the Claude app</li><li class="l-en">A tape measure, and the size of what you want to make</li><li class="l-en">Optional: a 3D printer, or a print shop near you</li><li class="l-ar">خطة Claude Pro أو Max أو Ultra (3D Builds نسخة تجريبية)</li><li class="l-ar">claude.ai أو تطبيق Claude</li><li class="l-ar">شريط قياس، ومقاس ما تريد صنعه</li><li class="l-ar">اختياري: طابعة ثلاثية الأبعاد، أو محل طباعة قريب</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Each design uses more of your plan's usage than a normal chat, so start with one build. Claude won't make weapons or copyrighted characters.</span><span class="l-ar">كل تصميم يستهلك من خطتك أكثر من محادثة عادية، فابدأ بنموذج واحد. لا يصنع Claude الأسلحة ولا الشخصيات المحمية بحقوق النشر.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The builds</span><span class="l-ar">02 · النماذج</span></div><h2><span class="l-en">Type it, <span class="em">build it.</span></span><span class="l-ar">اكتبها، <span class="em">ابنِها.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Open 3D Builds in Claude</span><span class="l-ar">افتح 3D Builds في Claude</span></h2><p><span class="l-en">3D Builds is in beta on the Claude Pro, Max and Ultra plans. Open a new chat on claude.ai or in the Claude app and start your message with "Use 3D Builds to". You can also start a new 3D Build from the artifacts menu. No CAD skills needed.</span><span class="l-ar">3D Builds متاحة كنسخة تجريبية على خطط Claude Pro وMax وUltra. افتح محادثة جديدة على claude.ai أو في تطبيق Claude وابدأ رسالتك بـ "Use 3D Builds to". ويمكنك أيضًا بدء 3D Build جديد من قائمة الـ artifacts. لا تحتاج خبرة CAD.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Open Claude</span><span class="l-ar">افتح Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai" target="_blank" rel="noopener">https://claude.ai</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">The pattern every prompt follows</span><span class="l-ar">النمط الذي يتبعه كل أمر</span></span><button class="cpy" type="button">Copy</button></div><pre>Use 3D Builds to [what you want to make]. It's [size], and I'll make it by [3D printing / wood / card stock].</pre></div></div></div>
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">A display stand for your counter</span><span class="l-ar">ستاند عرض على الكاونتر</span></h2><p><span class="l-en">A stand for your shop or a market stall. Change the product and the number, then ask Claude to make it fit your counter.</span><span class="l-ar">ستاند لمحلك أو لبسطة في معرض. غيّر المنتج والعدد، ثم اطلب من Claude أن يناسب الكاونتر عندك.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">الصقه في Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Use 3D Builds to design a store display stand for 12 perfume bottles.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">A box for your product</span><span class="l-ar">علبة لمنتجك</span></h2><p><span class="l-en">Packaging is the fastest win for a business. Give Claude the product's size and it designs the box around it. Swap the candle and the size for your own product.</span><span class="l-ar">التغليف أسرع مكسب للبزنس. أعطِ Claude مقاس المنتج ويصمم العلبة حوله. ضع منتجك ومقاسه مكان الشمعة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">الصقه في Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Use 3D Builds to design a product box for a candle, 10 x 10 x 12 cm.</pre></div></div></div>
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">A phone stand</span><span class="l-ar">ستاند للهاتف</span></h2><p><span class="l-en">Small, quick to print and easy to test. It's the best first build if you've never 3D printed anything.</span><span class="l-ar">صغير وسريع الطباعة وسهل التجربة. هو أفضل بداية إن لم تطبع شيئًا ثلاثي الأبعاد من قبل.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">الصقه في Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Use 3D Builds to design a phone stand for a desk.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">A bookshelf that fits your wall</span><span class="l-ar">مكتبة على مقاس حائطك</span></h2><p><span class="l-en">One line with a size is enough to start. Add how you'll make it (plywood, 3D print) and Claude plans for that too.</span><span class="l-ar">جملة واحدة فيها مقاس تكفي للبداية. أضف كيف ستصنعه (خشب، طباعة ثلاثية الأبعاد) ويخطط Claude لذلك أيضًا.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">الصقه في Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>Build me a 48-inch bookshelf that fits under a window.</pre></div></div></div>
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Test it before you make it</span><span class="l-ar">اختبره قبل أن تصنعه</span></h2><p><span class="l-en">Open the Try it tab to run a simulation with realistic physics and a stress test that estimates where a part might bend or break. Do it before you make anything. It's an early estimate, so test anything that holds weight or affects safety in real life too.</span><span class="l-ar">افتح تبويب Try it لتشغيل محاكاة بفيزياء واقعية واختبار ضغط يقدّر أين قد تنثني قطعة أو تنكسر. افعلها قبل أن تصنع أي شيء. هو تقدير أولي، فاختبر في الواقع كل ما يحمل وزنًا أو يمس السلامة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Copy and paste</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Run a stress test with [12 bottles] on the stand and show me where it would bend first.
+Then make that part stronger without changing the outside size.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Change it by talking, then export</span><span class="l-ar">عدّله بالكلام، ثم صدّره</span></h2><p><span class="l-en">Ask for changes in the chat, comment on the design, or change the size and specs yourself. If a change goes wrong, go back to an earlier version. When it's right, open the Build it tab for the parts, the steps and the files to 3D print it or open it in CAD.</span><span class="l-ar">اطلب التعديلات في المحادثة، أو علّق على التصميم، أو غيّر المقاس والمواصفات بنفسك. وإن أخطأ تعديل، ارجع إلى نسخة سابقة. حين يصير جاهزًا، افتح تبويب Build it لتحصل على القطع والخطوات والملفات للطباعة ثلاثية الأبعاد أو لفتحه في CAD.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Copy and paste</span><span class="l-ar">انسخ والصق</span></span><button class="cpy" type="button">Copy</button></div><pre>Make it [2 cm] taller and round the corners.
+Then give me the file to 3D print and the build steps.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  <div class="eyebrow"><span class="l-en">03 · For your business</span><span class="l-ar">03 · لبزنسك</span></div><h2><span class="l-en">6 prototypes <span class="em">to try.</span></span><span class="l-ar">6 نماذج <span class="em">لتجربتها.</span></span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Table QR stand for a restaurant</span><span class="l-ar">ستاند QR للطاولة في مطعم</span><button class="cpy" type="button">Copy</button></h4><pre>Use 3D Builds to design a small table stand for a restaurant that holds a [10 x 10 cm] QR code card at an angle, with a heavy base so it doesn't tip.
+I'll 3D print [20] of them.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Shelf display for a salon or shop</span><span class="l-ar">رف عرض لصالون أو محل</span><button class="cpy" type="button">Copy</button></h4><pre>Use 3D Builds to design a wall shelf for my [salon] that shows [8] product bottles, each [5 cm] wide and [18 cm] tall, with a lip so they don't slide off.
+It mounts on the wall with [2] screws. Test it with all the bottles on it.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">A gift box for your best customers</span><span class="l-ar">علبة هدايا لأفضل عملائك</span><button class="cpy" type="button">Copy</button></h4><pre>Use 3D Builds to design a gift box that holds [2 bottles of 250 ml] side by side, with a window on the lid to show them.
+I'll make it from [card stock], so give me a flat printable template and the fold steps.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">A sample of a product idea</span><span class="l-ar">نموذج لفكرة منتج</span><button class="cpy" type="button">Copy</button></h4><pre>Here's a product idea I want to see before I spend money on it: [describe it in two lines].
+Use 3D Builds to make a first version I can 3D print and hold. Tell me which part is most likely to break.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">A holder for your shop counter</span><span class="l-ar">حامل لكاونتر محلك</span><button class="cpy" type="button">Copy</button></h4><pre>Use 3D Builds to design a counter holder for my [business cards and flyers]: one slot for cards [9 x 5 cm], one for flyers [A5], and a small sign on the front that says "[Take one]".
+I'll 3D print it.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">A replacement part</span><span class="l-ar">قطعة بديلة</span><button class="cpy" type="button">Copy</button></h4><pre>Use 3D Builds to make a replacement for a broken [plastic bracket] on my [shop shelf]. Here's a photo of it with a ruler next to it.
+Match the hole positions and make it stronger where the old one cracked.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build it in 3D with Claude</span><span class="l-ar">ابنِها ثلاثية الأبعاد مع Claude</span></span><span>BUILD</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Measure one thing in your business tonight, a shelf, a box, a stand, and build it in Claude. If it passes the test, print it.</span><span class="l-ar">قِس شيئًا واحدًا في بزنسك الليلة، رفًا أو علبة أو ستاندًا، وابنه في Claude. إن نجح في الاختبار، اطبعه.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li><span class="l-en">Facts from Anthropic's Claude 3D Builds article and the Claude Opus 5.6 and Sonnet 5.6 launch post, 21 Dec 2026</span><span class="l-ar">المعلومات من مقالة Anthropic عن Claude 3D Builds ومن إعلان Claude Opus 5.6 وSonnet 5.6، 21 ديسمبر 2026</span></li><li><span class="l-en">The bookshelf prompt is adapted from Anthropic's 3D Builds article. Every other prompt is written by Karemops.ai for this guide</span><span class="l-ar">أمر المكتبة مقتبس من مقالة Anthropic عن 3D Builds. وبقية الأوامر كتبتها Karemops.ai لهذا الدليل</span></li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 08</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
