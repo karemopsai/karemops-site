@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a 3D place you can walk through | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · VILLAGE</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 106</span><span class="l-ar">دليل عملي · رقم 106</span></div>
+  <h1><span class="l-en">Build a 3D place you can <span class="em">walk through.</span></span><span class="l-ar">ابنِ مكانًا بالـ 3D <span class="em">تمشي فيه.</span></span></h1>
+  <p class="lead"><span class="l-en">How we built Batroun at Christmas with Claude Opus 5.6, and how you build your own in the Claude app. No game engine, no designer, prompts you can copy.</span><span class="l-ar">كيف بنينا البترون في الميلاد مع Claude Opus 5.6، وكيف تبني مكانك في تطبيق Claude. بلا محرك ألعاب، بلا مصمم، وأوامر تنسخها.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Build me a 3D place I can explore, as one HTML file that runs in the browser. Use three.js.
+The place: [a small harbour town at Christmas: a stone square, a big lit tree in the middle,
+a cathedral, old houses with red roofs, boats on the sea, mountains behind].
+Style: [warm and cosy, like a detailed toy model town].
+Time: night, with a full moon.
+Let me drag to look around, and scroll or pinch to zoom. It must work on a phone too.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">7 steps from an empty chat to a place you can ride and walk through, then 6 prompts to make it yours. Every prompt in a Copy box.</span><span class="l-ar">7 خطوات من محادثة فارغة إلى مكان تركب فيه وتمشي فيه، ثم 6 أوامر لتجعله لك. كل أمر في مربع نسخ.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">On 24 December we asked Claude Opus 5.6 to build Batroun at Christmas: the harbour, the cathedral, a giant tree, a Ferris wheel, boats on the sea and Santa flying over the town. You can ride with Santa or walk through the market.</span><span class="l-ar">في 24 ديسمبر طلبنا من Claude Opus 5.6 أن يبني البترون في الميلاد: المرفأ، والكاتدرائية، وشجرة ضخمة، ودولاب، وقوارب في البحر، وبابا نويل يطير فوق البلدة. تستطيع أن تركب مع بابا نويل أو تمشي في السوق.</span></p>
+  <p><span class="l-en">It's one web page. No game engine, no 3D designer and no AI video. All of it is code that runs in the browser. We built ours in Claude Code. This guide gets you the same kind of place in the Claude app.</span><span class="l-ar">كله صفحة ويب واحدة. بلا محرك ألعاب، بلا مصمم 3D، وبلا فيديو AI. كله code يعمل في المتصفح. بنينا نسختنا في Claude Code. وهذا الدليل يعطيك مكانًا من النوع نفسه في تطبيق Claude.</span></p>
+  <p><span class="l-en">The kiosks in our market were our own idea, not the real Batroun market's list, and no brand took part. On yours, use your own brand or names you make up.</span><span class="l-ar">الأكشاك في سوقنا كانت فكرتنا، لا لائحة سوق البترون الحقيقي، ولم تشارك أي علامة تجارية. في مكانك، استعمل علامتك أو أسماء تخترعها.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">Claude on claude.ai or in the Claude app, on a paid plan (Pro or higher) so Opus 5.6 is in the model menu</li><li class="l-en">A place in your head: your town, your shop, a holiday scene</li><li class="l-en">About 40 minutes for the first three prompts in our test, one message at a time</li><li class="l-ar">Claude على claude.ai أو في تطبيق Claude، بخطة مدفوعة (Pro أو أعلى) ليظهر Opus 5.6 في قائمة النماذج</li><li class="l-ar">مكان في بالك: بلدتك، محلّك، مشهد عيد</li><li class="l-ar">نحو 40 دقيقة لأول ثلاثة أوامر في تجربتنا، رسالة بعد رسالة</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Keep other companies' logos and names off your build unless they say yes. Your own brand, or names you make up, are safe.</span><span class="l-ar">لا تضع شعارات أو أسماء شركات أخرى في بنائك إلا إذا وافقت. علامتك أنت، أو أسماء تخترعها، آمنة.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  <div class="eyebrow"><span class="l-en">02 · Build it</span><span class="l-ar">02 · ابنِه</span></div><h2><span class="l-en">Your place, <span class="em">in 7 steps.</span></span><span class="l-ar">مكانك، <span class="em">في 7 خطوات.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Open Claude and pick Opus 5.6</span><span class="l-ar">افتح Claude واختر Opus 5.6</span></h2><p><span class="l-en">Open claude.ai or the Claude app and start a new chat. In the model menu under the message box, pick Claude Opus 5.6. Opus needs a paid plan, Pro or higher; the Free plan doesn't include it. Everything in this guide happens in that one chat.</span><span class="l-ar">افتح claude.ai أو تطبيق Claude وابدأ محادثة جديدة. من قائمة النماذج تحت مربع الرسالة، اختر Claude Opus 5.6. يحتاج Opus إلى خطة مدفوعة، Pro أو أعلى؛ الخطة المجانية لا تشمله. كل ما في هذا الدليل يحصل في هذه المحادثة الواحدة.</span></p></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Describe the place, not the code</span><span class="l-ar">صِف المكان، لا الـ code</span></h2><p><span class="l-en">Tell Claude what's in your place, the style and the time of day. You don't write any code. Claude writes the whole page and shows it in a preview next to the chat. If you only see code, ask it to show the preview. Your first version will be simpler than ours. It gets better with every message.</span><span class="l-ar">قل لـ Claude ما في مكانك، والأسلوب، ووقت النهار. لا تكتب أي code. Claude يكتب الصفحة كلها ويعرضها في معاينة بجانب المحادثة. إن رأيت الـ code فقط، اطلب منه أن يعرض المعاينة. نسختك الأولى ستكون أبسط من نسختنا، وتتحسن مع كل رسالة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste this, change the brackets</span><span class="l-ar">الصق هذا وغيّر ما بين الأقواس</span></span><button class="cpy" type="button">Copy</button></div><pre>Build me a 3D place I can explore, as one HTML file that runs in the browser. Use three.js.
+The place: [a small harbour town at Christmas: a stone square, a big lit tree in the middle,
+a cathedral, old houses with red roofs, boats on the sea, mountains behind].
+Style: [warm and cosy, like a detailed toy model town].
+Time: night, with a full moon.
+Let me drag to look around, and scroll or pinch to zoom. It must work on a phone too.
+Show it to me in the preview when it's ready.</pre></div><figure class="shot loop"><video poster="assets/claude-3d-village/village-build.jpg" autoplay muted loop playsinline preload="metadata" aria-label="An empty stone square, then the tree, the cathedral, the houses and the kiosks appear around it in daylight"><source src="assets/claude-3d-village/village-build.mp4" type="video/mp4"></video><figcaption>Our build: the square, then the town around it.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Fix one thing at a time</span><span class="l-ar">صلّح شيئًا واحدًا كل مرة</span></h2><p><span class="l-en">Say what's wrong in plain words, one fix per message. It works better than a list of ten.</span><span class="l-ar">قل ما الخطأ بكلام بسيط: الشجرة تطير، المكان معتم جدًا. تصليح واحد في كل رسالة أفضل من لائحة من عشرة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Fix prompt</span><span class="l-ar">أمر التصليح</span></span><button class="cpy" type="button">Copy</button></div><pre>Here's what's wrong in the preview: [the tree floats above the ground].
+Fix only that, keep everything else, and tell me in one line what you changed.</pre></div></div></div>
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Turn the lights on</span><span class="l-ar">شغّل الأضواء</span></h2><p><span class="l-en">This is the step that makes people stop scrolling. Ours has a Day button too, to see the town in sunlight.</span><span class="l-ar">هذه الخطوة التي توقف الناس عن التمرير. في نسختنا زر Day أيضًا، لترى البلدة في الشمس.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Lights prompt</span><span class="l-ar">أمر الأضواء</span></span><button class="cpy" type="button">Copy</button></div><pre>Now turn the lights on: string lights between the houses, bulbs all over the tree,
+glowing windows, light snow, and reflections on the wet stone and the sea.
+Add a Day button that switches to daytime and back.</pre></div><figure class="shot loop"><video poster="assets/claude-3d-village/village-lights.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The big tree glows with thousands of warm bulbs, snow falls, the cathedral is lit in purple behind it"><source src="assets/claude-3d-village/village-lights.mp4" type="video/mp4"></video><figcaption>Our tree, lights on.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Add Ride and Walk</span><span class="l-ar">أضف Ride وWalk</span></h2><p><span class="l-en">Now the place becomes something you can move through. Ride flies the camera behind Santa's sleigh. Walk puts you at eye level in the square. Test both on your phone, because that's where most people will open it.</span><span class="l-ar">الآن يصير المكان شيئًا تتحرك فيه. Ride يطير بالكاميرا خلف مزلجة بابا نويل. Walk يضعك على مستوى العين في الساحة. جرّب الاثنين على هاتفك، لأن أغلب الناس سيفتحونه هناك.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Ride and Walk prompt</span><span class="l-ar">أمر الركوب والمشي</span></span><button class="cpy" type="button">Copy</button></div><pre>Add 3 buttons at the bottom: Village, Ride, Walk.
+Village: the camera slowly circles the whole place.
+Ride: we fly behind Santa's sleigh and reindeer on a smooth loop over the town and the sea.
+Walk: I walk at eye level through the square. On a computer, arrow keys to move and drag to look.
+On a phone, drag to look and hold to walk forward. Don't let me walk through walls.</pre></div><figure class="shot loop"><video poster="assets/claude-3d-village/village-ride.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The camera flies behind Santa's sleigh and reindeer over the harbour, the lit tree and the market below"><source src="assets/claude-3d-village/village-ride.mp4" type="video/mp4"></video><figcaption>Ride with Santa, in our build.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Fill the market with your own kiosks</span><span class="l-ar">املأ السوق بأكشاكك أنت</span></h2><p><span class="l-en">The kiosks in our market were our own idea, not the real Batroun market's list. Put your own brand on yours, or names you make up. Keep other companies' logos off unless they say yes.</span><span class="l-ar">الأكشاك في سوقنا كانت فكرتنا، لا لائحة سوق البترون الحقيقي. ضع علامتك على أكشاكك، أو أسماء تخترعها. ولا تضع شعارات شركات أخرى إلا إذا وافقت.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Market prompt</span><span class="l-ar">أمر السوق</span></span><button class="cpy" type="button">Copy</button></div><pre>Fill the square with a Christmas market:
+[10] wooden kiosks with striped awnings and lights, a round sign on top of each,
+and someone behind every counter.
+Signs: [my shop's name], and made up names like [Zaatar Corner, Hot Chestnuts, Kaak Stand].
+Add people walking between the kiosks in winter coats and Santa hats.</pre></div><figure class="shot loop"><video poster="assets/claude-3d-village/village-walk.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Walking at eye level through the market lane, people in Santa hats pass wooden kiosks with striped awnings"><source src="assets/claude-3d-village/village-walk.mp4" type="video/mp4"></video><figcaption>Walk mode, in our market.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Save it and open it anywhere</span><span class="l-ar">احفظه وافتحه في أي مكان</span></h2><p><span class="l-en">When you like it, ask for the final file and download it from the preview. It's one file. Double click it and it opens in Chrome or Safari. Nothing to install. If the file loads the 3D code (three.js) from the web, it needs a connection to open. Want it offline? Ask Claude to put three.js inside the file. Use the same chat to change it later.</span><span class="l-ar">حين يعجبك، اطلب الملف النهائي ونزّله من المعاينة. هو ملف واحد. اضغط عليه مرتين فيفتح في Chrome أو Safari. لا تثبّت شيئًا. إن كان الملف يحمّل كود الـ 3D (three.js) من الويب، فهو يحتاج اتصالًا ليفتح. تريده بلا إنترنت؟ اطلب من Claude أن يضع three.js داخل الملف. واستعمل المحادثة نفسها لتغيّره لاحقًا.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Save prompt</span><span class="l-ar">أمر الحفظ</span></span><button class="cpy" type="button">Copy</button></div><pre>Give me the final version as one HTML file I can download
+and open in any browser. Then list the buttons it has and what each one does.</pre></div><figure class="shot loop"><video poster="assets/claude-3d-village/village-harbour.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The harbour at night: a lit boat on the water, the tree, the cathedral and the Ferris wheel behind, a full moon"><source src="assets/claude-3d-village/village-harbour.mp4" type="video/mp4"></video><figcaption>One file, one place.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  <div class="eyebrow"><span class="l-en">03 · Make it yours</span><span class="l-ar">03 · اجعله لك</span></div><h2><span class="l-en">6 prompts <span class="em">to copy.</span></span><span class="l-ar">6 أوامر <span class="em">للنسخ.</span></span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Build your own shop in 3D</span><span class="l-ar">ابنِ محلّك بالـ 3D</span><button class="cpy" type="button">Copy</button></h4><pre>Build a 3D version of my [restaurant / shop / office] that people can walk into, as one HTML file.
+What's inside: [the counter, 6 tables, the menu board, the window onto the street].
+Colours: [my brand colours]. Put my name on the sign above the door: [name].
+Add a Walk button and make it work on a phone.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Make it smooth on phones</span><span class="l-ar">خلّيه سلسًا على الهاتف</span><button class="cpy" type="button">Copy</button></h4><pre>This stutters on my phone. Keep how it looks on a computer,
+but on phones use fewer lights, fewer people and smaller shadows until it runs smoothly.
+Tell me what you cut.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Let it build itself</span><span class="l-ar">خلّيه يبني نفسه</span><button class="cpy" type="button">Copy</button></h4><pre>When the page opens, build the place in front of me:
+the ground first, then the houses rise, then the tree, then the kiosks,
+then the lights switch on one by one. About 10 seconds, then hand me the controls.
+Add a Rebuild button that plays it again.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Ready to film for a reel</span><span class="l-ar">جاهز للتصوير لريل</span><button class="cpy" type="button">Copy</button></h4><pre>Add a Film button that hides every button and text,
+then plays a smooth 25 second camera move:
+wide over the whole place, down into the square, past the tree, and out over the sea.
+Make it fill a tall 9:16 screen so I can screen record it for a reel.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Same town, new season</span><span class="l-ar">البلدة نفسها، بموسم جديد</span><button class="cpy" type="button">Copy</button></h4><pre>Keep this town and all the buttons.
+Change it to [summer at sunset]: no snow, [the beach full of people, boats out at sea, a market of fruit stalls].
+Show me both versions with a Season button.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Explain how it's built</span><span class="l-ar">اشرح كيف بُني</span><button class="cpy" type="button">Copy</button></h4><pre>Explain how this file is built in 5 short parts, in plain words, no code.
+For each part, give me one idea I could ask you to change next.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 10</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Build a 3D place you can walk through</span><span class="l-ar">ابنِ مكانًا بالـ 3D تمشي فيه</span></span><span>VILLAGE</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Start with the first prompt tonight. One message for the place, one for the lights, one for Ride and Walk. In our test those three took about 40 minutes, and the town was ready to send to anyone.</span><span class="l-ar">ابدأ بأول أمر الليلة. رسالة للمكان، ورسالة للأضواء، ورسالة لـ Ride وWalk. في تجربتنا أخذت الثلاثة نحو 40 دقيقة، وصارت البلدة جاهزة لترسلها لأي شخص.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li><span class="l-en">Idea from a 3D Christmas village reel by @neev_buildss on Instagram (Dec 2026)</span><span class="l-ar">الفكرة من ريل قرية ميلادية بالـ 3D لـ @neev_buildss على Instagram (ديسمبر 2026)</span></li><li><span class="l-en">Our Batroun build, the clips, the steps and every prompt are by Karemops.ai. The kiosks are our own idea and no brand took part</span><span class="l-ar">بناء البترون، والمقاطع، والخطوات، وكل الأوامر من Karemops.ai. الأكشاك فكرتنا ولم تشارك فيها أي علامة تجارية</span></li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 10</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
