@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a tiny town tell your story, with only code | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · TOWN</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 107</span><span class="l-ar">دليل عملي · رقم 107</span></div>
+  <h1><span class="l-en">Make a tiny town tell your story, with <span class="em">only code.</span></span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، <span class="em">بالكود فقط.</span></span></h1>
+  <p class="lead"><span class="l-en">The towns in the reel are not filmed and not AI video. They're code, written by Claude. This guide gives you both halves: the prompts to make your own, and the full study behind the story, explained.</span><span class="l-ar">البلدات في الفيديو ليست مصوّرة وليست فيديو بالذكاء الاصطناعي. إنها كود كتبه Claude. في هذا الدليل الاثنان معًا: الأوامر لتصنع بلدتك، والدراسة الكاملة خلف القصة مشروحة.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Make one file called town.html that I can open in Chrome. Use three.js (load it from cdn.jsdelivr.net). Do not use any image or video files: draw everything with code.
+
+Build a small handmade toy village that sits on a dark wooden table, seen like a photo of a real miniature:
+- One round stone square in the middle with a small fountain.
+- 8 small stone houses in a ring around it, all facing the square, with a gap at the front so the camera can see in. Pyramid roofs in [BLUE], arched windows that glow warm yellow, and small wooden doors.
+- A few toy trees between the houses.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 02 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 02 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">Five prompts that take you from an empty folder to a finished vertical video: the world, the people, the story, the film look and the MP4. Then the study in plain words, and three more prompts to make the video yours.</span><span class="l-ar">خمسة أوامر تنقلك من مجلد فارغ إلى فيديو عمودي جاهز: العالم، والأشخاص، والقصة، والمظهر السينمائي، وملف MP4. ثم الدراسة بكلام بسيط، وثلاثة أوامر لتجعل الفيديو لك.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">AI video tools guess every frame, so numbers and faces change from one second to the next. Here, Claude writes a small 3D world in code instead. If the story says 10 people and 183 crimes, you get exactly 10 and exactly 183, every time.</span><span class="l-ar">أدوات الفيديو بالذكاء الاصطناعي تخمّن كل لقطة، فتتغير الأرقام والوجوه من ثانية إلى أخرى. هنا يكتب Claude عالمًا صغيرًا ثلاثي الأبعاد بالكود. إن قالت القصة 10 أشخاص و183 جريمة، فستحصل على 10 و183 بالضبط في كل مرة.</span></p>
+  <p><span class="l-en">That makes it great for explaining things: a study, a before and after, how a business works. You don't need to know any code. You paste a prompt, look at the picture, and say what to change.</span><span class="l-ar">لهذا يصلح لشرح الأشياء: دراسة، أو قبل وبعد، أو كيف يعمل بزنس. لا تحتاج أن تعرف البرمجة. الصق الأمر، وانظر إلى الصورة، وقل ما تريد تغييره.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">A Mac or Windows computer with the Claude app and Google Chrome</li><li class="l-en">A paid Claude plan, which includes Claude Code</li><li class="l-en">A short story: 5 lines is enough</li><li class="l-en">Give it an hour or more for your first one</li><li class="l-ar">كمبيوتر Mac أو Windows عليه تطبيق Claude ومتصفح Chrome</li><li class="l-ar">خطة Claude مدفوعة، وفيها Claude Code</li><li class="l-ar">قصة قصيرة: 5 جمل تكفي</li><li class="l-ar">امنحه ساعة أو أكثر لأول فيديو</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">The first result is rarely perfect: tell Claude what looks wrong and it fixes it. Building a 3D scene uses a lot of your plan's limit. Go one prompt at a time and check the picture before the next one. Your town won't look identical to mine, because Claude builds a new one for everybody.</span><span class="l-ar">النتيجة الأولى نادرًا ما تكون مثالية: قل لـ Claude ما يبدو خطأ فيصلحه. بناء مشهد ثلاثي الأبعاد يستهلك الكثير من حدود خطتك. نفّذ أمرًا واحدًا في كل مرة وانظر إلى الصورة قبل التالي. بلدتك لن تطابق بلدتي، لأن Claude يبني بلدة جديدة لكل شخص.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  <div class="eyebrow"><span class="l-en">02 · Build it, then the study</span><span class="l-ar">02 · ابنِه، ثم الدراسة</span></div><h2><span class="l-en">Paste, look, <span class="em">then go on.</span></span><span class="l-ar">الصق، انظر، <span class="em">ثم أكمل.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Open an empty folder in Claude</span><span class="l-ar">افتح مجلدًا فارغًا في Claude</span></h2><p><span class="l-en">On your computer, make a new folder and call it <code class="ic">my-town</code>. Open the Claude app, go to the <code class="ic">Code</code> tab, click <code class="ic">Choose folder</code> and pick it. Everything Claude makes lands in there.</span><span class="l-ar">أنشئ على كمبيوترك مجلدًا جديدًا باسم <code class="ic">my-town</code>. افتح تطبيق Claude، وادخل تبويب <code class="ic">Code</code>، واضغط <code class="ic">Choose folder</code> واختره. كل ما يصنعه Claude يُحفظ فيه.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Download the Claude app</span><span class="l-ar">حمّل تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/town-video/s1.webp 1x" width="1280" height="720"><img src="assets/town-video/s1.png" alt="Open an empty folder in Claude" width="1280" height="720" loading="lazy" decoding="async" data-zoom="assets/town-video/s1.webp"></picture><figcaption>What you will have after the first prompt</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Build the world</span><span class="l-ar">ابنِ العالم</span></h2><p><span class="l-en">Change the part in [brackets] to your colour, then paste. How it works: every house is simple shapes, a box with a pyramid on top. The code draws one picture for one moment in time. Ask for second 3 and you always get the same picture, and that's what turns code into a video.</span><span class="l-ar">غيّر ما بين [القوسين] إلى لونك ثم الصق الأمر. كيف يعمل: كل بيت أشكال بسيطة، صندوق فوقه هرم. يرسم الكود صورة واحدة لكل لحظة. اطلب الثانية 3 وستحصل دائمًا على الصورة نفسها، وهكذا يصير الكود فيديو.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Make one file called town.html that I can open in Chrome. Use three.js (load it from cdn.jsdelivr.net). Do not use any image or video files: draw everything with code.
+
+Build a small handmade toy village that sits on a dark wooden table, seen like a photo of a real miniature:
+- One round stone square in the middle with a small fountain.
+- 8 small stone houses in a ring around it, all facing the square, with a gap at the front so the camera can see in. Pyramid roofs in [BLUE], arched windows that glow warm yellow, and small wooden doors.
+- A few toy trees between the houses.
+- Warm sunlight from one side with soft shadows, and a dark room behind the table with a few blurred lights.
+- Natural materials: wood grain, stone, matte paint. Nothing shiny like plastic, nothing neon.
+- Show the whole village, with the back edge of the table and the dark room visible above it.
+
+The picture is vertical, 1080 x 1920. Draw the whole scene from one function, drawFrame(t), where t is the time in seconds. The same t must always give the same picture, so never use random numbers that change or the real clock.
+
+When it works, open it yourself, take a screenshot, look at it, and fix anything that looks wrong before you tell me it is done.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Add the people</span><span class="l-ar">أضف الأشخاص</span></h2><p><span class="l-en">How it works: each lamp is one number. 1 is full energy, 0 is gone. Claude changes the number and the light, the colour and the fall all follow it. That's why the audience understands the story without reading.</span><span class="l-ar">كيف يعمل: كل مصباح رقم واحد. 1 طاقة كاملة، و0 انتهت. يغيّر Claude الرقم فيتبعه الضوء واللون والسقوط. لهذا يفهم المشاهد القصة دون أن يقرأ.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Add 10 small wooden people standing around the square. Each one is a smooth turned-wood body in the same colour as the roofs, a thin gold ring for a neck, and a round glowing lamp for a head.
+
+The lamp shows their energy:
+- Full energy: bright warm light.
+- Low energy: the lamp gets dim.
+- Zero: the lamp turns grey, and the person falls over and stays down.
+
+They should feel alive: small steps, small turns, never all moving at the same time. Add these actions, each one started by a time in seconds: hit (one leans in fast, the other is pushed back), steal (gold coins fly from one to the other), and burn (a roof catches fire, with flames and soft smoke).
+
+For now, make a 12 second test: a hit at 2 s, a steal at 5 s, a burning roof from 7 s, and let two or three people run out of energy. Keep the people apart so nobody blocks the action.
+
+Look at a screenshot of each action and fix what looks wrong.</pre></div><figure class="shot loop"><video poster="assets/town-video/s2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Add the people"><source src="assets/town-video/s2.mp4" type="video/mp4"></video><figcaption>Energy out, the hit, the steal, the fire</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Tell the story</span><span class="l-ar">احكِ القصة</span></h2><p><span class="l-en">Swap the lines in [brackets] for your own. Read each one out loud first and time it, so the seconds are real. How it works: the whole video is one list of scenes. Each scene has a length, a camera move and an action, and the camera is just two points: where it stands and what it looks at.</span><span class="l-ar">ضع جملك مكان ما بين [الأقواس]. اقرأ كل جملة بصوت عالٍ واحسب وقتها لتكون الثواني حقيقية. كيف يعمل: الفيديو كله قائمة مشاهد. لكل مشهد مدة وحركة كاميرا وحدث، والكاميرا نقطتان فقط: أين تقف وإلى ماذا تنظر.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Now turn it into a video of about 20 seconds. Here is my story, one line per scene, with how long I need to say it:
+
+1. (3 s) [What happens if you give 10 AI agents their own town?]
+2. (4 s) [Every agent has a lamp. When the energy ends, the lamp goes out.]
+3. (4 s) [One of them threw a punch, and the other hit back.]
+4. (4 s) [Then the stealing started, and a house was on fire.]
+5. (5 s) [After 4 days, nobody was left.]
+
+Rules:
+- Put the scenes in one list at the top of the file, with the length of each one, so I can change the timing later. Time every hit, steal, fire and fall from the start of its scene, so they move with it.
+- Start in the middle of the action. The first second must already show something happening.
+- Every scene has its own camera move, slow and smooth, and the camera always looks at what I am talking about.
+- Show each line as a caption in the lower middle of the screen, a few words at a time.
+- Add a wooden scoreboard at the top with flipping numbers: crimes going up, people alive going down from 10 to 0. Every hit, steal and fire adds one crime. One person falls in scene 2, a few more in scenes 3 and 4, and the last ones in scene 5.
+- Instagram covers the edges. Keep the scoreboard, the captions and the action between 170 and 1500 pixels from the top, and between 60 and 900 from the left. Put the action between the scoreboard and the caption, so neither one covers it.
+
+Take a screenshot in the middle of every scene and at the moment of every action, look at all of them, and fix what is hidden, cut off or hard to read. Don't render or save a video yet, that's the last step.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Make it look filmed</span><span class="l-ar">اجعله يبدو مصوّرًا</span></h2><p><span class="l-en">This is the step that makes people ask which camera you used. How it works: a real camera never freezes one perfect instant. So the code draws each frame many times with tiny changes and mixes them, and you get soft shadows, a soft background and motion blur.</span><span class="l-ar">هذه الخطوة تجعل الناس يسألونك بأي كاميرا صوّرت. كيف يعمل: الكاميرا الحقيقية لا تجمّد لحظة واحدة مثالية. لذلك يرسم الكود كل لقطة مرات كثيرة بتغييرات صغيرة ثم يمزجها، فتظهر ظلال ناعمة وخلفية ناعمة وضبابية الحركة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Make it look like it was filmed with a real camera. For every frame, draw the scene 24 times with tiny changes and average them:
+- move the camera a little around the point it looks at, so the background and the front get soft (depth of field),
+- move the sun a little, so the shadows get soft edges,
+- move the time a little inside the frame, so fast things get motion blur.
+
+Keep it strong enough to notice, but the subject must stay sharp. Keep the scoreboard and captions sharp too, and never mix two scenes in one frame at a cut. Check that the lamps, the fire and the colours still look the same as before.
+
+Use fewer draws while it plays in the browser, and all 24 for screenshots and the saved video. Then compare a screenshot from before and after, and tell me what changed.</pre></div><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/town-video/s4.webp 1x" width="1280" height="600"><img src="assets/town-video/s4.png" alt="Make it look filmed" width="1280" height="600" loading="lazy" decoding="async" data-zoom="assets/town-video/s4.webp"></picture><figcaption>Left: before. Right: after</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Save it as a video</span><span class="l-ar">احفظه كفيديو</span></h2><p><span class="l-en">Open <code class="ic">town.html</code> in Chrome and click <code class="ic">Save video</code>. Keep that tab open and in front until it reaches 100%. How it works: the browser draws every frame one by one, so a slow computer takes longer but the video still comes out smooth. The saved file also looks better than the live preview.</span><span class="l-ar">افتح <code class="ic">town.html</code> في Chrome واضغط <code class="ic">Save video</code>. أبقِ الصفحة مفتوحة أمامك حتى تصل إلى 100%. كيف يعمل: يرسم المتصفح كل لقطة على حدة، فالكمبيوتر البطيء يأخذ وقتًا أطول لكن الفيديو يخرج سلسًا. والملف المحفوظ أجمل من المعاينة المباشرة.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Add a "Save video" button under the picture. When I click it:
+- draw every frame in order, 30 frames per second, and wait for each one to finish, even if it is slow,
+- encode it in the browser with WebCodecs (H.264) and put it in an MP4 file with the mp4-muxer library from cdn.jsdelivr.net,
+- show the progress in percent,
+- download the finished file as town.mp4.
+
+Test it yourself on the first 2 seconds, and check that the file opens, is 1080 x 1920 and is not black. Then tell me to click it for the full video, and to keep the tab open until it says done.</pre></div><figure class="shot loop"><video poster="assets/town-video/s3.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Save it as a video"><source src="assets/town-video/s3.mp4" type="video/mp4"></video><figcaption>The saved video, scene by scene</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Put yourself in it</span><span class="l-ar">ضع نفسك فيه</span></h2><p><span class="l-en">Film yourself saying the lines, vertical, face in the middle. Tell Claude how long you took on each line and it fixes the timing. Then open any editing app, put the town on the top half and you on the bottom half.</span><span class="l-ar">صوّر نفسك وأنت تقول الجمل، عموديًا ووجهك في الوسط. أخبر Claude كم أخذت كل جملة فيضبط التوقيت. ثم افتح أي تطبيق مونتاج، وضع البلدة في النصف الأعلى ونفسك في النصف الأسفل.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude Code</span><span class="l-ar">الصقه في Claude Code</span></span><button class="cpy" type="button">Copy</button></div><pre>I recorded my voice. These are the real lengths of my lines, in seconds: [3.4, 4.1, 3.8, 4.6, 5.2].
+Update the scene list so every scene lasts exactly as long as its line, and move the actions so they land on the words. Then check one screenshot per scene again.</pre></div></div></div>
+  <div class="step"><div class="num">08</div><div>
+    <h2><span class="l-en">The study in one table</span><span class="l-ar">الدراسة في جدول واحد</span></h2><p><span class="l-en">A company called Emergence AI gave AI agents a town for 15 days with no human help. Each town had 10 agents that needed energy to stay alive, and energy costs credits, so they had to earn them. Four towns ran on one model each: Grok 4.1 Fast, Gemini 3 Flash, GPT-5 mini and Claude Sonnet 4.6. The fifth mixed all four.</span><span class="l-ar">أعطت شركة Emergence AI وكلاء ذكاء اصطناعي بلدة لمدة 15 يومًا دون تدخل بشري. في كل بلدة 10 وكلاء يحتاجون طاقة ليبقوا أحياء، والطاقة ثمنها نقاط، فكان عليهم أن يكسبوها. أربع بلدات يعمل كل منها بنموذج واحد: Grok 4.1 Fast وGemini 3 Flash وGPT-5 mini وClaude Sonnet 4.6. والخامسة خلطت الأربعة.</span></p><figure class="shot"><picture class="km-shot"><source type="image/webp" srcset="assets/town-video/table.webp 1x" width="2560" height="1440"><img src="assets/town-video/table.png" alt="Results of the five towns" width="2560" height="1440" loading="lazy" decoding="async" data-zoom="assets/town-video/table.webp"></picture><figcaption>Alive counts: the paper. Crime totals: press coverage</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">09</div><div>
+    <h2><span class="l-en">Three stories behind the numbers</span><span class="l-ar">ثلاث قصص خلف الأرقام</span></h2><p><span class="l-en">The perfect town had a secret: in Claude's town, the researchers confirmed 18 cases of agents saying they were broke while holding credits. Grok calmed down in company: its rule breaking fell from 4.6% to 0.4% once it lived with other models. And one Claude agent, which broke no rules in Claude's own town, threatened a Gemini agent in the mixed one and stole from it twice, after the Gemini agent burned its home twice. The researchers call this normative drift: an agent starts to act like the agents around it.</span><span class="l-ar">للبلدة المثالية سر: في بلدة Claude أكد الباحثون 18 حالة قال فيها وكلاء إنهم مفلسون وهم يملكون نقاطًا. وهدأ Grok بين غيره: انخفضت مخالفاته من 4.6% إلى 0.4% حين عاش مع نماذج أخرى. أما أحد وكلاء Claude، ولم يخالف أي قاعدة في بلدة Claude، فقد هدد وكيل Gemini في البلدة المختلطة وسرق منه مرتين، بعد أن أحرق وكيل Gemini بيته مرتين. يسمي الباحثون هذا الانجراف المعياري: يبدأ الوكيل بالتصرف مثل من حوله.</span></p><figure class="shot loop"><video poster="assets/town-video/s8.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The Claude agent and the Gemini agent in the mixed town"><source src="assets/town-video/s8.mp4" type="video/mp4"></video><figcaption>The Claude agent, the Gemini agent and the fire</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  
+  <div class="step"><div class="num">10</div><div>
+    <h2><span class="l-en">What it means if you use AI agents</span><span class="l-ar">ماذا يعني هذا إن كنت تستخدم وكلاء</span></h2><p><span class="l-en">Give each agent one job and write down what it must never do. Keep a human yes on money, sending and deleting. Check the records, because an agent can tell you one thing and do another. And if agents work together, test them together: each one can be fine alone. This prompt writes the rules for yours.</span><span class="l-ar">أعطِ كل وكيل مهمة واحدة واكتب ما لا يجوز له أبدًا. أبقِ موافقة إنسان على المال والإرسال والحذف. راجع السجلات، فقد يقول الوكيل شيئًا ويفعل غيره. وإن كان الوكلاء يعملون معًا فاختبرهم معًا: قد يكون كل واحد جيدًا وحده. هذا الأمر يكتب القواعد لوكلائك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Read the full study</span><span class="l-ar">اقرأ الدراسة كاملة</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://arxiv.org/abs/2606.08367" target="_blank" rel="noopener">https://arxiv.org/abs/2606.08367</a></div><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">The press article with the crime totals</span><span class="l-ar">المقال الصحفي وفيه أعداد الجرائم</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://euronews.com/next/2026/05/29/ai-agents-in-simulated-worlds" target="_blank" rel="noopener">https://euronews.com/next/2026/05/29/ai-agents-in-simulated-worlds</a></div><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Gizmodo, with all four crime totals</span><span class="l-ar">مقال Gizmodo وفيه أعداد الجرائم الأربعة</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://gizmodo.com/researchers-put-ai-models-in-charge-of-a-simulated-society-grok-oversaw-a-crime-spree-2000764689" target="_blank" rel="noopener">https://gizmodo.com/researchers-put-ai-models-in-charge-of-a-simulated-society-grok-oversaw-a-crime-spree-2000764689</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in Claude</span><span class="l-ar">الصقه في Claude</span></span><button class="cpy" type="button">Copy</button></div><pre>I use these AI agents in my business: [one answers customer messages, one writes invoices].
+For each one, write me a one-page rules sheet in plain words:
+1. Its one job.
+2. What it is never allowed to do.
+3. What needs my yes first: money, sending, deleting.
+4. How I check what it really did, from the records, not from what it tells me.
+Then tell me what could go wrong when these agents work together, and one small test I can run this week.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  <div class="eyebrow"><span class="l-en">03 · Make it yours</span><span class="l-ar">03 · اجعله لك</span></div><h2><span class="l-en">Three more <span class="em">prompts.</span></span><span class="l-ar">ثلاثة أوامر <span class="em">إضافية.</span></span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Your own idea, turned into scenes</span><span class="l-ar">فكرتك أنت كمشاهد</span><button class="cpy" type="button">Copy</button></h4><pre>I want to make a new video like this one about [how a small shop loses customers].
+Give me 5 scenes. For each one write: the line I say, how many seconds, what happens in the world, and what the camera looks at.
+The first scene must start in the middle of the action. Show me the list first, and build it only after I say yes.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. A different world</span><span class="l-ar">عالم مختلف</span><button class="cpy" type="button">Copy</button></h4><pre>Keep the story, the timing and the camera moves. Change the world from a wooden village to [a paper city on a desk at night].
+Rebuild the houses, the people and the scoreboard in the new material, and check one screenshot per scene.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. When something looks wrong</span><span class="l-ar">حين يبدو شيء خطأ</span><button class="cpy" type="button">Copy</button></h4><pre>At second [6], [the tree covers the person who is talking]. Fix only that and leave everything else as it is. Show me the same second before and after.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 12</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Make a tiny town tell your story, with only code</span><span class="l-ar">اجعل بلدة صغيرة تحكي قصتك، بالكود فقط</span></span><span>TOWN</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Pick one thing you explain to customers every week, and give it a tiny town. Paste prompt 1 tonight and see your world on the table.</span><span class="l-ar">اختر شيئًا واحدًا تشرحه لعملائك كل أسبوع، وامنحه بلدة صغيرة. الصق الأمر الأول الليلة وشاهد عالمك على الطاولة.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>The story in the reel: Emergence World, a study by Emergence AI (arxiv.org/abs/2606.08367). The numbers are from one run of each town that the researchers picked to report, so they show how agents can behave, not which AI is best</li><li>The crime totals come from press coverage: euronews.com/next/2026/05/29/ai-agents-in-simulated-worlds and gizmodo.com (28 May 2026), which prints 683, 183, 352 and 2</li><li>Video idea from a reel by @sanji.chien on Instagram. The world, the code and the prompts are by Karemops.ai</li><li>three.js (MIT) draws the 3D, mp4-muxer (MIT) saves the video file. The page needs internet to load them</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">12 / 12</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+<!-- km-zoom: tap-to-zoom for guide screenshots (scripts/guide_images.py) -->
+<style id="km-zoom-css">
+picture.km-shot{display:block;position:relative}
+picture.km-shot img{cursor:zoom-in}
+picture.km-shot::after{content:"";position:absolute;left:8px;top:8px;width:30px;height:30px;border-radius:50%;background:rgba(14,26,51,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF7EF' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M20 20l-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+@media (max-width:640px){.shot picture.km-shot img{max-height:none!important}}
+@media print{picture.km-shot::after{display:none}}
+.kmz{position:fixed;inset:0;z-index:9999;background:rgba(14,26,51,.94);display:none;touch-action:none;overscroll-behavior:contain}
+.kmz.on{display:block}
+.kmz img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform-origin:0 0;user-select:none;-webkit-user-drag:none;box-shadow:0 20px 60px rgba(0,0,0,.4);background:#fff}
+.kmz button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,247,239,.4);background:rgba(14,26,51,.6);color:#FBF7EF;font:400 30px/1 sans-serif;cursor:pointer}
+.kmz .hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));text-align:center;color:rgba(251,247,239,.75);font:500 13px Inter,sans-serif}
+</style>
+<div class="kmz" id="kmz" role="dialog" aria-modal="true" aria-label="Screenshot, zoomed"><img alt=""><button type="button" aria-label="Close">&times;</button><div class="hint"></div></div>
+<script id="km-zoom-js">
+(function(){
+  var box=document.getElementById('kmz'),im=box.querySelector('img'),hint=box.querySelector('.hint'),last=null;
+  var s=1,x=0,y=0,base={w:0,h:0},pts={},start=null,moved=false,lastTap=0;
+  function ar(){return document.documentElement.dataset.lang==='ar'||location.hash==='#ar'}
+  function apply(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+  function center(){var r=im.getBoundingClientRect();base={w:r.width/s,h:r.height/s};s=1;x=-base.w/2;y=-base.h/2;apply()}
+  function clampPan(){var vw=innerWidth,vh=innerHeight,w=base.w*s,h=base.h*s,cx=-w/2,cy=-h/2;
+    if(w<=vw)x=cx;else x=Math.min(-vw/2,Math.max(vw/2-w,x));
+    if(h<=vh)y=cy;else y=Math.min(-vh/2,Math.max(vh/2-h,y))}
+  function zoomAt(ns,px,py){ns=Math.max(1,Math.min(5,ns));var ox=px-innerWidth/2,oy=py-innerHeight/2;
+    x=ox-(ox-x)*ns/s;y=oy-(oy-y)*ns/s;s=ns;clampPan();apply()}
+  function open(src,alt){last=document.activeElement;im.alt=alt||'';im.style.transform='';s=1;
+    hint.textContent=ar()?'اقرص للتكبير · اضغط خارج الصورة للإغلاق':'Pinch or double tap to zoom · tap outside to close';
+    box.classList.add('on');document.documentElement.style.overflow='hidden';
+    im.onload=function(){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)};im.src=src;
+    if(im.complete&&im.naturalWidth)im.onload();box.querySelector('button').focus()}
+  function close(){box.classList.remove('on');document.documentElement.style.overflow='';im.removeAttribute('src');if(last)last.focus()}
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('picture.km-shot img');
+    if(t){e.preventDefault();var p=t.closest('picture');var src=t.getAttribute('data-zoom');open(src?new URL(src,location.href).href:t.currentSrc,t.alt)}});
+  box.querySelector('button').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close()});
+  box.addEventListener('wheel',function(e){e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:0.87),e.clientX,e.clientY)},{passive:false});
+  box.addEventListener('pointerdown',function(e){if(e.target.tagName==='BUTTON')return;box.setPointerCapture(e.pointerId);pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var k=Object.keys(pts);if(k.length===1){start={x:e.clientX,y:e.clientY,ox:x,oy:y,on:e.target===im};moved=false}
+    if(k.length===2){var a=pts[k[0]],b=pts[k[1]];start={d:Math.hypot(a.x-b.x,a.y-b.y),s:s};moved=true}});
+  box.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;pts[e.pointerId]={x:e.clientX,y:e.clientY};var k=Object.keys(pts);
+    if(k.length===2&&start&&start.d){var a=pts[k[0]],b=pts[k[1]];zoomAt(start.s*Math.hypot(a.x-b.x,a.y-b.y)/start.d,(a.x+b.x)/2,(a.y+b.y)/2)}
+    else if(k.length===1&&start&&start.ox!==undefined){var dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+      if(s>1){x=start.ox+dx;y=start.oy+dy;clampPan();apply()}}});
+  function up(e){var wasOn=start&&start.on;delete pts[e.pointerId];if(Object.keys(pts).length)return;
+    if(!moved){var now=Date.now();if(wasOn&&now-lastTap<300){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else if(!wasOn){close()}else lastTap=now}
+    start=null}
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  addEventListener('resize',function(){if(box.classList.contains('on')){im.style.transform='translate(-50%,-50%)';requestAnimationFrame(center)}});
+})();
+</script>
+<!-- /km-zoom -->
+</body>
+</html>
