@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The new rules for Claude | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+<style>.bef{font-family:var(--mono);font-size:11.5px;line-height:1.55;color:var(--muted);background:var(--paper);border-bottom:1px dashed var(--line);padding:10px 16px;white-space:pre-wrap;text-decoration:line-through;text-decoration-color:rgba(74,68,56,.55)}.bef b,.aft{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;display:block;margin-bottom:3px}.bef b{color:var(--muted)}.aft{color:var(--blue);padding:10px 16px 0}</style></head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · RULES</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 102</span><span class="l-ar">دليل عملي · رقم 102</span></div>
+  <h1><span class="l-en">The new rules for <span class="em">Claude.</span></span><span class="l-ar">القواعد الجديدة لـ <span class="em">Claude.</span></span></h1>
+  <p class="lead"><span class="l-en">All the rules from Anthropic's 8 December post: what to stop writing in your prompts, and what to write instead. Every rule with a before and after you can copy.</span><span class="l-ar">كل القواعد من مقالة Anthropic في 8 ديسمبر: ما تتوقف عن كتابته في أوامرك، وما تكتبه بدلًا منه. كل قاعدة مع قبل وبعد تنسخه.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><div class="bef"><b>Stop writing</b>Double check your work before you answer. Then check it again.</div><div class="aft">Write this</div><pre>You're done when [the quote has every item, the total adds up, and the delivery date is in it]. Check against that list once, at the end.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 01 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 01 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">8 rules, each with the old line and the new line, then 6 prompts that clean up the instructions you already use. Every prompt in a Copy box.</span><span class="l-ar">8 قواعد، كل واحدة بالسطر القديم والسطر الجديد، ثم 6 أوامر تنظّف التعليمات التي تستعملها. كل أمر في مربع نسخ.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">On 8 December 2026 Anthropic published a post on the habits we all put in our prompts. Many were fixes for older models. With today's Claude, a lot of them only add cost.</span><span class="l-ar">في 8 ديسمبر 2026 نشرت Anthropic مقالة عن العادات التي نضعها كلنا في أوامرنا. كثير منها كان حلولًا للنماذج القديمة. ومع Claude اليوم، كثير منها يزيد التكلفة فقط.</span></p>
+  <p><span class="l-en">They tested these habits on a small support desk benchmark they built. Telling Claude to double check added about 23% cost. A reviewer on every step added about 89%. Neither made the answers better.</span><span class="l-ar">اختبروا هذه العادات على اختبار مكتب دعم صغير صنعوه. طلب "تأكد مرة ثانية" زاد التكلفة نحو 23%. ومراجع على كل خطوة زادها نحو 89%. ولم يحسّن أيٌّ منهما الأجوبة.</span></p>
+  <p><span class="l-en">These numbers come from that one test, not from every task. Anthropic says to try the changes on your own work and compare. That's what the prompts at the end are for.</span><span class="l-ar">هذه الأرقام من ذلك الاختبار وحده، لا من كل مهمة. Anthropic تقول جرّب التغييرات على شغلك وقارن. ولهذا الأوامر في الآخر.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">Any Claude plan, on claude.ai or in the Claude app</li><li class="l-en">The prompt or Project instructions you use most</li><li class="l-en">10 minutes</li><li class="l-ar">أي خطة Claude، على claude.ai أو في تطبيق Claude</li><li class="l-ar">الأمر أو تعليمات الـ Project التي تستعملها أكثر</li><li class="l-ar">10 دقائق</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Keep every line about approvals: before anything is sent, paid or deleted, Claude still asks you. These rules remove extra work, not your safety checks.</span><span class="l-ar">خلِّ كل سطر عن الموافقات: قبل أن يُرسل أو يُدفع أو يُحذف أي شيء، Claude يسألك. هذه القواعد تحذف الشغل الزائد، لا فحوص الأمان.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The rules</span><span class="l-ar">02 · القواعد</span></div><h2><span class="l-en">Stop writing this. <span class="em">Write this.</span></span><span class="l-ar">توقف عن هذا. <span class="em">اكتب هذا.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Rule 1: drop "double check"</span><span class="l-ar">القاعدة 1: احذف "تأكد مرة ثانية"</span></h2><p><span class="l-en">Old models said a job was done without checking it, so we all added "double check your work". Opus 5 and later check their own work without being asked. In Anthropic's test, a line telling Claude to look an order up again after every refund cost about 23% more per ticket, with no better results. Give it a finish line instead, and check once at the end.</span><span class="l-ar">النماذج القديمة كانت تنهي المهمة دون تحقق، فصرنا نكتب "تأكد من شغلك مرة ثانية". Opus 5 وما بعده يتحقق دون أن تطلب. في اختبار Anthropic، سطر يطلب من Claude أن يراجع الطلب مرة ثانية بعد كل استرجاع رفع التكلفة نحو 23% لكل تذكرة، دون نتيجة أفضل. أعطه خط نهاية بدلًا من ذلك، وتحقق مرة واحدة في الآخر.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Read Anthropic's post</span><span class="l-ar">اقرأ مقالة Anthropic</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.dev/blog/unhobbling-agent-harnesses/" target="_blank" rel="noopener">https://claude.dev/blog/unhobbling-agent-harnesses/</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>Double check your work before you answer. Then check it again.</div><div class="aft">Write this</div><pre>You're done when [the quote has every item, the total adds up, and the delivery date is in it]. Check against that list once, at the end.</pre></div></div></div>
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Rule 2: no reviewer on every step</span><span class="l-ar">القاعدة 2: لا مراجع على كل خطوة</span></h2><p><span class="l-en">Some setups have a second Claude, or a person, check every single step. In Anthropic's test, a reviewer on every action raised the cost per ticket by about 89%, and accuracy did not go up. Keep one review, on the finished work.</span><span class="l-ar">بعض الإعدادات تجعل Claude ثانيًا، أو شخصًا، يراجع كل خطوة. في اختبار Anthropic، مراجع على كل خطوة رفع التكلفة لكل تذكرة نحو 89%، ولم تتحسن الدقة. خلِّ مراجعة واحدة، على الشغل الجاهز.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>After each step, stop and review it before you go to the next one.</div><div class="aft">Write this</div><pre>Do the whole task. When it's finished, review it once against the finish line above and fix what fails.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Rule 3: goal, why, done</span><span class="l-ar">القاعدة 3: الهدف، السبب، والانتهاء</span></h2><p><span class="l-en">Long step by step scripts made sense for older models. Now Claude often finds a shorter path than the one you wrote. Anthropic cut over 80% of Claude Code's own system prompt for Opus 5 and Fable 5, with no measurable loss on its coding tests. Give Claude the goal, why it matters and what done looks like. Keep a step only when its order really matters.</span><span class="l-ar">السكربتات الطويلة خطوة بخطوة كانت منطقية للنماذج القديمة. اليوم Claude غالبًا يجد طريقًا أقصر من الذي كتبته. Anthropic حذفت أكثر من 80% من تعليمات Claude Code نفسه مع Opus 5 وFable 5، دون خسارة تُقاس في اختبارات البرمجة. أعطِ Claude الهدف، ولماذا يهمّ، وكيف يبدو الانتهاء. خلِّ الخطوة فقط إذا كان ترتيبها مهمًا فعلًا.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>Step 1: read the email. Step 2: find the order. Step 3: write a reply. Step 4: make it friendly. Step 5: add a sign off.</div><div class="aft">Write this</div><pre>Goal: reply to this customer so they stay a customer.
+Why: they've ordered from us [3] times and this delay is our fault.
+Done: one short reply that says sorry, gives the new date, and offers [free delivery]. Nothing is sent until I approve it.</pre></div></div></div>
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Rule 4: no IMPORTANT, MUST, CRITICAL</span><span class="l-ar">القاعدة 4: لا IMPORTANT ولا MUST ولا CRITICAL</span></h2><p><span class="l-en">Capital letters and "be extra careful" don't make Claude smarter. They make it do extra work you didn't ask for. In Anthropic's test, "be extra careful on every ticket" made Claude add a check on refund tickets and cost about 11% more. Say the rule once, in plain words, with the reason.</span><span class="l-ar">الأحرف الكبيرة و"كن حذرًا جدًا" لا تجعل Claude أذكى. تجعله يقوم بشغل إضافي لم تطلبه. في اختبار Anthropic، جملة "be extra careful on every ticket" جعلت Claude يضيف فحصًا على تذاكر الاسترجاع ورفعت التكلفة نحو 11%. قل القاعدة مرة واحدة، بكلام بسيط، مع السبب.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>IMPORTANT: you MUST NEVER mention prices. This is CRITICAL. Be extra careful.</div><div class="aft">Write this</div><pre>Don't mention prices in this reply, because they change every week and the sales team sends them.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Rule 5: turn up effort, not instructions</span><span class="l-ar">القاعدة 5: ارفع الجهد، لا التعليمات</span></h2><p><span class="l-en">When an answer looks shallow, most of us add more lines to the prompt. Anthropic says to try a higher effort setting first. Old tricks like "think step by step" or "write out your reasoning" are not needed now, because Claude thinks before it answers. If your plan shows an effort or thinking setting, raise it before you rewrite anything.</span><span class="l-ar">حين يبدو الجواب سطحيًا، أغلبنا يضيف أسطرًا للأمر. Anthropic تقول جرّب إعداد جهد أعلى أولًا. الحيل القديمة مثل "فكّر خطوة بخطوة" أو "اكتب طريقة تفكيرك" لم تعد لازمة، لأن Claude يفكر قبل أن يجيب. إن كانت خطتك تظهر إعداد الجهد أو التفكير، ارفعه قبل أن تعيد كتابة أي شيء.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>Think step by step. Write out all your reasoning in &lt;thinking&gt; tags first. Be very thorough.</div><div class="aft">Write this</div><pre>[Raise the effort setting, then send only the task.]
+Compare these 3 suppliers for my [bakery] and tell me which one to call first, and why.</pre></div></div></div>
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Rule 6: tell it the real time or budget</span><span class="l-ar">القاعدة 6: قل له الوقت أو الميزانية الحقيقية</span></h2><p><span class="l-en">Claude plans around the limits it can see. In Anthropic's test, with a budget that was too small, it finished only 41% of the late tickets in a shift. With a budget that fit the work, it finished all of them. So tell it the real limit, and whether to go fast or use the time you have.</span><span class="l-ar">Claude يخطط حسب الحدود التي يراها. في اختبار Anthropic، بميزانية صغيرة جدًا، أنهى 41% فقط من آخر التذاكر في الوردية. وبميزانية على قدر الشغل، أنهاها كلها. فقل له الحد الحقيقي، وهل يستعجل أم يستعمل الوقت الذي عندك.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>Be as quick as possible. Keep it short.</div><div class="aft">Write this</div><pre>I have [20 minutes] before my meeting. Give me the best version you can in that time. If something won't fit, tell me what you left out.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Rule 7: don't force it to split the work</span><span class="l-ar">القاعدة 7: لا تجبره أن يقسّم الشغل</span></h2><p><span class="l-en">This one is for anyone running Claude Code or agents. A rule that says "always hand research to a specialist" made Claude pay twice, because it often looked the same thing up again. In Anthropic's test it cost about 55% more. In several company setups they saw, one agent using skills often beat a fixed team of specialist agents. Say when splitting the work is worth it, and let Claude decide.</span><span class="l-ar">هذه لمن يشغّل Claude Code أو agents. قاعدة تقول "سلّم البحث دائمًا لمختص" جعلت Claude يدفع مرتين، لأنه غالبًا بحث عن الشيء نفسه مرة ثانية. في اختبار Anthropic رفعت التكلفة نحو 55%. وفي عدة إعدادات لشركات رأوها، agent واحد يستعمل skills تفوّق غالبًا على فريق ثابت من agents مختصين. قل متى يستحق تقسيم الشغل، واترك Claude يقرر.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>Always send research to the research agent. Always send writing to the writing agent.</div><div class="aft">Write this</div><pre>Use a sub-agent only when a part of the job is big and doesn't need the rest of this chat, like reading [50 reviews]. Otherwise do it yourself.</pre></div></div></div>
+  <div class="step"><div class="num">08</div><div>
+    <h2><span class="l-en">Rule 8: clean out old rules</span><span class="l-ar">القاعدة 8: نظّف القواعد القديمة</span></h2><p><span class="l-en">Most of us have Project instructions or a CLAUDE.md file that grew for months. Some lines were fixes for problems older models had. Delete the ones you can't explain. For each rule you keep, say when it applies and why. If you use Claude Code, Anthropic added a check for this: type /doctor prompt-audit in a session and it looks at your CLAUDE.md and skills for these habits.</span><span class="l-ar">أغلبنا عنده تعليمات Project أو ملف CLAUDE.md كبر على مدى أشهر. بعض الأسطر كانت حلولًا لمشاكل النماذج القديمة. احذف ما لا تستطيع أن تشرح سببه. ولكل قاعدة تبقيها، قل متى تنطبق ولماذا. وإن كنت تستعمل Claude Code، أضافت Anthropic فحصًا لهذا: اكتب /doctor prompt-audit في الجلسة فيراجع CLAUDE.md والـ skills بحثًا عن هذه العادات.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Old line, new line</span><span class="l-ar">السطر القديم، والسطر الجديد</span></span><button class="cpy" type="button">Copy</button></div><div class="bef"><b>Stop writing</b>Always use bullet points.</div><div class="aft">Write this</div><pre>Use bullet points when you list 3 or more options, because I read these on my phone. Write normal sentences everywhere else.</pre></div></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  <div class="eyebrow"><span class="l-en">03 · Clean up yours</span><span class="l-ar">03 · نظّف أوامرك</span></div><h2><span class="l-en">6 prompts <span class="em">to copy.</span></span><span class="l-ar">6 أوامر <span class="em">للنسخ.</span></span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Check my instructions against the rules</span><span class="l-ar">راجع تعليماتي حسب القواعد</span><button class="cpy" type="button">Copy</button></h4><pre>Here are the instructions I give Claude: [paste your Project instructions or your usual prompt].
+Find every line that does one of these: asks you to double check, adds a review after every step, scripts steps whose order doesn't matter, uses IMPORTANT / MUST / CRITICAL, asks you to write out your reasoning, forces you to split work, or hides the real time limit.
+For each one, show the line, say which habit it is, and write the new line. Then give me the full cleaned version.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Rewrite one prompt the new way</span><span class="l-ar">أعد كتابة أمر واحد بالطريقة الجديدة</span><button class="cpy" type="button">Copy</button></h4><pre>Rewrite this prompt so it gives you the goal, why it matters, and what done looks like, in under 8 lines. Keep a step only if its order matters. Keep any line about approvals.
+My prompt: [paste it]</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Build a finish line</span><span class="l-ar">اصنع خط نهاية</span><button class="cpy" type="button">Copy</button></h4><pre>I want you to [the task]. Before you start, ask me 3 questions so we can agree what done looks like. Then write that finish line as a short checklist, do the task, and check the result against the checklist once, at the end.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Say the limit</span><span class="l-ar">قل الحد</span><button class="cpy" type="button">Copy</button></h4><pre>I have [30 minutes / one page / a budget of $200] for this. Plan around it. If the best answer doesn't fit, give me the version that fits and list what you cut.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Keep the approvals</span><span class="l-ar">خلِّ الموافقات</span><button class="cpy" type="button">Copy</button></h4><pre>Work on this without stopping to ask me small questions. The only times you stop and ask are: before anything is sent to a customer, and before anything costs money. Here's the task: [the task].</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">Explain every rule you keep</span><span class="l-ar">اشرح كل قاعدة تبقيها</span><button class="cpy" type="button">Copy</button></h4><pre>Here's my rules list: [paste it]. For each rule, tell me when it applies and why, in one line. Mark any rule you can't find a reason for, so I can decide if I still need it.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 08</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">The new rules for Claude</span><span class="l-ar">القواعد الجديدة لـ Claude</span></span><span>RULES</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Open the prompt you use most, run the first prompt in section 03 on it, and use the cleaned version for a week. Fewer lines, less cost, same result.</span><span class="l-ar">افتح الأمر الذي تستعمله أكثر، شغّل أول أمر في القسم 03 عليه، واستعمل النسخة النظيفة أسبوعًا. أسطر أقل، تكلفة أقل، والنتيجة نفسها.</span></p>
+  
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li><span class="l-en">Rules and numbers from Anthropic's post "Unhobbling agent harnesses" by Lance Martin, 8 Dec 2026 (claude.dev). The numbers come from Anthropic's own toy support desk benchmark</span><span class="l-ar">القواعد والأرقام من مقالة Anthropic "Unhobbling agent harnesses" لـ Lance Martin، 8 ديسمبر 2026 (claude.dev). الأرقام من اختبار مكتب دعم تجريبي صغير صنعته Anthropic</span></li><li><span class="l-en">The before and after lines and the prompts are written by Karemops.ai for this guide</span><span class="l-ar">أسطر قبل وبعد والأوامر كتبتها Karemops.ai لهذا الدليل</span></li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 08</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
