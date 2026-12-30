@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code studies any competitor | Karemops.ai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#E7E0D2; --paper:#FBF7EF; --white:#FFFFFF; --ink:#1A1714; --navy:#0E1A33; --muted:#4A4438; --line:#E4DACA;
+  --blue:#0866FF; --blue-soft:#EAF2FF; --blue-line:#C9DCFF; --code:#F6F0E4; --cream:#F2EAD9; --brass:#B08D57;
+  --repp:repeating-linear-gradient(135deg,#0E1A33 0 11px,#0866FF 11px 17px,#0E1A33 17px 28px,#FBF7EF 28px 30px);
+  --sans:'Inter',-apple-system,'Segoe UI',sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+  --mono:'JetBrains Mono','SF Mono',Menlo,monospace; --arab:'IBM Plex Sans Arabic','Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--canvas);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body{padding:40px 0}
+.page{width:8.5in;height:11in;margin:0 auto 28px;background:var(--paper);padding:0.65in 0.75in 0.6in;position:relative;
+  overflow:hidden;box-shadow:0 1px 2px rgba(14,26,51,.06),0 12px 40px rgba(14,26,51,.10);display:flex;flex-direction:column}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:12px;border-bottom:1px solid var(--brass);margin-bottom:34px}
+.run b{color:var(--blue);letter-spacing:.02em;text-transform:none;font-size:12px}
+.foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--brass);display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.foot .n{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+h1{font-family:var(--serif);font-weight:600;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-wrap:balance}
+h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+h4{font-weight:700;font-size:15px;margin:22px 0 8px}
+.em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--blue);letter-spacing:0}
+p{font-size:14px;line-height:1.65;margin-bottom:12px}
+.lead{font-size:16.5px;line-height:1.6;color:var(--muted);max-width:5.6in}
+ul{list-style:none;margin:6px 0}
+ul li{font-size:14px;line-height:1.55;padding:6px 0 6px 20px;position:relative}
+ul li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;background:var(--blue);border-radius:1.5px}
+pre{font-family:var(--mono);font-size:12px;line-height:1.6;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:8px;padding:14px 16px;white-space:pre-wrap;word-break:break-word;color:var(--ink);margin:10px 0 4px}
+.callout{background:var(--cream);border:0;border-top:1.5px solid var(--brass);border-radius:0;padding:14px 18px;font-size:13.5px;line-height:1.6;margin-top:22px}
+.callout strong{color:var(--navy);margin-inline-end:4px}
+.muted{color:var(--muted)}
+/* cover */
+.cover .brandrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:46px}
+.wordmark{font-weight:800;font-size:17px;letter-spacing:-.01em;color:var(--navy)} .wordmark i{font-style:normal;color:var(--blue)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--blue-line);color:var(--blue);background:var(--white);padding:6px 11px;border-radius:999px}
+.cover h1{margin-bottom:18px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.stage{margin:auto 0;min-height:3.3in;display:flex;align-items:center;border-radius:0;padding:34px 40px;background-color:var(--cream);
+  border:1px solid var(--line);outline:1px solid var(--brass);outline-offset:6px}
+.win{background:var(--white);border-radius:12px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,51,.12),0 2px 6px rgba(14,26,51,.05);overflow:hidden;direction:ltr}
+.win .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--navy);font-size:11px;color:var(--paper)}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:rgba(251,247,239,.35);display:inline-block}
+.win .bar span{margin-left:8px;font-weight:600}
+.win{width:100%}
+.win pre{margin:0;border:0;border-radius:0;background:var(--white);padding:22px 22px;font-size:14px;line-height:1.75}
+.win .note{padding:12px 22px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+html[data-lang="ar"] .win .note{direction:rtl;text-align:right}
+.win pre .p{color:var(--blue);font-weight:700}
+.caret{display:inline-block;width:8px;height:15px;background:var(--blue);vertical-align:-2px;margin-left:2px}
+.cover .bottom{margin-top:auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:end;padding-top:24px;border-top:1px solid var(--brass)}
+.cover .inside p{font-size:13.5px;margin:0}
+.by{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.mono-k{width:34px;height:auto;display:block}
+.cover::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.by small{display:block;color:var(--muted);font-size:11.5px} .by b{font-size:13.5px}
+/* steps */
+.step{display:grid;grid-template-columns:0.85in 1fr;gap:0 4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:has(+ .foot){border-bottom:0}
+.step[id]{scroll-margin-top:24px}
+.step .num{font-family:var(--serif);font-size:48px;font-weight:600;color:var(--blue);line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.step h2{font-size:30px;margin-bottom:6px}
+.step p{color:var(--muted);margin-bottom:6px}
+.shot{margin:10px 0 2px;border:1px solid var(--line);border-top:1.5px solid var(--brass);background:var(--white);padding:6px}
+.shot img,.shot video{display:block;width:100%;height:auto;max-height:3.3in;object-fit:contain;background:var(--white)}
+.shot figcaption{font-size:10.5px;color:var(--muted);padding:6px 2px 0;letter-spacing:.02em}
+.prompt{margin-bottom:8px}
+/* copy boxes (2026-11-15): every link and every line people paste sits in its own box with a Copy button */
+.ic{font-family:var(--mono);font-size:.88em;background:var(--code);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--navy);direction:ltr;unicode-bidi:isolate}
+.cbox{margin:10px 0 4px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--code);overflow:hidden}
+.cbox.lk{border-left-color:var(--brass);background:var(--white)}
+.cbox .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 0 16px}
+.cbox .lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.cbox pre{margin:0;border:0;border-radius:0;background:transparent;padding:6px 16px 12px}
+.cbox a.url{display:block;font-family:var(--mono);font-size:13px;line-height:1.5;color:var(--blue);text-decoration:none;padding:4px 16px 11px;word-break:break-all;direction:ltr;text-align:left}
+.cpy{font:600 10.5px/1 Inter,sans-serif;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;flex:none}
+.cpy:hover{border-color:var(--blue);color:var(--blue)}
+.prompt h4{display:flex;align-items:center}.prompt h4 .cpy{margin-inline-start:auto}
+.prompt h4 .tag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--blue);background:var(--blue-soft);padding:3px 7px;border-radius:4px;margin-inline-end:8px;vertical-align:2px}
+/* end-of-guide scan note (Karem 2026-12-09, pre-send box 5): small and muted, only the opener is red; the reader decides */
+.disc{font-size:11.5px;line-height:1.6;color:var(--muted);margin:14px 0 4px;max-width:62ch}
+.disc a{color:inherit;text-decoration:underline}
+/* payoff */
+.cta{margin-top:26px;background:var(--navy);color:#fff;border-radius:0;padding:34px 30px 28px;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--repp)}
+.cta .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.cta h3{color:#fff;font-family:var(--serif);font-size:32px;letter-spacing:0;text-transform:none;margin:0 0 8px;font-weight:600}
+.cta p{color:#fff;opacity:.92;margin:0}
+.cta .h{margin-top:16px;font-weight:700;font-size:15px;color:#4D92FF}
+/* language */
+html[data-lang="en"] .l-ar, html[data-lang="ar"] .l-en{display:none !important}
+html[data-lang="ar"] body{font-family:var(--arab)}
+html[data-lang="ar"] h1, html[data-lang="ar"] h2{letter-spacing:0;line-height:1.3;font-family:var(--arab);font-weight:800}
+html[data-lang="ar"] h1{font-size:46px}
+html[data-lang="ar"] .em{font-family:var(--arab);font-style:normal;font-weight:700}
+html[data-lang="ar"] .run, html[data-lang="ar"] .foot, html[data-lang="ar"] .eyebrow, html[data-lang="ar"] h3, html[data-lang="ar"] .chip{letter-spacing:0}
+html[data-lang="ar"] p, html[data-lang="ar"] li{line-height:1.85}
+html[data-lang="ar"] ul li{padding:6px 20px 6px 0} html[data-lang="ar"] ul li::before{left:auto;right:0}
+html[data-lang="ar"] .by{justify-content:flex-start}
+pre, code{direction:ltr;text-align:left;unicode-bidi:isolate}
+.lang-toggle{position:fixed;top:14px;right:16px;z-index:50;display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--white);
+  border:1px solid var(--line);box-shadow:0 4px 14px rgba(11,18,32,.08);font-family:var(--sans),var(--arab)}
+html[data-lang="ar"] .lang-toggle{right:auto;left:16px}
+.lang-toggle button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.lang-toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.lang-toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* phone layout (2026-11-15): pages stack full width and grow with their content; print stays 8.5x11 */
+@media screen and (max-width:860px){
+  body{padding:0}
+  .page{width:100%;height:auto;min-height:0;margin:0 0 10px;padding:30px 18px 22px;box-shadow:none}
+  .cover{padding-top:58px}
+  .run{font-size:9.5px;gap:10px;margin-bottom:22px}
+  .run span:nth-child(2){display:none}
+  h1{font-size:40px}
+  html[data-lang="ar"] h1{font-size:32px}
+  h2{font-size:30px}
+  .step h2{font-size:24px}
+  p,ul li{font-size:15px}
+  .lead{font-size:16px}
+  .cover .brandrow{margin-bottom:28px}
+  .stage{margin:22px 0;min-height:0;padding:16px 12px;outline-offset:4px}
+  .win pre{font-size:12.5px;padding:16px 14px}
+  .cover .bottom{grid-template-columns:1fr;gap:16px;margin-top:22px}
+  .by{justify-content:flex-start}
+  .step{grid-template-columns:44px 1fr;gap:0 6px;padding:16px 0}
+  .step .num{font-size:32px}
+  .cbox pre{font-size:12.5px}
+  .cbox a.url{font-size:13.5px}
+  .cpy{font-size:12px;padding:8px 12px}
+  .shot img,.shot video{max-height:none}
+  .cta{padding:28px 20px 22px}
+  .cta h3{font-size:28px}
+  .foot{margin-top:20px}
+  .lang-toggle{top:auto;bottom:14px;right:12px}
+  html[data-lang="ar"] .lang-toggle{left:12px}
+}
+@media print{
+  @page{size:8.5in 11in;margin:0}
+  html,body{background:var(--paper);padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{margin:0;box-shadow:none;page-break-after:always} .page:last-child{page-break-after:auto}
+  .lang-toggle{display:none !important}
+  .cpy{display:none !important}
+}</style>
+</head>
+<body>
+<div class="lang-toggle" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="ar" aria-pressed="false">العربية</button></div>
+<section class="page cover">
+  <div class="brandrow"><span class="wordmark">karemops<i>.ai</i></span><span class="chip"><span class="l-en">Comment</span><span class="l-ar">اكتب</span> · ENGINEER</span></div>
+  <div class="eyebrow"><span class="l-en">Field guide · No. 109</span><span class="l-ar">دليل عملي · رقم 109</span></div>
+  <h1><span class="l-en">Claude Code studies <span class="em">any competitor.</span></span><span class="l-ar">Claude Code يدرس <span class="em">أي منافس.</span></span></h1>
+  <p class="lead"><span class="l-en">The setup from the reel: two free tools turn Claude Code into a marketing analyst. It rebuilds what a competitor did month by month, reads what their customers say about it, and hands you the plays worth copying with your own budget.</span><span class="l-ar">الإعداد من الفيديو: أداتان مجانيتان تحوّلان Claude Code إلى محلّل تسويق. يعيد بناء ما فعله المنافس شهرًا بشهر، ويقرأ ما يقوله عملاؤه عنه، ويعطيك الخطط التي تستحق النسخ بميزانيتك أنت.</span></p>
+  <div class="stage"><div class="win"><div class="bar"><i></i><i></i><i></i><span>Prompt</span></div><pre>Use the reverse-engineer-marketing skill in Landscape mode.
+Me: [your domain], [what you sell]. Stage: [early / growing].
+Channels I can really run: [e.g. Instagram reels, email]. Monthly budget: [amount].
+Competitors: [3 to 5 domains]. Country: [country].
+Free sources first. Ask me before any paid call, and never spend more than $5.
+Then run a full Teardown on the one most worth it, last 24 months. Save it in teardowns/.<span class="caret"></span></pre><div class="note"><span class="l-en">Step 03 of this guide. Copy it as is.</span><span class="l-ar">الخطوة 03 من هذا الدليل. انسخها كما هي.</span></div></div></div>
+  <div class="bottom">
+    <div class="inside"><h3 style="margin-top:0"><span class="l-en">Inside</span><span class="l-ar">في هذا الدليل</span></h3><p><span class="l-en">7 steps, each with a short animation: get your computer ready, install the marketing skills, run your first teardown, add Agent Reach, read what customers say, turn it all into 3 plays, and watch them every month. Plus 6 prompts.</span><span class="l-ar">7 خطوات، لكل منها رسم متحرك قصير: جهّز كمبيوترك، وثبّت skills التسويق، وشغّل أول تحليل، وأضف Agent Reach، واقرأ ما يقوله العملاء، وحوّل كل ذلك إلى 3 خطط، وراقبهم كل شهر. ومعها 6 أوامر.</span></p></div>
+    <div class="by"><svg class="mono-k" viewBox="0 0 120 150" aria-label="Karemops crest"><ellipse cx="60" cy="75" rx="57" ry="72" fill="none" stroke="#B08D57" stroke-width="3"/><ellipse cx="60" cy="75" rx="49" ry="64" fill="none" stroke="#B08D57" stroke-width="1.4"/><text x="60" y="98" text-anchor="middle" style="font:600 68px 'Cormorant Garamond',Georgia,serif;fill:#0866FF">K</text></svg><div><b><span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></b><small><span class="ltr">@karemops.ai</span></small></div></div>
+  </div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  <div class="eyebrow"><span class="l-en">01 · What this is</span><span class="l-ar">01 · ما هذا</span></div>
+  <h2><span class="l-en">What you're <span class="em">setting up.</span></span><span class="l-ar">ما الذي <span class="em">ستُعدّه.</span></span></h2>
+  <p><span class="l-en">Two free, open source tools (MIT). Reverse Engineer Marketing, from Corey Haines' library of 53 marketing skills, takes a competitor's site and rebuilds the last 24 months: price changes, new pages, when each ad pixel showed up, job posts, next to their traffic.</span><span class="l-ar">أداتان مجانيتان مفتوحتا المصدر (MIT). Reverse Engineer Marketing، من مكتبة Corey Haines التي تضم 53 skill للتسويق، تأخذ موقع المنافس وتعيد بناء آخر 24 شهرًا: تغييرات الأسعار، والصفحات الجديدة، ومتى ظهر كل pixel إعلاني، وإعلانات التوظيف، بجانب حجم زياراته.</span></p>
+  <p><span class="l-en">Agent Reach lets Claude Code read Reddit, X, YouTube subtitles, GitHub and the open web. It only reads. It never posts, likes, comments or sends messages.</span><span class="l-ar">Agent Reach يتيح لـClaude Code قراءة Reddit وX وترجمات YouTube وGitHub والويب. يقرأ فقط. لا ينشر ولا يعجب ولا يعلّق ولا يرسل رسائل.</span></p>
+  <p><span class="l-en">Then one prompt acts as your head of marketing: it puts both on one timeline, keeps a play only when what they did and what customers said agree, and gives you 3 build tasks for this month.</span><span class="l-ar">ثم أمر واحد يعمل كمدير تسويقك: يضع الاثنين على خط زمني واحد، ويبقي الخطة فقط حين يتفق ما فعلوه مع ما قاله العملاء، ويعطيك 3 مهام بناء لهذا الشهر.</span></p>
+  <p><span class="l-en">The rule: every claim needs a date and a link. A move right before a traffic jump is a lead to check, not proof: funding or press can cause the same jump.</span><span class="l-ar">القاعدة: كل معلومة تحتاج تاريخًا ورابطًا. خطوة قبل قفزة في الزيارات دليل يستحق الفحص، لا إثبات: التمويل أو الصحافة قد يسبّبان القفزة نفسها.</span></p>
+  <h3><span class="l-en">You need</span><span class="l-ar">ما تحتاجه</span></h3><ul><li class="l-en">The Claude desktop app with a paid plan (Pro or higher). Claude installs the rest with your yes</li><li class="l-en">Your business in 5 lines (site, what you sell, stage, channels, monthly budget) and 3 to 5 competitor sites</li><li class="l-en">Optional: a spare Reddit or X account, and a paid traffic source if you already have one (most of the evidence is free)</li><li class="l-ar">تطبيق Claude على الكمبيوتر مع خطة مدفوعة (Pro أو أعلى). وClaude يثبّت الباقي بموافقتك</li><li class="l-ar">عملك في 5 أسطر (الموقع، وما تبيعه، ومرحلتك، وقنواتك، وميزانيتك الشهرية) و3 إلى 5 مواقع منافسين</li><li class="l-ar">اختياري: حساب Reddit أو X احتياطي، ومصدر زيارات مدفوع إن كان لديك أصلًا (معظم الأدلة مجانية)</li></ul>
+  <div class="callout"><strong><span class="l-en">Heads up:</span><span class="l-ar">تنبيه:</span></strong> <span class="l-en">Study companies, not people: it reads public pages, archives and ad libraries, and never contacts anyone. Traffic numbers are estimates, so compare yours with a competitor's only from the same source. Anything paid, or signing up for a competitor's product, happens only after your yes.</span><span class="l-ar">ادرس الشركات لا الأشخاص: يقرأ الصفحات العامة والأرشيف ومكتبات الإعلانات، ولا يتواصل مع أحد. أرقام الزيارات تقديرات، فقارن أرقامك بأرقام المنافس فقط من المصدر نفسه. وأي شيء مدفوع، أو تسجيل في منتج منافس، لا يحدث إلا بعد موافقتك.</span></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">01 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  <div class="eyebrow"><span class="l-en">02 · The steps</span><span class="l-ar">02 · الخطوات</span></div><h2><span class="l-en">Set it up, <span class="em">step by step.</span></span><span class="l-ar">الإعداد <span class="em">خطوة بخطوة.</span></span></h2>
+  <div class="step"><div class="num">01</div><div>
+    <h2><span class="l-en">Get your computer ready</span><span class="l-ar">جهّز كمبيوترك</span></h2><p><span class="l-en">In the Claude app, open the <code class="ic">Code</code> tab and make a new folder called <code class="ic">marketing-intel</code>. Every teardown is saved there so you can reread it later. Paste the prompt below: Claude checks for the two free tools it needs and installs them after your yes.</span><span class="l-ar">في تطبيق Claude افتح تبويب <code class="ic">Code</code> وأنشئ مجلدًا جديدًا باسم <code class="ic">marketing-intel</code>. يُحفظ فيه كل تحليل لتعود إليه لاحقًا. الصق الأمر أدناه: يتحقق Claude من الأداتين المجانيتين اللتين يحتاجهما ويثبّتهما بعد موافقتك.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Download the Claude app</span><span class="l-ar">نزّل تطبيق Claude</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://claude.ai/download" target="_blank" rel="noopener">https://claude.ai/download</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in the Code tab</span><span class="l-ar">الصق في تبويب Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Check this computer is ready for a marketing teardown setup:
+Node.js 18 or newer, and uv. Tell me what's missing and install it after I say yes.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-ready.png" autoplay muted loop playsinline preload="metadata" aria-label="Four steps: Code tab, new folder marketing-intel, Claude checks Node and uv, installs after yes"><source src="assets/marketing-teardown/loop-ready.mp4" type="video/mp4"></video><figcaption>One folder for every teardown. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">02 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="step"><div class="num">02</div><div>
+    <h2><span class="l-en">Install the marketing skills</span><span class="l-ar">ثبّت skills التسويق</span></h2><p><span class="l-en">The whole library goes in, because every play the teardown finds is handed to another skill from it (SEO, ads, social, pricing). The installer replaces skills with the same name, so the prompt backs yours up first and shows you the list before installing.</span><span class="l-ar">تُثبَّت المكتبة كلها، لأن كل خطة يجدها التحليل تُسلَّم إلى skill أخرى منها (SEO، الإعلانات، السوشيال، التسعير). والمثبّت يستبدل الـskills التي تحمل الاسم نفسه، لذلك ينسخ الأمر ما لديك احتياطيًا أولًا ويعرض عليك القائمة قبل التثبيت.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Reverse Engineer Marketing</span><span class="l-ar">Reverse Engineer Marketing</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://marketing-skills.com/skills/reverse-engineer-marketing" target="_blank" rel="noopener">https://marketing-skills.com/skills/reverse-engineer-marketing</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in the Code tab</span><span class="l-ar">الصق في تبويب Code</span></span><button class="cpy" type="button">Copy</button></div><pre>First copy my ~/.claude/skills folder to ~/claude-skills-backup.
+Then list the skills in github.com/coreyhaines31/marketingskills without installing anything.
+After I say yes, install the whole library for Claude Code, for every project,
+and check that reverse-engineer-marketing is there.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-library.png" autoplay muted loop playsinline preload="metadata" aria-label="Claude backs up the skills folder, lists 53 skills, installs after yes"><source src="assets/marketing-teardown/loop-library.mp4" type="video/mp4"></video><figcaption>Back up first, then install. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">03 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="step"><div class="num">03</div><div>
+    <h2><span class="l-en">Run your first teardown</span><span class="l-ar">شغّل أول تحليل</span></h2><p><span class="l-en">Start with Landscape mode: it compares 3 to 5 competitors before you spend time on one. Be honest about your channels and budget: the plays are filtered by them. It pauses between stages, tells you what it found, and asks before going on.</span><span class="l-ar">ابدأ بوضع Landscape: يقارن 3 إلى 5 منافسين قبل أن تصرف وقتًا على واحد. كن صادقًا في قنواتك وميزانيتك، فالخطط تُصفّى على أساسها. يتوقف بين المراحل، ويخبرك بما وجده، ويسألك قبل أن يكمل.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste and fill the [brackets]</span><span class="l-ar">الصق واملأ ما بين [الأقواس]</span></span><button class="cpy" type="button">Copy</button></div><pre>Use the reverse-engineer-marketing skill in Landscape mode.
+Me: [your domain], [what you sell]. Stage: [early / growing].
+Channels I can really run: [e.g. Instagram reels, email]. Monthly budget: [amount].
+Competitors: [3 to 5 domains]. Country: [country].
+Free sources first. Ask me before any paid call, and never spend more than $5.
+Then run a full Teardown on the one most worth it, last 24 months. Save it in teardowns/.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-teardown.png" autoplay muted loop playsinline preload="metadata" aria-label="A dated timeline of a sample competitor's moves next to its traffic, each marked Observed or Inferred"><source src="assets/marketing-teardown/loop-teardown.mp4" type="video/mp4"></video><figcaption>Their last 24 months, dated. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">04 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="step"><div class="num">04</div><div>
+    <h2><span class="l-en">Add Agent Reach</span><span class="l-ar">أضف Agent Reach</span></h2><p><span class="l-en">The skill knows where to look. Agent Reach gets Claude Code in: Reddit threads, X posts, a founder's YouTube interviews. Install it from GitHub only, never with pip, because another package has the same name.</span><span class="l-ar">الـskill تعرف أين تبحث، وAgent Reach يُدخل Claude Code إلى هناك: نقاشات Reddit، ومنشورات X، ومقابلات المؤسسين على YouTube. ثبّته من GitHub فقط، لا عبر pip، لأن حزمة أخرى تحمل الاسم نفسه.</span></p><div class="cbox lk" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Agent Reach on GitHub</span><span class="l-ar">Agent Reach على GitHub</span></span><button class="cpy" type="button">Copy</button></div><a class="url" href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">https://github.com/Panniantong/Agent-Reach</a></div><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in the Code tab</span><span class="l-ar">الصق في تبويب Code</span></span><button class="cpy" type="button">Copy</button></div><pre>Install Agent Reach from its GitHub page (github.com/Panniantong/Agent-Reach) using uv.
+Don't use pip: a different package has the same name.
+Then run its setup and its doctor check, and tell me which channels are ready.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-reach.png" autoplay muted loop playsinline preload="metadata" aria-label="Agent Reach channels: web, YouTube, GitHub ready; Reddit and X need your login"><source src="assets/marketing-teardown/loop-reach.mp4" type="video/mp4"></video><figcaption>Read only. Recreated.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">05 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="step"><div class="num">05</div><div>
+    <h2><span class="l-en">Read what their customers say</span><span class="l-ar">اقرأ ما يقوله عملاؤهم</span></h2><p><span class="l-en">Reddit and X need a login: ask Claude to open Agent Reach's login for Reddit, and log in yourself in its window, with a spare account. Then paste the prompt below. The teardown says what they did. This shows how customers reacted.</span><span class="l-ar">Reddit وX يحتاجان تسجيل دخول: اطلب من Claude فتح نافذة تسجيل الدخول في Agent Reach لـReddit، وسجّل أنت بنفسك فيها، بحساب احتياطي. ثم الصق الأمر أدناه. التحليل يقول ماذا فعلوا، وهذا يريك كيف تفاعل العملاء.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste after the teardown</span><span class="l-ar">الصق بعد التحليل</span></span><button class="cpy" type="button">Copy</button></div><pre>Use Agent Reach, read only, on [competitor], last 6 months.
+Reddit: "[competitor]" and "[competitor] alternative", top threads with comments.
+YouTube: talks and interviews with their founders. The web: their pricing page and changelog.
+Save each source with its date and link in teardowns/[competitor]/reach/.
+Never post, like, comment or message anyone.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-voice.png" autoplay muted loop playsinline preload="metadata" aria-label="Sample Reddit and YouTube findings, each saved with a date and a link"><source src="assets/marketing-teardown/loop-voice.mp4" type="video/mp4"></video><figcaption>Every quote dated and linked. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">06 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="step"><div class="num">06</div><div>
+    <h2><span class="l-en">Turn it into 3 plays</span><span class="l-ar">حوّله إلى 3 خطط</span></h2><p><span class="l-en">Now one prompt does the thinking, like a head of marketing. A play only survives when the company's moves and its customers agree. You get 3 plays with proof, each with a task Claude can start today. Prompt 5 saves it as <code class="ic">/cmo</code>.</span><span class="l-ar">الآن أمر واحد يفكّر عنك، كمدير تسويق. الخطة تبقى فقط حين تتفق خطوات الشركة مع عملائها. تحصل على 3 خطط مع الدليل، ولكل منها مهمة يبدأها Claude اليوم. والأمر 5 يحفظه كـ<code class="ic">/cmo</code>.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste in the marketing-intel folder</span><span class="l-ar">الصق في مجلد marketing-intel</span></span><button class="cpy" type="button">Copy</button></div><pre>Act as my head of marketing. Read teardowns/[competitor]/: the playbook and what Agent Reach saved.
+Put both on one timeline. Keep a play only if what they did and what customers said agree.
+Mark each point as proof or guess, with its date and link.
+Rank the plays by what I can ship this month with my budget and channels.
+For the top 3: the insight, the proof, and a task you can start today, with the skill that does it.
+End with the one play to start this week and the ones to skip.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-plays.png" autoplay muted loop playsinline preload="metadata" aria-label="Three ranked plays, each with proof and a build task routed to a skill"><source src="assets/marketing-teardown/loop-plays.mp4" type="video/mp4"></video><figcaption>3 plays, proof attached. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">07 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="step"><div class="num">07</div><div>
+    <h2><span class="l-en">Watch them every month</span><span class="l-ar">راقبهم كل شهر</span></h2><p><span class="l-en">Next month, run Watch mode on the same competitor. It reruns the free checks and shows only what changed. Usually: nothing new. When two signals land together, like a new subdomain and a burst of job posts, it flags a likely launch.</span><span class="l-ar">الشهر القادم، شغّل وضع Watch على المنافس نفسه. يعيد الفحوص المجانية ويريك ما تغيّر فقط. غالبًا: لا جديد. وحين تتزامن إشارتان، مثل نطاق فرعي جديد وموجة إعلانات توظيف، ينبّهك إلى إطلاق محتمل.</span></p><div class="cbox" dir="ltr"><div class="ch"><span class="lbl"><span class="l-en">Paste once a month</span><span class="l-ar">الصق مرة في الشهر</span></span><button class="cpy" type="button">Copy</button></div><pre>Run the reverse-engineer-marketing skill in Watch mode on [competitor].
+Show me only what changed since last month's teardown, and flag anything that looks like a launch.</pre></div><figure class="shot loop"><video poster="assets/marketing-teardown/loop-watch.png" autoplay muted loop playsinline preload="metadata" aria-label="A monthly diff: no new moves, or a flagged launch from two signals together"><source src="assets/marketing-teardown/loop-watch.mp4" type="video/mp4"></video><figcaption>Only what changed. Sample.</figcaption></figure></div></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">08 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  <div class="eyebrow"><span class="l-en">6 more ways to use it</span><span class="l-ar">6 طرق أخرى لاستعماله</span></div><h2><span class="l-en">Paste one, change the [brackets]</span><span class="l-ar">الصق واحدًا وغيّر ما بين [الأقواس]</span></h2><p class="muted l-ar">انسخ الأوامر والنصوص كما هي باللغة الإنجليزية، فهي تعمل بدقة أكبر.</p>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">1. Quick scan, no tools</span><span class="l-ar">1. فحص سريع بلا أدوات</span><button class="cpy" type="button">Copy</button></h4><pre>Quick scan: how does [competitor] get customers?
+Use free sources only, and give me 5 plays I could test.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">2. Why they're winning</span><span class="l-ar">2. لماذا ينجحون</span><button class="cpy" type="button">Copy</button></h4><pre>From the teardown of [competitor], what did they do right before their traffic grew?
+Mark what's proof and what's a guess.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">3. Their weak spots</span><span class="l-ar">3. نقاط ضعفهم</span><button class="cpy" type="button">Copy</button></h4><pre>Read [competitor]'s 1 and 2 star reviews and the "switched from" posts Agent Reach saved.
+What do their customers hate, and how could I win them?</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">09 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">4. Their ads</span><span class="l-ar">4. إعلاناتهم</span><button class="cpy" type="button">Copy</button></h4><pre>From the teardown, list the ads [competitor] has run the longest, with the ad library links.
+What do the long-running ones have in common?</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">5. Make it one word</span><span class="l-ar">5. اجعله كلمة واحدة</span><button class="cpy" type="button">Copy</button></h4><pre>Save the head-of-marketing prompt we used as a command called /cmo in this project,
+so I can run it next time with one word.</pre></div>
+  <div class="prompt"><h4><span class="tag">PROMPT</span><span class="l-en">6. Start play one</span><span class="l-ar">6. ابدأ الخطة الأولى</span><button class="cpy" type="button">Copy</button></h4><pre>Take play 1 from the last report and start the build task with the skill it names.
+Show me the plan before you build anything.</pre></div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">10 / 11</span></div>
+</section>
+
+<section class="page"><div class="run"><b>karemops.ai</b><span><span class="l-en">Claude Code studies any competitor</span><span class="l-ar">Claude Code يدرس أي منافس</span></span><span>ENGINEER</span></div>
+  <div class="eyebrow"><span class="l-en">Done</span><span class="l-ar">تم</span></div>
+  <h2><span class="l-en">That's the <span class="em">whole setup.</span></span><span class="l-ar">هذا هو <span class="em">الإعداد كاملًا.</span></span></h2>
+  <p class="lead"><span class="l-en">Pick the competitor you watch the most. Run the Landscape teardown this week and start play one. They spent years figuring it out. You get the timeline.</span><span class="l-ar">اختر المنافس الذي تراقبه أكثر من غيره. شغّل تحليل Landscape هذا الأسبوع وابدأ الخطة الأولى. هم أمضوا سنوات ليكتشفوها، وأنت تحصل على الخط الزمني.</span></p>
+  <p class="disc"><span class="l-en"><span class="disc-r" style="color:#C62828;font-weight:600">Before you install any skill,</span> install <a href="https://github.com/NVIDIA/skillspector" target="_blank" rel="noopener">NVIDIA SkillSpector</a> and scan it. SAFE or LOW is fine. CAUTION or CRITICAL means you install at your own risk, or ask Claude to rebuild it without the risky parts.</span><span class="l-ar"><span class="disc-r" style="color:#C62828;font-weight:600">قبل أن تثبّت أي skill،</span> ثبّت <a href="https://github.com/NVIDIA/skillspector" target="_blank" rel="noopener">NVIDIA SkillSpector</a> وافحصها. SAFE أو LOW: لا مشكلة. CAUTION أو CRITICAL: التثبيت على مسؤوليتك، أو اطلب من Claude أن يعيد بناءها بدون الأجزاء الخطرة.</span></p>
+  <h3><span class="l-en">Credit</span><span class="l-ar">المصادر</span></h3><ul><li>Reverse Engineer Marketing and the marketingskills library by Corey Haines, MIT license. Agent Reach by Panniantong, MIT license. Setup order and modes from the creator's own guide and the tools' pages</li><li>All prompts written by Karemops.ai for this guide. Competitors and numbers in the animations are samples</li></ul>
+  <div class="cta">
+    <div class="k"><span class="l-en">Built by</span><span class="l-ar">إعداد</span> <span class="l-en">Karem AlMoayyad</span><span class="l-ar">كارم المؤيد</span></div>
+    <h3><span class="l-en">Want it built for you?</span><span class="l-ar">تريد أن نبنيه لك؟</span></h3>
+    <p><span class="l-en">AI operator and educator. I build AI systems for business owners: content, ads and automation, with Claude Code at the center. If you want it built for you, DM me.</span><span class="l-ar">مشغّل ومعلّم في مجال الذكاء الاصطناعي. أبني أنظمة ذكاء اصطناعي لأصحاب الأعمال في المحتوى والإعلانات والأتمتة، ويكون Claude Code في قلبها. إذا أردت أن أبنيها لك، راسلني.</span></p>
+    <div class="h"><span class="ltr">@karemops.ai</span><span class="l-en"> · Instagram · TikTok · LinkedIn</span><span class="l-ar"> · إنستغرام · تيك توك · لينكدإن</span></div>
+  </div>
+  <div class="foot"><span><span class="l-en">Field guide</span><span class="l-ar">دليل عملي</span> · <span class="ltr">@karemops.ai</span></span><span class="n">11 / 11</span></div>
+</section>
+<script>
+(function(){
+  var root=document.documentElement;
+  function set(l){root.dataset.lang=l;root.lang=l;root.dir=l==="ar"?"rtl":"ltr";
+    document.querySelectorAll(".lang-toggle button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)});
+    try{localStorage.setItem("karemops-guide-lang",l)}catch(e){}}
+  var saved=null;try{saved=localStorage.getItem("karemops-guide-lang")}catch(e){}
+  set(location.hash==="#ar"?"ar":location.hash==="#en"?"en":(saved||"en"));
+  document.querySelector(".lang-toggle").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.l)});
+})();
+</script>
+<script>document.addEventListener("click",function(e){var b=e.target.closest(".cpy");if(!b)return;e.preventDefault();var box=b.closest(".cbox,.prompt"),el=box&&box.querySelector("pre,a.url");if(!el)return;var txt=el.textContent.trim();function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,function(){});else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");ok()}});</script>
+<!-- km-extras --><script src="/assets/site/km-extras.js" defer></script>
+</body>
+</html>
