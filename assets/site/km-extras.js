@@ -170,7 +170,7 @@
       '<div class="in">' +
         '<span class="lb"><i class="seal" aria-hidden="true"></i>' +
           T('<b>1-on-1 consultation</b> with Karem, <span class="pr">' + CONFIG.CONSULT_PRICE + '</span>',
-            '<b>استشارة فردية</b> مع كريم، <span class="pr">50 دولارًا</span>') +
+            '<b>استشارة فردية</b> مع كارم، <span class="pr">50 دولارًا</span>') +
         '</span>' +
         '<a class="go" href="' + href + '" target="_blank" rel="noopener">' + T('Book a call ›', 'احجز مكالمة ‹') + '</a>' +
         '<span class="pay">' + T('Pay by PayPal, Apple Pay or Whish. To pay by Whish, message <bdi>' + whish + '</bdi>.',
